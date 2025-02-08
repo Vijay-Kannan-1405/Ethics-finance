@@ -38,6 +38,8 @@ export const TextField = ({
     endIcon,
     onChange,
     className,
+    disableFilter = false,
+    maxLength = 19,
 }: Pick<
     IFormField,
     | 'label'
@@ -60,6 +62,8 @@ export const TextField = ({
     | 'noError'
     | 'length'
     | 'onChange'
+    | 'disableFilter'
+    | 'maxLength'
 > &
     Required<Pick<IFormField, 'name' | 'type' | 'onChange'>>) => {
     const [show, setShow] = useState(
@@ -71,20 +75,21 @@ export const TextField = ({
     //
     const filterOptions = useMemo(
         () =>
-            type === 'select'
+            type === 'select' || disableFilter
                 ? options || []
                 : options?.filter((option) =>
                       `${option.id} ${option.label}`
                           .toLowerCase()
                           .includes(`${value}`.toLowerCase())
                   ) || [],
-        [options?.length, value]
+        [options?.length, value, disableFilter]
     );
 
     //
     const handleInput = (
         e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
     ) => {
+        if (['autocomplete', 'select'].includes(type)) setShowMenu(true);
         onChange({
             name,
             value: e.target.value,
@@ -161,8 +166,8 @@ export const TextField = ({
 
     const limitInput = (event: ChangeEvent<HTMLInputElement>) => {
         const target = event.target as HTMLInputElement;
-        if (type === 'number' && target.value.length >= 19) {
-            target.value = target.value.slice(0, 19);
+        if (type === 'number' && target.value.length >= maxLength) {
+            target.value = target.value.slice(0, maxLength);
             onChange({
                 name,
                 value: target.value,
@@ -219,7 +224,7 @@ export const TextField = ({
     };
 
     const selectOption = (value: string) => {
-        onChange({ name, value });
+        onChange({ name, value, id: true });
         setShowMenu(false);
         document.removeEventListener('click', handleOutsideClick);
     };

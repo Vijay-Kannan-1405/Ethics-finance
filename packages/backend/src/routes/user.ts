@@ -11,6 +11,10 @@ import {
     verifyPhoneController,
     updateUserController,
     updatePasswordController,
+    createAddressController,
+    addressListController,
+    updateAddressController,
+    deleteAddressController,
 } from '../../src/controller/user';
 import {
     headerTokenChecker,
@@ -18,6 +22,9 @@ import {
 } from '../../src/handler/tokenVerification';
 import { validator } from '../../src/handler/validator';
 import {
+    addressIdValidation,
+    addressValidation,
+    createAddressValidation,
     createUserValidation,
     emailValidation,
     loginValidation,
@@ -30,6 +37,7 @@ import {
 
 //
 const router = express.Router();
+const optional = true;
 
 // Create user API
 router
@@ -83,5 +91,34 @@ router.route('/logout').post(tokenChecker, logoutController);
 router
     .route('/update')
     .put(tokenChecker, validator(updateUserValidation), updateUserController);
+
+/** ADDRESS CRUD **/
+router.route('/address/add').post(
+    (req, res, next) => {
+        tokenChecker(req, res, next, optional);
+    },
+    validator(createAddressValidation),
+    createAddressController
+);
+
+router.route('/address/list').get((req, res, next) => {
+    tokenChecker(req, res, next, optional);
+}, addressListController);
+
+router.route('/address/update').put(
+    (req, res, next) => {
+        tokenChecker(req, res, next, optional);
+    },
+    validator(addressValidation),
+    updateAddressController
+);
+
+router
+    .route('/address/delete')
+    .delete(
+        tokenChecker,
+        validator(addressIdValidation),
+        deleteAddressController
+    );
 
 export default router;

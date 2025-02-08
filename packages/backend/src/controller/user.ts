@@ -1,12 +1,16 @@
 import type { IError, IMiddleWare } from '../../src/handler/middleware';
 import {
+    addressListService,
     changePasswordService,
+    createAddressService,
     createUserService,
+    deleteAddressService,
     forgotPasswordService,
     getUserService,
     loginService,
     logoutService,
     requestVerificationService,
+    updateAddressService,
     updatePasswordService,
     updateUserService,
     verificationEmailService,
@@ -184,6 +188,57 @@ export const updateUserController: IMiddleWare = async (req, res, next) => {
         res.status(200).json({
             message: result,
         });
+    } catch (e) {
+        next(e as IError);
+    }
+};
+
+export const createAddressController: IMiddleWare = async (req, res, next) => {
+    try {
+        const data = req.body;
+        const result = await createAddressService(data);
+
+        res.status(200).json({
+            message: result,
+        });
+    } catch (e) {
+        next(e as IError);
+    }
+};
+
+export const addressListController: IMiddleWare = async (req, res, next) => {
+    try {
+        const data = req.body;
+        const result = await addressListService(data);
+
+        res.status(200).json({
+            message: messages.responses.success,
+            data: result,
+        });
+    } catch (e) {
+        next(e as IError);
+    }
+};
+
+export const updateAddressController: IMiddleWare = async (req, res, next) => {
+    try {
+        const data = req.body;
+
+        const result = await updateAddressService(data);
+
+        res.status(200).json({ message: result });
+    } catch (e) {
+        next(e as IError);
+    }
+};
+
+export const deleteAddressController: IMiddleWare = async (req, res, next) => {
+    try {
+        const data = req.body;
+
+        const result = await deleteAddressService(data);
+
+        res.status(200).json({ message: result });
     } catch (e) {
         next(e as IError);
     }

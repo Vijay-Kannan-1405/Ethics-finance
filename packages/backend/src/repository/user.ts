@@ -14,7 +14,9 @@ export const getUserByIDandSecretKeyRepo = async (
 
 export const createUserRepo = async ({
     userId,
-    name,
+    firstName,
+    lastName,
+    dob,
     email,
     phoneNumber,
     profileURL,
@@ -22,11 +24,13 @@ export const createUserRepo = async ({
     providerId,
     secretKey,
 }: IUser) => {
-    const query = `INSERT INTO users (userId, name, email, phoneNumber, profileURL, passwordHash, providerId, secretKey) VALUES(?, ?, ?, ?, ?, ?, ?, ?)`;
+    const query = `INSERT INTO users (userId, firstName, lastName, dob, email, phoneNumber, profileURL, passwordHash, providerId, secretKey) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
 
     const queryResponse = await executeQuery(query, [
         userId,
-        name,
+        firstName,
+        lastName,
+        dob,
         email,
         phoneNumber,
         profileURL,
@@ -195,14 +199,98 @@ export const updateSecretKeyRepo = async (
     return queryResponse.affectedRows;
 };
 
+/** ADDRESS CRUD **/
+export const createAddressRepo = async ({
+    addressId,
+    userId,
+    line1,
+    line2,
+    city,
+    state,
+    country,
+    postCode,
+    latitude,
+    longitude,
+}: IAddress) => {
+    const query = `INSERT INTO addresses (addressId, userId, line1, line2, city, state, country, postCode, latitude, longitude) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+
+    const queryResponse = await executeQuery(query, [
+        addressId,
+        userId,
+        line1,
+        line2,
+        city,
+        state,
+        country,
+        postCode,
+        latitude,
+        longitude,
+    ]);
+
+    return queryResponse.insertId;
+};
+
+export const addressListRepo = async (userId: string) => {
+    const query = `SELECT addressId, line1, line2, city, state, country, postCode, latitude, longitude FROM addresses WHERE userId=? AND isDeleted=0`;
+
+    const queryResponse = await executeQuery(query, [userId]);
+
+    return queryResponse;
+};
+
+export const updateAddressRepo = async (
+    addressId: string,
+    data: Partial<IAddress>
+) => {
+    const query = `UPDATE addresses SET ${Object.entries(data)
+        .filter(([_, value]) => Boolean(value))
+        .map(([key, value]) => `${key}='${value}'`)
+        .join(', ')} WHERE addressId=?`;
+
+    const queryResponse = await executeQuery(query, [addressId]);
+
+    return queryResponse.affectedRows;
+};
+
+export const deleteAddressRepo = async (addressId: string) => {
+    const query = `UPDATE addresses SET isDeleted=1 WHERE addressId=?`;
+
+    const queryResponse = await executeQuery(query, [addressId]);
+
+    return queryResponse;
+};
+
+export const hardDeleteAddressRepo = async (addressId: string) => {
+    const query = `DELETE FROM addresses WHERE addressId=?`;
+
+    const queryResponse = await executeQuery(query, [addressId]);
+
+    return queryResponse;
+};
+
 //
 export interface IUser {
     userId: string;
-    name: string | null;
+    firstName: string | null;
+    lastName: string | null;
+    dob: string | null;
     email: string | null;
     phoneNumber: string | null;
     profileURL: string | null;
     passwordHash: string | null;
     providerId: string | null;
     secretKey: string;
+}
+
+export interface IAddress {
+    addressId: string;
+    userId: string;
+    line1: string;
+    line2: string;
+    city: string;
+    state: string;
+    country: string;
+    postCode: string;
+    latitude: number;
+    longitude: number;
 }

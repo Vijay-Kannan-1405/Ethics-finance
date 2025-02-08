@@ -33,5 +33,14 @@ export default {
         invalidRequest: 'The request is invalid.',
         accountSuspended: (time: number) =>
             `Your account has been suspended due to multiple invalid login attempts. Access will be restored in ${time} minutes.`,
+
+        createAddressFailed: 'Failed to create address. Please try again.',
+        addressCreated: 'Address created successfully.',
+        addressUpdateFailed: 'Address update failed. Please try again.',
+        addressUpdated: 'Address updated successfully.',
+        addressDeleteFailed: 'Failed to delete address. Please try again.',
+        addressDeleted: 'Address deleted successfully.',
+        maxAddressReached:
+            'You have reached the maximum limit of saved addresses.',
     },
 };

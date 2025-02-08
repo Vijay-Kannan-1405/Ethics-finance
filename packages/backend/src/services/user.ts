@@ -6,13 +6,17 @@ import {
 } from '../../src/libraries/passwordGenerator';
 import { generateToken } from '../../src/libraries/tokenGenerator';
 import {
+    addressListRepo,
     checkUserVerifiedRepo,
+    createAddressRepo,
     createUserRepo,
+    deleteAddressRepo,
     getLocalUserByIdRepo,
     getUserByIdRepo,
     getUserBySourceRepo,
     increaseFailedAttemptRepo,
     IUser,
+    updateAddressRepo,
     updateEmailVerification,
     updatePasswordByKeyRepo,
     updatePasswordRepo,
@@ -67,7 +71,9 @@ export const createUserService: IService<string> = async (data) => {
         userId,
         secretKey,
         passwordHash,
-        name: data.name,
+        firstName: data.firstName,
+        lastName: data.lastName,
+        dob: data.dob,
         email: data.email,
         phoneNumber: data.phoneNumber,
         profileURL: data.profileURL,
@@ -75,6 +81,21 @@ export const createUserService: IService<string> = async (data) => {
     });
 
     if (!result) throw createError(400, messages.responses.failedToCreateUser);
+
+    const addressId = `ADD-${generateId()}`;
+
+    await createAddressRepo({
+        addressId,
+        userId,
+        line1: data.line1,
+        line2: data.line2,
+        city: data.city,
+        state: data.state,
+        country: data.country,
+        postCode: data.postCode,
+        latitude: data.latitude,
+        longitude: data.longitude,
+    });
 
     // const payload = {
     //     userId,
@@ -340,13 +361,72 @@ export const logoutService: IService<string> = async (data) => {
 
 export const updateUserService: IService<string> = async (data) => {
     const result = await updateUserRepo(data.userId, {
-        name: data.name,
+        firstName: data.firstName,
+        lastName: data.lastName,
+        dob: data.dob,
         profileURL: data.profileURL,
     });
 
     if (!result) throw createError(400, messages.responses.userUpdateFailed);
 
     return messages.responses.userUpdated;
+};
+
+/** ADDRESS CRUD **/
+export const createAddressService: IService<string> = async (data) => {
+    const addresses = await addressListRepo(data.userId);
+
+    if (addresses.length === 4)
+        throw createError(400, messages.responses.maxAddressReached);
+
+    const addressId = `ADD-${generateId()}`;
+
+    const result = await createAddressRepo({
+        addressId,
+        userId: data.userId,
+        line1: data.line1,
+        line2: data.line2,
+        city: data.city,
+        state: data.state,
+        country: data.country,
+        postCode: data.postCode,
+        latitude: data.latitude,
+        longitude: data.longitude,
+    });
+
+    if (!result) throw createError(400, messages.responses.createAddressFailed);
+
+    return messages.responses.addressCreated;
+};
+
+export const addressListService: IService<Record<string, string>[]> = async (
+    data
+) => {
+    const result = await addressListRepo(data.userId);
+    return result;
+};
+
+export const updateAddressService: IService<string> = async (data) => {
+    const result = await updateAddressRepo(data.addressId, {
+        line1: data.line1,
+        line2: data.line2,
+        city: data.city,
+        state: data.state,
+        country: data.country,
+        postCode: data.postCode,
+    });
+
+    if (!result) throw createError(400, messages.responses.addressUpdateFailed);
+
+    return messages.responses.addressUpdated;
+};
+
+export const deleteAddressService: IService<string> = async (data) => {
+    const result = await deleteAddressRepo(data.addressId);
+
+    if (!result) throw createError(400, messages.responses.addressDeleteFailed);
+
+    return messages.responses.addressDeleted;
 };
 
 // Utils

@@ -1,4 +1,4 @@
-use `fullstack_keys`;
+use `ethics_finance_keys`;
 
 CREATE TABLE
     `keyPair` (
