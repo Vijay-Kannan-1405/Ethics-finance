@@ -55,3 +55,43 @@ export const encrypt = async (data: ILargeRecord) => {
     }
     return data;
 };
+
+export const calculateFileChecksum = (file: File) => {
+    const fileReader = new FileReader();
+
+    return new Promise((resolve, reject) => {
+        fileReader.onload = async (event) => {
+            try {
+                const fileArrayBuffer = event.target!.result as ArrayBuffer;
+
+                const hashBuffer = await crypto.subtle.digest(
+                    'SHA-256',
+                    fileArrayBuffer
+                );
+
+                const hashArray = Array.from(new Uint8Array(hashBuffer));
+                const hashHex = hashArray
+                    .map((byte) => byte.toString(16).padStart(2, '0'))
+                    .join('');
+
+                resolve(hashHex);
+            } catch (error) {
+                reject('Error calculating checksum: ' + error);
+            }
+        };
+
+        fileReader.readAsArrayBuffer(file);
+    });
+};
+
+export const byteFormat = (bytes: number, decimals: number) => {
+    if (!+bytes) return '0 Bytes';
+
+    const k = 1024;
+    const dm = decimals < 0 ? 0 : decimals;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'];
+
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+
+    return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`;
+};

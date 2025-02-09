@@ -34,6 +34,10 @@ export default {
         accountSuspended: (time: number) =>
             `Your account has been suspended due to multiple invalid login attempts. Access will be restored in ${time} minutes.`,
 
+        harmfulContent: `Input contains potentially harmful content`,
+        harmfulFile: 'Harmful file detected',
+        fileNotFound: 'File not found',
+
         createAddressFailed: 'Failed to create address. Please try again.',
         addressCreated: 'Address created successfully.',
         addressUpdateFailed: 'Address update failed. Please try again.',

@@ -78,9 +78,11 @@ export const TextField = ({
             type === 'select' || disableFilter
                 ? options || []
                 : options?.filter((option) =>
-                      `${option.id} ${option.label}`
-                          .toLowerCase()
-                          .includes(`${value}`.toLowerCase())
+                      value
+                          ? `${option.id} ${option.label}`
+                                .toLowerCase()
+                                .includes(`${value}`.toLowerCase())
+                          : true
                   ) || [],
         [options?.length, value, disableFilter]
     );
@@ -239,17 +241,22 @@ export const TextField = ({
 
     return (
         <div className={`w-full ${className}`}>
-            <label
-                htmlFor={name}
-                className="block mb-1 text-sm font-bold text-gray-600 dark:text-white"
-            >
-                {label}
-                {label && required && (
-                    <span v-show="" className="text-red-400 font-bold text-xs">
-                        *
-                    </span>
-                )}
-            </label>
+            {label && (
+                <label
+                    htmlFor={name}
+                    className="block mb-1 text-sm font-bold text-gray-600 dark:text-white"
+                >
+                    {label}
+                    {label && required && (
+                        <span
+                            v-show=""
+                            className="text-red-400 font-bold text-xs"
+                        >
+                            *
+                        </span>
+                    )}
+                </label>
+            )}
             {type === 'otp' ? (
                 <div className={`flex gap-3 justify-between ${layoutClass}`}>
                     {new Array(length).fill(null).map((_, i) => (
@@ -261,7 +268,7 @@ export const TextField = ({
                             type={type}
                             disabled={disabled}
                             placeholder={placeHolder}
-                            className={`text-md rounded-xl outline-none bg-transparent text-center w-10 h-10 ${size} ${
+                            className={`text-md rounded-md outline-none bg-transparent text-center w-10 h-10 bg-gray-100 dark:bg-none ${size} ${
                                 disabled
                                     ? 'bg-gray-400 text-gray-400 dark:text-gray-300'
                                     : 'border hover:border-gray-500'
@@ -421,7 +428,6 @@ export const TextField = ({
                             <br />
                         </>
                     )}
-
                     {error || helperText}
                 </p>
             )}

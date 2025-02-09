@@ -16,7 +16,11 @@ import { swaggerSpec } from '../src/swagger';
 import userRotes from '../src/routes/user';
 import securityRoutes from '../src/routes/security';
 import mapRoutes from '../src/routes/map';
-import { clientHandler, decryptPayload } from '../src/handler/security';
+import {
+    clientHandler,
+    decryptPayload,
+    inputValidationMiddleware,
+} from '../src/handler/security';
 
 //
 const app = express();
@@ -50,6 +54,7 @@ app.use('/api-docs', swaggerUI.serve, swaggerUI.setup(swaggerSpec));
 
 app.use(decryptPayload);
 app.use(logAccess);
+app.use(inputValidationMiddleware);
 
 app.use('/v1/user', userRotes);
 app.use('/v1/security', securityRoutes);
