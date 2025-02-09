@@ -1,6 +1,5 @@
 /// <reference types="cypress" />
 
-import React from 'react';
 import { FormBuilder } from '../../src/app/components/form/main';
 
 describe('Form component', () => {

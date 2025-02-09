@@ -10,6 +10,10 @@ input::-webkit-inner-spin-button {
     margin: 0;
 }
 
+body, h1, h2, h3, h4, h5, h6, p, span, button, input, select, textarea{
+    font-family: 'Inter' !important;
+  }
+
 /* Firefox */
 input[type='number'] {
     -moz-appearance: textfield;
@@ -172,3 +176,73 @@ path {
     pointer-events: none;
     @apply !transition-none !duration-0;
 }
+
+@keyframes moveIndicator {
+    0% { top: 0; }
+    50% { top: 35%; }
+    100% { top: 73%; }
+}
+
+.moving-bar {
+    animation: moveIndicator 9s infinite ease-in-out;
+}
+
+@keyframes textColorChange {
+    0% { color: #202124; } 
+    100% { color: #20212499; }  /* Orange */
+}
+
+/* Each p tag gets a delay so they change color one after another */
+.animated-text:nth-child(1) {
+    animation: textColorChange 9s infinite ease-in-out;
+}
+
+.animated-text:nth-child(2) {
+    animation: textColorChange 9s infinite ease-in-out;
+    animation-delay: 3s;
+}
+
+.animated-text:nth-child(3) {
+    animation: textColorChange 9s infinite ease-in-out;
+    animation-delay: 6s; 
+}
+
+.green-linear {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    /* height: 500px; */
+    width: 100%;
+    background: linear-gradient(rgba(49, 88, 150, 0) 0%, #00482F 100%);
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('../../public/fonts/inter/Inter-Regular.ttf') format('truetype');
+    font-weight: 400;
+  }
+  
+  @font-face {
+    font-family: 'Inter';
+    src: url('../../public/fonts/inter/Inter-Medium.ttf') format('truetype');
+    font-weight: 500;
+  }
+  
+  @font-face {
+    font-family: 'Inter';
+    src: url('../../public/fonts/inter/Inter-Bold.ttf') format('truetype');
+    font-weight: 700;
+  }
+  
+  @font-face {
+    font-family: 'Inter';
+    src: url('../../public/fonts/inter/Inter-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+  }
+  
+  @font-face {
+    font-family: 'Inter';
+    src: url('../../public/fonts/inter/Inter-Thin.ttf')
+      format('truetype');
+    font-weight: 300;
+  }

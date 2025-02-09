@@ -29,7 +29,8 @@ const Private = ({
 };
 
 //
-const MainPage = lazy(() => import('src/app/pages/main'));
+const Layout = lazy(() => import('src/app/pages/layout'));
+// const MainPage = lazy(() => import('src/app/pages/main'));
 const SignInPage = lazy(() => import('src/app/pages/authentication/signIn'));
 const SignUpPage = lazy(() => import('src/app/pages/authentication/signUp'));
 const ForgotPasswordPage = lazy(
@@ -41,13 +42,14 @@ const ResetPasswordPage = lazy(
 const VerificationPage = lazy(
     () => import('src/app/pages/authentication/verification')
 );
+const HomePage = lazy(() => import('src/app/pages/landing/home'));
+const ResdentialPage = lazy(() => import('src/app/pages/landing/residential'));
+const CommercialPage = lazy(() => import('src/app/pages/landing/commercial'));
+const ProtectionPage = lazy(() => import('src/app/pages/landing/protection'));
+const ContactPage = lazy(() => import('src/app/pages/landing/contact'));
 
 const Router = () =>
     useRoutes([
-        {
-            path: routes.root,
-            element: <MainPage />,
-        },
         {
             path: routes.signIn,
             element: (
@@ -87,6 +89,32 @@ const Router = () =>
                     <VerificationPage />
                 </Private>
             ),
+        },
+        {
+            path: routes.root,
+            element: <Layout />,
+            children: [
+                {
+                    path: routes.home,
+                    element: <HomePage />,
+                },
+                {
+                    path: routes.residential,
+                    element: <ResdentialPage />,
+                },
+                {
+                    path: routes.commercial,
+                    element: <CommercialPage />,
+                },
+                {
+                    path: routes.protections,
+                    element: <ProtectionPage />,
+                },
+                {
+                    path: routes.contact,
+                    element: <ContactPage />,
+                },
+            ]
         },
         {
             path: '*',

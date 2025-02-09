@@ -169,6 +169,11 @@ module.exports = {
             fuchsia: colors.fuchsia,
             pink: colors.pink,
             rose: colors.rose,
+            primary: {
+                300: '#DDFA88',
+                400: '#267F4C',
+                500: '#00482F',
+            },
         }),
         columns: {
             auto: 'auto',
@@ -317,33 +322,7 @@ module.exports = {
             DEFAULT: '1',
         },
         fontFamily: {
-            sans: [
-                'ui-sans-serif',
-                'system-ui',
-                'sans-serif',
-                '"Apple Color Emoji"',
-                '"Segoe UI Emoji"',
-                '"Segoe UI Symbol"',
-                '"Noto Color Emoji"',
-            ],
-            serif: [
-                'ui-serif',
-                'Georgia',
-                'Cambria',
-                '"Times New Roman"',
-                'Times',
-                'serif',
-            ],
-            mono: [
-                'ui-monospace',
-                'SFMono-Regular',
-                'Menlo',
-                'Monaco',
-                'Consolas',
-                '"Liberation Mono"',
-                '"Courier New"',
-                'monospace',
-            ],
+            inter: ["Inter !important"],
         },
         fontSize: {
             xs: ['0.75rem', { lineHeight: '1rem' }],
@@ -1086,7 +1065,15 @@ module.exports = {
         function ({ addUtilities }) {
             addUtilities({
                 '.app-button': {
-                    '@apply px-4 py-2 rounded-xl w-fit flex items-center border justify-center hover:bg-black hover:text-white hover:dark:bg-white hover:dark:text-black hover:shadow-[0_0_10px_5px_#ffffff50] transition-all duration-300':
+                    '@apply px-8 py-2 rounded-xl w-fit flex items-center border rounded border-primary-400 justify-center hover:bg-black hover:text-white hover:dark:bg-gray-100 hover:dark:text-black hover:shadow-[0_0_10px_5px_#ffffff50] transition-all duration-300':
+                        {},
+                },
+                '.app-button-fill': {
+                    '@apply px-8 py-2 rounded-xl w-fit flex items-center border rounded justify-center hover:bg-black hover:text-white hover:dark:bg-white hover:dark:text-black hover:shadow-[0_0_10px_5px_#ffffff50] transition-all duration-300 bg-primary-400 text-white':
+                        {},
+                },
+                '.app-secondary-button-fill': {
+                    '@apply px-8 py-2 rounded-xl w-fit flex items-center border rounded justify-center hover:bg-black hover:text-white hover:dark:bg-white hover:dark:text-black hover:shadow-[0_0_10px_5px_#ffffff50] transition-all duration-300 bg-primary-300 text-black':
                         {},
                 },
                 '.app-menu': {

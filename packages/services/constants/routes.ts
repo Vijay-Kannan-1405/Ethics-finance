@@ -7,4 +7,9 @@ export const routes = {
     forgotPassword: `${baseURL}forgot-password`,
     resetPassword: `${baseURL}reset-password`,
     verify: `${baseURL}verify`,
+    home: `${baseURL}home`,
+    residential: `${baseURL}residential`,
+    commercial: `${baseURL}commercial`,
+    protections: `${baseURL}protections`,
+    contact: `${baseURL}contact`,
 };
