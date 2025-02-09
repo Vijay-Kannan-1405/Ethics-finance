@@ -181,7 +181,7 @@ export const TextField = ({
         if (type === 'number') {
             const char = String.fromCharCode(event.charCode);
             if (
-                !/[0-9]/.test(char) &&
+                !/[0-9\\.]/.test(char) &&
                 ![8, 9, 13, 37, 39].includes(event.charCode)
             ) {
                 event.preventDefault();

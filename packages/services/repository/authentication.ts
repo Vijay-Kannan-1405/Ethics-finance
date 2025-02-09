@@ -1,4 +1,5 @@
 import { Request } from '../libraries/api';
+import { calculateFileChecksum, encrypt } from './utils';
 
 //
 export const login = (payload: { email: string; password: string }) =>
@@ -137,3 +138,36 @@ export const logout = (all = false) =>
         window.logout();
         return res.error ? res : res?.data?.user;
     });
+
+export const uploadFile = async (file: File) => {
+    const formData = new FormData();
+    formData.append('file', file, file.name);
+
+    const checkSum = await calculateFileChecksum(file);
+    const payload = {
+        checkSum,
+    };
+    const encryptedData = await encrypt(payload);
+    for (const [key, value] of Object.entries(encryptedData)) {
+        formData.append(key, value as string);
+    }
+
+    return await Request(
+        {
+            method: 'post',
+            url: 'v1/utils/file-upload',
+        },
+        formData,
+        {
+            'Content-Type': 'multipart/form-data',
+        }
+    ).then((res) => {
+        if (res.error) {
+            window.showToast({
+                type: res.error ? 'error' : 'success',
+                message: res.message,
+            });
+        }
+        return res.data || '';
+    });
+};

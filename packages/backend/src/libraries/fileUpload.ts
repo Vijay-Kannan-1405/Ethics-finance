@@ -5,7 +5,15 @@ import path from 'path';
 export const fileUpload = multer({
     storage: multer.diskStorage({
         destination: function (_, __, cb) {
-            cb(null, path.join(__dirname, '../../../assets/files'));
+            cb(
+                null,
+                path.join(
+                    __dirname,
+                    process.env.MODE === 'development'
+                        ? '../../../assets/files'
+                        : '../assets/files'
+                )
+            );
         },
         filename: function (_, file, cb) {
             cb(null, Date.now() + '-' + file.originalname);
