@@ -64,7 +64,6 @@ export const loginController: IMiddleWare = async (req, res, next) => {
             sameSite: 'strict',
             maxAge: +process.env.REFRESH_TOKEN_EXPIRES_IN!,
         });
-
         res.status(200).json({
             message: messages.responses.success,
             data: result,

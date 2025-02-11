@@ -69,12 +69,15 @@ export default () => {
     //
     return (
         <div className="flex flex-col gap-5 items-center justify-center h-screen w-screen">
-            <div className="max-w-[400px] w-full flex flex-col gap-2 p-2">
-                <p className="text-4xl font-bold">Reset Password</p>
+            <div className="max-w-sm w-full flex flex-col gap-3 app-container">
+                <p className="text-4xl font-bold text-center text-primary-500 mb-5">
+                    Reset Password
+                </p>
                 <FormBuilder
                     form={form}
                     call={call}
                     buttonText="Change Password"
+                    buttonClass="app-button-fill !w-full"
                     layoutClass="gap-1"
                 />
             </div>

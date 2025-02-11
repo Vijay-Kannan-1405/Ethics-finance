@@ -281,19 +281,19 @@ export const TextField = ({
                 </div>
             ) : (
                 <div
-                    className={`flex text-md border hover:border-gray-500 text-md w-full rounded-xl relative items-center gap-1 transition-border duration-300 ${layoutClass} ${disabled ? 'bg-gray-200 dark:bg-gray-600 text-gray-400 dark:text-gray-300' : ''}`}
+                    className={`flex text-md border hover:border-gray-500 text-md w-full rounded-md relative items-center gap-1 transition-border duration-300 ${layoutClass} ${disabled ? 'bg-gray-200 dark:bg-gray-600 text-gray-400 dark:text-gray-300' : ''}`}
                 >
                     {startIcon}
                     {['date', 'datetime-local'].includes(type) && (
                         <SvgIcon
                             path="/icons/svg/calendar.svg"
-                            className="!w-6 !h-6 m-auto ml-2 !text-current"
+                            className="!w-6 !h-6 m-auto ml-3 !text-current"
                         ></SvgIcon>
                     )}
                     {type === 'time' && (
                         <SvgIcon
                             path="/icons/svg/time.svg"
-                            className="!w-6 !h-6 m-auto ml-2 !text-current"
+                            className="!w-6 !h-6 m-auto ml-3 !text-current"
                         ></SvgIcon>
                     )}
                     {type === 'textarea' ? (
@@ -303,7 +303,7 @@ export const TextField = ({
                             placeholder={placeHolder}
                             disabled={disabled}
                             rows={rows}
-                            className={`w-full rounded-xl outline-none bg-transparent ${size}`}
+                            className={`w-full rounded-md outline-none bg-transparent ${size}`}
                             style={{ resize: 'none' }}
                             onChange={handleInput}
                             value={value}
@@ -324,7 +324,7 @@ export const TextField = ({
                             min={min}
                             max={max}
                             // format={format}
-                            className={`text-md w-full rounded-xl outline-none bg-transparent ${size}`}
+                            className={`text-md w-full rounded-md outline-none bg-transparent ${size}`}
                             autoComplete="off"
                             onInput={limitInput}
                             onKeyPress={filterNumericInput}

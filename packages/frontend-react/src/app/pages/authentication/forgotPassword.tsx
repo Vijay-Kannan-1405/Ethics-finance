@@ -34,21 +34,24 @@ export default () => {
 
     return (
         <div className="flex flex-col gap-5 items-center justify-center h-screen w-screen">
-            <div className="max-w-[400px] w-full flex flex-col gap-2 p-2">
-                <p className="text-4xl font-bold">Forgot Password</p>
+            <div className="max-w-sm w-full flex flex-col gap-3 app-container">
+                <p className="text-4xl font-bold text-center text-primary-500 mb-5">
+                    Forgot Password
+                </p>
                 <FormBuilder
                     form={form}
                     call={call}
                     buttonText="Request reset password link"
+                    buttonClass="app-button-fill !w-full"
                     layoutClass="gap-1"
                 />
-                <div className="w-full border-t border-gray-600"></div>
-                <div
+                <div className="w-full border-t"></div>
+                <p
+                    className="text-center text-sm text-gray-400 hover:text-current cursor-pointer"
                     onClick={() => navigate(routes.signIn)}
-                    className="text-md underline text-gray-500 hover:text-current"
                 >
                     Back to login
-                </div>
+                </p>
             </div>
         </div>
     );

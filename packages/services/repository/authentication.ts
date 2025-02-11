@@ -19,11 +19,7 @@ export const login = (payload: { email: string; password: string }) =>
         return res;
     });
 
-export const register = (payload: {
-    name: string;
-    email: string;
-    password: string;
-}) =>
+export const register = (payload: Record<string, string>) =>
     Request(
         {
             method: 'post',

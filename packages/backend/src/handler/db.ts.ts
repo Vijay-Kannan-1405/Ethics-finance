@@ -19,6 +19,7 @@ export class MYSQLConnection {
                 debug: false,
                 multipleStatements: false,
                 charset: 'utf8mb4',
+                timezone: 'Z',
             };
             MYSQLConnection.pool = mysql.createPool(poolOptions);
 
@@ -40,6 +41,7 @@ export class MYSQLConnection {
                 debug: false,
                 multipleStatements: false,
                 charset: 'utf8mb4',
+                timezone: 'Z',
             };
             MYSQLConnection.logspool = mysql.createPool(poolOptions);
 

@@ -9,7 +9,7 @@ import { UserContext } from './context';
 //
 export const UserProvider = ({ children }: { children: ReactNode }) => {
     const [loading, setLoading] = useState(true);
-    const [user, setUser] = useState<ILargeRecord | undefined>();
+    const [user, setUser] = useState<IUser | undefined>();
     const [update, setUpdate] = useState(false);
     const navigate = useNavigate();
 
@@ -23,7 +23,7 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
 
     useEffect(() => {
         window.logout = () => {
-            setUser({ signedIn: false });
+            setUser(undefined);
             window.signedIn = false;
             navigate(routes.root);
         };

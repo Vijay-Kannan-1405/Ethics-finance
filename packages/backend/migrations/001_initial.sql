@@ -12,7 +12,7 @@ CREATE TABLE
         `dob` DATE,
         `profileURL` VARCHAR(100) DEFAULT NULL,
         `status` ENUM ('active', 'inactive') NOT NULL DEFAULT 'active',
-        `role` ENUM ('admin', 'accountant', 'advisor', 'user') NOT NULL DEFAULT 'user',
+        `role` ENUM ('admin', 'introducer', 'caseWorker', 'user') NOT NULL DEFAULT 'user',
         `createdBy` CHAR(36) DEFAULT NULL, -- UUID of admin who created the user
         `passwordHash` BINARY(60) NOT NULL, -- More efficient for bcrypt hashes
         `secretKey` CHAR(64) NOT NULL, -- SHA256 hash for security token
@@ -117,7 +117,7 @@ CREATE TABLE
         `city` VARCHAR(100) NOT NULL,
         `state` VARCHAR(100),
         `country` VARCHAR(100) NOT NULL,
-        `postCode` VARCHAR(20) NOT NULL,
+        `zipCode` VARCHAR(20) NOT NULL,
         `latitude` DECIMAL(10, 8) NOT NULL,
         `longitude` DECIMAL(11, 8) NOT NULL,
         `isDeleted` TINYINT (1) NOT NULL DEFAULT 0,

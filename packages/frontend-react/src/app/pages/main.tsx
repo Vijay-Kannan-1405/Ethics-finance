@@ -21,7 +21,7 @@ export default () => {
 
     const _logout = async () => {
         await logout();
-        user.updateUser();
+        user?.updateUser?.();
     };
 
     return (
@@ -31,7 +31,7 @@ export default () => {
             </h1>
             <p>
                 {user?.signedIn
-                    ? `${user?.name} logged in successfully`
+                    ? `${user?.firstName} ${user?.lastName} logged in successfully`
                     : 'User need to login'}
             </p>
             {user?.signedIn ? (

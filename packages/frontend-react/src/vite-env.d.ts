@@ -44,3 +44,15 @@ interface Event {
     respondWith: (args: any) => void;
     request: any;
 }
+
+interface IUser {
+    userId: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    phoneNumber: string;
+    profileURL: string;
+    signedIn: boolean;
+    loading: boolean;
+    updateUser: () => void;
+}

@@ -38,6 +38,7 @@ export default [
                 ...globals.browser,
                 ...globals.es2024,
                 ILargeRecord: true,
+                IUser: true,
                 ITimer: true,
                 Cypress: true,
                 cy: true,

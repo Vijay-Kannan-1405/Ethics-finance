@@ -77,7 +77,6 @@ export const createUserService: IService<string> = async (data) => {
         email: data.email,
         phoneNumber: data.phoneNumber,
         profileURL: data.profileURL,
-        providerId: data.providerId,
     });
 
     if (!result) throw createError(400, messages.responses.failedToCreateUser);
@@ -87,12 +86,12 @@ export const createUserService: IService<string> = async (data) => {
     await createAddressRepo({
         addressId,
         userId,
-        line1: data.line1,
-        line2: data.line2,
+        doorNo: data.doorNo,
+        street: data.street,
         city: data.city,
         state: data.state,
         country: data.country,
-        postCode: data.postCode,
+        zipCode: data.zipCode,
         latitude: data.latitude,
         longitude: data.longitude,
     });
@@ -142,7 +141,7 @@ export const loginService: IService<{
 
     const isPasswordVerified = await verifyPassword(
         data.password,
-        user.passwordHash
+        user.passwordHash.toString()
     );
     if (!isPasswordVerified) {
         await increaseFailedAttemptRepo(user.userId);
@@ -231,7 +230,7 @@ export const requestVerificationService: IService<string> = async (data) => {
             : messages.responses.otpSent;
     }
 
-    return JSON.stringify(response);
+    return Object.values(response).join(' ').trim();
 };
 
 export const verificationEmailService = async (payload: {
@@ -384,12 +383,12 @@ export const createAddressService: IService<string> = async (data) => {
     const result = await createAddressRepo({
         addressId,
         userId: data.userId,
-        line1: data.line1,
-        line2: data.line2,
+        doorNo: data.doorNo,
+        street: data.street,
         city: data.city,
         state: data.state,
         country: data.country,
-        postCode: data.postCode,
+        zipCode: data.zipCode,
         latitude: data.latitude,
         longitude: data.longitude,
     });
@@ -408,12 +407,12 @@ export const addressListService: IService<Record<string, string>[]> = async (
 
 export const updateAddressService: IService<string> = async (data) => {
     const result = await updateAddressRepo(data.addressId, {
-        line1: data.line1,
-        line2: data.line2,
+        doorNo: data.doorNo,
+        street: data.street,
         city: data.city,
         state: data.state,
         country: data.country,
-        postCode: data.postCode,
+        zipCode: data.zipCode,
     });
 
     if (!result) throw createError(400, messages.responses.addressUpdateFailed);

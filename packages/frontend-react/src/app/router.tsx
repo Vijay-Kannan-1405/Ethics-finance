@@ -5,6 +5,7 @@ import { Navigate, useRoutes } from 'react-router-dom';
 import { routes } from 'services/constants/routes';
 import { UserContext } from 'src/providers/context';
 import { CommonPage } from 'src/app/components/page';
+import { Loading } from 'src/app/components/loading';
 
 //
 const Private = ({
@@ -16,7 +17,7 @@ const Private = ({
 }) => {
     const user = useContext(UserContext);
 
-    if (user?.loading) return <>Loading</>;
+    if (user?.loading) return <Loading />;
 
     if (
         (Boolean(user?.signedIn) && protect) ||
@@ -32,6 +33,9 @@ const Private = ({
 const MainPage = lazy(() => import('src/app/pages/main'));
 const SignInPage = lazy(() => import('src/app/pages/authentication/signIn'));
 const SignUpPage = lazy(() => import('src/app/pages/authentication/signUp'));
+const RegistrationCompletePage = lazy(
+    () => import('src/app/pages/authentication/registrationComplete')
+);
 const ForgotPasswordPage = lazy(
     () => import('src/app/pages/authentication/forgotPassword')
 );
@@ -61,6 +65,14 @@ const Router = () =>
             element: (
                 <Private>
                     <SignUpPage />
+                </Private>
+            ),
+        },
+        {
+            path: routes.registerComplete,
+            element: (
+                <Private>
+                    <RegistrationCompletePage />
                 </Private>
             ),
         },

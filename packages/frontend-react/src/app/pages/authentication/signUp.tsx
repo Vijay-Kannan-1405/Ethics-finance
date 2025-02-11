@@ -1,101 +1,369 @@
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
     emailRegex,
     fullNameRegex,
     passwordRegex,
+    phoneNumberRegex,
 } from 'services/constants/regex';
 import { routes } from 'services/constants/routes';
 import {
     register,
     requestVerification,
 } from 'services/repository/authentication';
+import {
+    IAddress,
+    type IPlace,
+    findPlaces,
+    getPlaceDetail,
+} from 'services/repository/address';
 import { IFormField } from 'src/app/components/form/form.types';
 import { FormBuilder } from 'src/app/components/form/main';
 
 //
-const form = {
-    name: {
-        label: 'Name',
-        placeHolder: 'Enter your name',
-        type: 'text',
-        required: true,
-        value: '',
-        requiredLabel: 'Please enter your name',
-        validations: [
-            {
-                type: 'regex',
-                validate: fullNameRegex,
-                message: 'Invalid name',
-            },
-        ],
-    },
-    email: {
-        label: 'Email',
-        placeHolder: 'Enter your email',
-        type: 'text',
-        required: true,
-        value: '',
-        requiredLabel: 'Please enter your email',
-        validations: [
-            {
-                type: 'regex',
-                validate: emailRegex,
-                message: 'Invalid email',
-            },
-        ],
-    },
-    password: {
-        label: 'Password',
-        placeHolder: 'Enter your password',
-        type: 'password',
-        required: true,
-        value: '',
-        requiredLabel: 'Please enter your password',
-        validations: [
-            {
-                type: 'regex',
-                validate: passwordRegex,
-                message:
-                    'Password must contain at least one uppercase letter, one lower case, one number, one symbol(@$!%*?&#), and be at least 8 characters long',
-            },
-        ],
-    },
-    confirmPassword: {
-        label: 'Confirm Password',
-        placeHolder: 'Re-enter your password',
-        type: 'password',
-        required: true,
-        value: '',
-        requiredLabel: 'Please enter confirmation password',
-    },
-} as Record<string, IFormField>;
 
 export default () => {
+    const [data, setData] = useState<Record<string, string>>({});
+    const [step, setStep] = useState(0);
+    const [inputText, setInputText] = useState('');
+    const [places, setPlaces] = useState<IPlace[]>([]);
+    const [placeId, setPlaceId] = useState('');
+    const [localAddress, setLocalAddress] =
+        useState<Omit<IAddress, 'addressId'>>();
     const navigate = useNavigate();
 
-    const call = async (payload: ILargeRecord) => {
-        const res = await register(payload);
-        if (!res.error) await requestVerification({ email: payload.email });
-        return !res.error;
+    const form = useMemo(
+        () =>
+            (
+                ({
+                    0: {
+                        firstName: {
+                            label: 'First Name',
+                            placeHolder: 'Enter your first name',
+                            type: 'text',
+                            required: true,
+                            value: data?.firstName || '',
+                            requiredLabel: 'Please enter your first name',
+                            validations: [
+                                {
+                                    type: 'regex',
+                                    validate: fullNameRegex,
+                                    message: 'Invalid first name',
+                                },
+                            ],
+                        },
+                        lastName: {
+                            label: 'Last Name',
+                            placeHolder: 'Enter your last name',
+                            type: 'text',
+                            required: true,
+                            value: data?.lastName || '',
+                            requiredLabel: 'Please enter your last name',
+                            validations: [
+                                {
+                                    type: 'regex',
+                                    validate: fullNameRegex,
+                                    message: 'Invalid last name',
+                                },
+                            ],
+                        },
+                        dob: {
+                            label: 'Date of birth',
+                            placeHolder: 'Select your DOB',
+                            type: 'date',
+                            required: true,
+                            value: data?.dob || '',
+                            requiredLabel: 'Please select your DOB',
+                        },
+                    },
+                    1: {
+                        email: {
+                            label: 'Email',
+                            placeHolder: 'Enter your email',
+                            type: 'text',
+                            required: true,
+                            value: data?.email || '',
+                            requiredLabel: 'Please enter your email',
+                            validations: [
+                                {
+                                    type: 'regex',
+                                    validate: emailRegex,
+                                    message: 'Invalid email',
+                                },
+                            ],
+                        },
+                        phoneNumber: {
+                            label: 'Phone number',
+                            placeHolder: 'Enter your phone number',
+                            type: 'text',
+                            required: true,
+                            value: data?.phoneNumber || '',
+                            requiredLabel: 'Please enter your phone number',
+                            validations: [
+                                {
+                                    type: 'regex',
+                                    validate: phoneNumberRegex,
+                                    message: 'Invalid phone number',
+                                },
+                            ],
+                        },
+                        password: {
+                            label: 'Password',
+                            placeHolder: 'Enter your password',
+                            type: 'password',
+                            required: true,
+                            value: data?.password || '',
+                            requiredLabel: 'Please enter your password',
+                            validations: [
+                                {
+                                    type: 'regex',
+                                    validate: passwordRegex,
+                                    message:
+                                        'Password must contain at least one uppercase letter, one lower case, one number, one symbol(@$!%*?&#), and be at least 8 characters long',
+                                },
+                            ],
+                        },
+                    },
+                    2: {
+                        findAddress: {
+                            label: 'Find your address',
+                            type: 'autocomplete',
+                            options: places.map((p) => ({
+                                id: p.place_id,
+                                label: p.description,
+                            })),
+                            disableFilter: true,
+                            onChange: (field) => {
+                                if (field.id) {
+                                    setPlaceId(field.value);
+                                } else {
+                                    setInputText(field.value);
+                                }
+                            },
+                            value: data?.findAddress || inputText,
+                            required: true,
+                            requiredLabel: 'Please find your address here',
+                        },
+                        doorNo: {
+                            label: 'Door No',
+                            placeHolder: 'Enter your door no',
+                            type: 'text',
+                            required: true,
+                            value: data?.doorNo || localAddress?.doorNo || '',
+                            requiredLabel: 'Please enter door no',
+                        },
+                        street: {
+                            label: 'Address line 2',
+                            placeHolder: 'Enter your street',
+                            type: 'text',
+                            required: true,
+                            value: data?.street || localAddress?.street || '',
+                            requiredLabel: 'Please enter street',
+                        },
+                        city: {
+                            label: 'City',
+                            placeHolder: 'Enter your city',
+                            type: 'text',
+                            required: true,
+                            value: data?.city || localAddress?.city || '',
+                            requiredLabel: 'Please enter city',
+                        },
+                        state: {
+                            label: 'State',
+                            placeHolder: 'Enter your state',
+                            type: 'text',
+                            required: true,
+                            value: data?.state || localAddress?.state || '',
+                            requiredLabel: 'Please enter state',
+                        },
+                        zipCode: {
+                            label: 'Zip code',
+                            placeHolder: 'Enter your zip code',
+                            type: 'text',
+                            required: true,
+                            value: data?.zipCode || localAddress?.zipCode || '',
+                            requiredLabel: 'Please enter zip code',
+                        },
+                        country: {
+                            label: 'Country',
+                            placeHolder: 'Enter your country',
+                            type: 'text',
+                            required: true,
+                            value: data?.country || localAddress?.country || '',
+                            requiredLabel: 'Please enter country',
+                        },
+                    },
+                }) as Record<string, Record<string, IFormField>>
+            )[step],
+        [step, places?.length, localAddress, inputText, data]
+    );
+
+    const previous = () => {
+        if (step === 0) navigate(routes.signIn);
+        else setStep((prev) => prev - 1);
     };
+
+    const call = async (payload: ILargeRecord) => {
+        if (step === 3) {
+            const res = await register(data);
+            if (!res.error) {
+                await requestVerification({ email: data.email });
+                navigate(routes.registerComplete);
+            }
+            return !res.error;
+        } else {
+            setStep((prev) => prev + 1);
+            setData((prev) => ({ ...prev, ...payload }));
+            return false;
+        }
+    };
+
+    useEffect(() => {
+        if (inputText) {
+            const timer = setTimeout(() => {
+                findPlaces(inputText).then((res) => setPlaces(res));
+            }, 500);
+
+            return () => {
+                clearTimeout(timer);
+            };
+        }
+    }, [inputText]);
+
+    useEffect(() => {
+        if (placeId) {
+            getPlaceDetail(placeId).then((res) => {
+                let doorNo = '';
+                let street = '';
+                let city = '';
+                let state = '';
+                let country = '';
+                let zipCode = '';
+
+                const location = res.geometry.location;
+
+                for (const component of res.address_components) {
+                    const componentType = component.types[0];
+
+                    switch (componentType) {
+                        case 'street_number':
+                            doorNo = component.long_name;
+                            break;
+
+                        case 'route':
+                            street = component.long_name;
+                            break;
+
+                        case 'locality':
+                            city = component.long_name;
+                            break;
+
+                        case 'postal_town':
+                            city = component.long_name;
+                            break;
+
+                        case 'administrative_area_level_1':
+                            state = component.long_name;
+                            break;
+
+                        case 'country':
+                            country = component.long_name;
+                            break;
+
+                        case 'postal_code':
+                            zipCode = component.long_name;
+                            break;
+
+                        case 'postal_code_suffix':
+                            zipCode += `-${component.long_name}`;
+                            break;
+                    }
+                }
+
+                setLocalAddress({
+                    doorNo,
+                    street,
+                    city,
+                    state,
+                    country,
+                    zipCode,
+                    latitude: location.lat,
+                    longitude: location.lng,
+                });
+                setData((prev) => ({
+                    ...prev,
+                    latitude: location.lat,
+                    longitude: location.lng,
+                }));
+            });
+        }
+    }, [placeId]);
 
     return (
         <div className="flex flex-col gap-5 items-center justify-center h-screen w-screen">
-            <div className="max-w-[400px] w-full flex flex-col gap-2 p-2">
-                <p className="text-4xl font-bold">Sign Up</p>
+            <p className="text-4xl font-bold">Customer Registration</p>
+            <div className="max-w-2xl w-full bg-gray-200 rounded-full h-2.5 dark:bg-gray-700">
+                <div
+                    className="bg-blue-600 h-2.5 rounded-full"
+                    style={{ width: `${step * 25}%` }}
+                ></div>
+            </div>
+            <div className="max-w-2xl w-full flex flex-col gap-2 app-container">
+                <p className="text-2xl font-bold">Personal Information</p>
+                {step === 3 ? (
+                    <div className="flex flex-col gap-2">
+                        <p className="text-xl font-bold">
+                            Review Your Information
+                        </p>
+                        <p>
+                            <b>Name</b> : {`${data.firstName} ${data.lastName}`}
+                        </p>
+                        <p>
+                            <b>Date of birth</b> : {data.dob}
+                        </p>
+                        <p>
+                            <b>Email</b> : {data.email}
+                        </p>
+                        <p>
+                            <b>Phone</b> : {data.phoneNumber}
+                        </p>
+                        <p>
+                            <b>Address</b> :{' '}
+                            {[
+                                data.doorNo,
+                                data.street,
+                                data.city,
+                                data.zipCode,
+                                data.country,
+                            ].join(', ')}
+                        </p>
+                    </div>
+                ) : (
+                    <></>
+                )}
                 <FormBuilder
                     form={form}
                     call={call}
-                    buttonText="Sign Up"
+                    buttonClass="self-end ml-auto app-button-fill"
                     layoutClass="gap-1"
+                    formBottom={
+                        <div className="flex justify-between gap-2 my-3">
+                            <button
+                                className="app-button"
+                                type="button"
+                                onClick={previous}
+                            >
+                                Previous
+                            </button>
+                            <button
+                                className="app-button-fill ml-auto"
+                                type="submit"
+                            >
+                                {step === 3 ? 'Complete Registration' : 'Next'}
+                            </button>
+                        </div>
+                    }
                 />
-                <div className="w-full border-t border-gray-600"></div>
-                <div
-                    onClick={() => navigate(routes.signIn)}
-                    className="text-md underline text-gray-500 hover:text-current"
-                >
-                    Already have an account?
-                </div>
             </div>
         </div>
     );

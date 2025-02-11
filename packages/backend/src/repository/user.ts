@@ -21,10 +21,9 @@ export const createUserRepo = async ({
     phoneNumber,
     profileURL,
     passwordHash,
-    providerId,
     secretKey,
 }: IUser) => {
-    const query = `INSERT INTO users (userId, firstName, lastName, dob, email, phoneNumber, profileURL, passwordHash, providerId, secretKey) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+    const query = `INSERT INTO users (userId, firstName, lastName, dob, email, phoneNumber, profileURL, passwordHash, secretKey) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)`;
 
     const queryResponse = await executeQuery(query, [
         userId,
@@ -35,7 +34,6 @@ export const createUserRepo = async ({
         phoneNumber,
         profileURL,
         passwordHash,
-        providerId,
         secretKey,
     ]);
 
@@ -112,7 +110,7 @@ export const checkUserVerifiedRepo = async (source: string) => {
 };
 
 export const getUserByIdRepo = async (userId: string) => {
-    const query = `SELECT userId, name, email, phoneNumber, profileURL FROM users WHERE userId=? AND status='active' AND isDeleted=0`;
+    const query = `SELECT userId, firstName, lastName, email, phoneNumber, profileURL FROM users WHERE userId=? AND status='active' AND isDeleted=0`;
 
     const queryResponse = await executeQuery(query, [userId]);
 
@@ -203,26 +201,26 @@ export const updateSecretKeyRepo = async (
 export const createAddressRepo = async ({
     addressId,
     userId,
-    line1,
-    line2,
+    doorNo,
+    street,
     city,
     state,
     country,
-    postCode,
+    zipCode,
     latitude,
     longitude,
 }: IAddress) => {
-    const query = `INSERT INTO addresses (addressId, userId, line1, line2, city, state, country, postCode, latitude, longitude) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+    const query = `INSERT INTO addresses (addressId, userId, doorNo, street, city, state, country, zipCode, latitude, longitude) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
 
     const queryResponse = await executeQuery(query, [
         addressId,
         userId,
-        line1,
-        line2,
+        doorNo,
+        street,
         city,
         state,
         country,
-        postCode,
+        zipCode,
         latitude,
         longitude,
     ]);
@@ -231,7 +229,7 @@ export const createAddressRepo = async ({
 };
 
 export const addressListRepo = async (userId: string) => {
-    const query = `SELECT addressId, line1, line2, city, state, country, postCode, latitude, longitude FROM addresses WHERE userId=? AND isDeleted=0`;
+    const query = `SELECT addressId, doorNo, street, city, state, country, zipCode, latitude, longitude FROM addresses WHERE userId=? AND isDeleted=0`;
 
     const queryResponse = await executeQuery(query, [userId]);
 
@@ -278,19 +276,18 @@ export interface IUser {
     phoneNumber: string | null;
     profileURL: string | null;
     passwordHash: string | null;
-    providerId: string | null;
     secretKey: string;
 }
 
 export interface IAddress {
     addressId: string;
     userId: string;
-    line1: string;
-    line2: string;
+    doorNo: string;
+    street: string;
     city: string;
     state: string;
     country: string;
-    postCode: string;
+    zipCode: string;
     latitude: number;
     longitude: number;
 }
