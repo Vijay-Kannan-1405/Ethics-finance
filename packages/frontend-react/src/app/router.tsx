@@ -95,6 +95,10 @@ const Router = () =>
             element: <Layout />,
             children: [
                 {
+                    path: routes.root,
+                    element: <Navigate to={routes.home} replace />,
+                },
+                {
                     path: routes.home,
                     element: <HomePage />,
                 },
@@ -114,7 +118,7 @@ const Router = () =>
                     path: routes.contact,
                     element: <ContactPage />,
                 },
-            ]
+            ],
         },
         {
             path: '*',
