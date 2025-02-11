@@ -1,4 +1,3 @@
-
 import { motion } from 'framer-motion';
 // import { FormBuilder } from 'src/app/components/form/main';
 // import { IFormField } from 'src/app/components/form/form.types';
@@ -60,9 +59,9 @@ const Home = () => {
                 <div className="flex flex-col lg:flex-row gap-6">
                     {/* Left Section */}
                     <div className="w-full lg:w-1/2">
-                <h1 className="font-medium text-2xl md:text-[48px] my-8">
-                    We are here to help
-                </h1>
+                        <h1 className="font-medium text-2xl md:text-[48px] my-8">
+                            We are here to help
+                        </h1>
                         <div className="flex gap-2">
                             <div className="bg-[#F5F5F5] mr-2 w-2 overflow-hidden relative rounded-sm">
                                 <div className="bg-primary-500 h-[50px] w-2 absolute moving-bar" />
@@ -109,7 +108,7 @@ const Home = () => {
                     </div>
                 </div>
             </div>
-           
+
             <div>
                 <div className="bg-primary-300 h-[120px] md:h-[120px] flex items-center">
                     <p className="px-6 md:px-20 text-2xl md:text-[36px] font-medium text-primary-500 text-center">
@@ -133,9 +132,9 @@ const Home = () => {
                                         Mission is to provide <br /> the best
                                         service & <br /> much more
                                     </h1>
-                                    <button 
-                                    className="app-secondary-button-fill h-12 w-fit !bg-white mt-12"
-                                    // className="mt-4 px-6 py-2 bg-white text-green-700 font-semibold rounded-lg shadow-lg hover:bg-gray-200"
+                                    <button
+                                        className="app-secondary-button-fill h-12 w-fit !bg-white mt-12"
+                                        // className="mt-4 px-6 py-2 bg-white text-green-700 font-semibold rounded-lg shadow-lg hover:bg-gray-200"
                                     >
                                         Discover More
                                     </button>
@@ -148,19 +147,31 @@ const Home = () => {
                                     </h2>
                                     <ul className="space-y-6">
                                         <li className="flex items-center text-white">
-                                            <img src='images/consult.svg' alt='consult' className='mr-4'/>
+                                            <img
+                                                src="images/consult.svg"
+                                                alt="consult"
+                                                className="mr-4"
+                                            />
                                             <span className="text-xl font-medium">
                                                 Consult with Team
                                             </span>
                                         </li>
                                         <li className="flex items-center text-white">
-                                        <img src='images/plan.svg' alt='plan' className='mr-4'/>
+                                            <img
+                                                src="images/plan.svg"
+                                                alt="plan"
+                                                className="mr-4"
+                                            />
                                             <span className="text-xl font-medium">
                                                 We Make a Plan
                                             </span>
                                         </li>
                                         <li className="flex items-center text-white">
-                                        <img src='images/success.svg' alt='success' className='mr-4'/>
+                                            <img
+                                                src="images/success.svg"
+                                                alt="success"
+                                                className="mr-4"
+                                            />
                                             <span className="text-xl font-medium">
                                                 Enjoy the Success
                                             </span>

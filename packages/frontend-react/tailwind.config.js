@@ -322,7 +322,7 @@ module.exports = {
             DEFAULT: '1',
         },
         fontFamily: {
-            inter: ["Inter !important"],
+            inter: ['Inter !important'],
         },
         fontSize: {
             xs: ['0.75rem', { lineHeight: '1rem' }],

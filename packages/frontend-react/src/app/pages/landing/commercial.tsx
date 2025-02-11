@@ -1,7 +1,5 @@
 const commercial = () => {
-  return (
-    <div>commercial</div>
-  )
-}
+    return <div>commercial</div>;
+};
 
-export default commercial
+export default commercial;

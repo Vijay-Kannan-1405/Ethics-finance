@@ -1,8 +1,5 @@
-
 const protection = () => {
-  return (
-    <div>protection</div>
-  )
-}
+    return <div>protection</div>;
+};
 
-export default protection
+export default protection;
