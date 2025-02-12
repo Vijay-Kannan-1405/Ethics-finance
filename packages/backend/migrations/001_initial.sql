@@ -1,0 +1,161 @@
+USE `ethics_finance`;
+
+-- Users Table
+CREATE TABLE
+    `users` (
+        `id` INT (11) AUTO_INCREMENT PRIMARY KEY,
+        `userId` CHAR(36) NOT NULL UNIQUE, -- Use UUID
+        `firstName` VARCHAR(250) NOT NULL,
+        `lastName` VARCHAR(250) NOT NULL,
+        `email` VARCHAR(100) NOT NULL UNIQUE,
+        `phoneNumber` VARCHAR(15) NOT NULL UNIQUE,
+        `dob` DATE,
+        `profileURL` VARCHAR(100) DEFAULT NULL,
+        `status` ENUM ('active', 'inactive') NOT NULL DEFAULT 'active',
+        `role` ENUM ('admin', 'accountant', 'advisor', 'user') NOT NULL DEFAULT 'user',
+        `createdBy` CHAR(36) DEFAULT NULL, -- UUID of admin who created the user
+        `passwordHash` BINARY(60) NOT NULL, -- More efficient for bcrypt hashes
+        `secretKey` CHAR(64) NOT NULL, -- SHA256 hash for security token
+        `resetPasswordKey` CHAR(64) DEFAULT NULL,
+        `failedAttempts` INT (11) NOT NULL DEFAULT 0,
+        `isSuspended` TINYINT (1) NOT NULL DEFAULT 0,
+        `suspendedAt` TIMESTAMP NULL DEFAULT NULL,
+        `isDeleted` TINYINT (1) NOT NULL DEFAULT 0,
+        `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        `updatedAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        INDEX (`email`),
+        INDEX (`phoneNumber`),
+        INDEX (`status`),
+        FOREIGN KEY (`createdBy`) REFERENCES `users` (`userId`) ON DELETE SET NULL
+    );
+
+LOCK TABLES `users` WRITE;
+
+INSERT INTO
+    `users`
+VALUES
+    (
+        1,
+        'USR-sjnq6apfldglalrgldveuxnbyhwy7vh0',
+        'Admin',
+        'root',
+        'admin@gmail.com',
+        '+123456789',
+        '2000-01-01',
+        NULL,
+        'active',
+        'admin',
+        NULL,
+        '$2a$10$1YmUWZUGEVh1he4e98pLUuoBjqMepRhxI8YAU68SvIqIxekbaEGOO',
+        '4ecuyapv2x',
+        NULL,
+        0,
+        0,
+        NULL,
+        0,
+        '2025-01-26 03:23:15',
+        '2025-01-26 05:16:56'
+    );
+
+UNLOCK TABLES;
+
+-- Verifications
+CREATE TABLE
+    `verifications` (
+        `id` INT (11) AUTO_INCREMENT,
+        `source` VARCHAR(255) NOT NULL, -- The actual source (email)
+        `verified` INT (11) NOT NULL DEFAULT 0,
+        `code` CHAR(6),
+        `isDeleted` INT (11) NOT NULL DEFAULT 0,
+        `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+        `updatedAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP() ON UPDATE CURRENT_TIMESTAMP(),
+        PRIMARY KEY (`id`)
+    );
+
+LOCK TABLES `verifications` WRITE;
+
+INSERT INTO
+    `verifications`
+VALUES
+    (
+        1,
+        'admin@gmail.com',
+        1,
+        '',
+        0,
+        '2025-01-26 03:23:05',
+        '2025-01-26 03:23:15'
+    );
+
+UNLOCK TABLES;
+
+CREATE INDEX idx_source ON `verifications` (`source`);
+
+-- User Assignment (User-Advisor Mapping)
+CREATE TABLE
+    `user_handler` (
+        `id` INT (11) AUTO_INCREMENT PRIMARY KEY,
+        `userId` CHAR(36) NOT NULL,
+        `advisorId` CHAR(36) NOT NULL,
+        `status` ENUM ('pending', 'approved', 'rejected') NOT NULL DEFAULT 'pending',
+        `isDeleted` TINYINT (1) NOT NULL DEFAULT 0,
+        `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        `updatedAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        UNIQUE (`userId`, `advisorId`), -- Ensure unique user-advisor pair
+        FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE,
+        FOREIGN KEY (`advisorId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
+    );
+
+-- User Addresses
+CREATE TABLE
+    `addresses` (
+        `id` INT AUTO_INCREMENT PRIMARY KEY,
+        `addressId` VARCHAR(40) NOT NULL UNIQUE,
+        `userId` VARCHAR(40) NOT NULL,
+        `doorNo` VARCHAR(40) NOT NULL,
+        `street` VARCHAR(255) NOT NULL,
+        `city` VARCHAR(100) NOT NULL,
+        `state` VARCHAR(100),
+        `country` VARCHAR(100) NOT NULL,
+        `postCode` VARCHAR(20) NOT NULL,
+        `latitude` DECIMAL(10, 8) NOT NULL,
+        `longitude` DECIMAL(11, 8) NOT NULL,
+        `isDeleted` TINYINT (1) NOT NULL DEFAULT 0,
+        `createdAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        `updatedAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        UNIQUE (`userId`, `addressId`)
+    );
+
+-- User Documents
+CREATE TABLE
+    `users_documents` (
+        `id` INT AUTO_INCREMENT PRIMARY KEY,
+        `userId` CHAR(36) NOT NULL,
+        `uploadType` ENUM ('admin', 'advisor', 'accountant', 'user') NOT NULL DEFAULT 'user',
+        `docType` VARCHAR(40) NOT NULL,
+        `url` TEXT NOT NULL, -- Use TEXT for long URLs
+        `status` ENUM ('pending', 'approved', 'rejected') NOT NULL DEFAULT 'pending',
+        `uploadedUserId` CHAR(36) DEFAULT NULL,
+        `verifiedUserId` CHAR(36) DEFAULT NULL,
+        `isDeleted` TINYINT (1) NOT NULL DEFAULT 0,
+        `createdAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        `updatedAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE,
+        FOREIGN KEY (`uploadedUserId`) REFERENCES `users` (`userId`) ON DELETE SET NULL,
+        FOREIGN KEY (`verifiedUserId`) REFERENCES `users` (`userId`) ON DELETE SET NULL
+    );
+
+-- User Documents
+CREATE TABLE
+    `messages` (
+        `id` INT AUTO_INCREMENT PRIMARY KEY,
+        `chatId` CHAR(36) NOT NULL,
+        `userId` CHAR(36) NOT NULL,
+        `content` TEXT DEFAULT NULL,
+        `fileURL` TEXT DEFAULT NULL,
+        `isReaded` TINYINT (1) NOT NULL DEFAULT 0,
+        `isDeleted` TINYINT (1) NOT NULL DEFAULT 0,
+        `createdAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        `updatedAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
+    );
