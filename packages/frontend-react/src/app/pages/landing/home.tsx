@@ -17,7 +17,7 @@ const Home = () => {
         <div className="w-full">
             {/* Hero Section */}
             <div
-                className="h-auto lg:h-[100vh] w-full bg-no-repeat bg-cover bg-center"
+                className="h-auto lg:h-[100vh] w-full bg-no-repeat bg-cover bg-center "
                 style={{ backgroundImage: `url('images/layout_main.svg')` }}
             >
                 <div className="px-5 py-12 lg:px-20 lg:pt-28 z-10">
