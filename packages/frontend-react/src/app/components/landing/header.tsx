@@ -49,6 +49,7 @@ const Header = () => {
                         </a>
 
                         {/* Dropdown Menu */}
+                        <div className=' absolute w-full h-10 bg-transparent'></div>
                         {val.dropdown && (
                             <div className="absolute left-0 top-10 mt-2 w-48 bg-white shadow-xl drop-shadow-lg rounded-lg p-2 opacity-0 group-hover:opacity-100 group-hover:visible invisible transition-opacity duration-200">
                                 {val.dropdown.map((item) => (
