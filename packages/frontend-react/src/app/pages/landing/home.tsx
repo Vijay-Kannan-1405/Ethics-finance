@@ -17,10 +17,17 @@ const Home = () => {
         <div className="w-full">
             {/* Hero Section */}
             <div
+<<<<<<< HEAD
                 className="h-auto lg:h-[100vh] w-full bg-no-repeat bg-cover bg-center "
                 style={{ backgroundImage: `url('images/layout_main.svg')` }}
             >
                 <div className="px-5 py-12 lg:px-20 lg:pt-28 z-10">
+=======
+                className="h-auto md:h-[calc(100vh-100px)] w-full bg-no-repeat bg-cover"
+                style={{ backgroundImage: `url('images/layout_main.svg')` }}
+            >
+                <div className="p-12 lg:px-20 lg:pt-28">
+>>>>>>> origin/landing_page
                     <div className="flex flex-col gap-6 md:gap-12 sm:w-full md:w-1/2">
                         <motion.p
                             className="text-4xl md:text-[72px]/[82px] font-medium text-white"
@@ -89,21 +96,37 @@ const Home = () => {
                     </div>
 
                     {/* Right Section */}
+<<<<<<< HEAD
                     <div className="flex justify-center gap-2 md:gap-4 w-full lg:w-1/2 px-2 md:px-0">
                         <img
                             src="images/tailored.svg"
                             alt="tailored"
                             className="rounded-md w-28 md:w-44 md:h-auto"
+=======
+                    <div className="flex flex-wrap md:flex-nowrap justify-center gap-4 w-full lg:w-1/2">
+                        <img
+                            src="images/tailored.svg"
+                            alt="tailored"
+                            className="md:w-44 md:h-auto"
+>>>>>>> origin/landing_page
                         />
                         <img
                             src="images/expert.svg"
                             alt="expert"
+<<<<<<< HEAD
                             className="rounded-md w-28 md:w-44 md:h-auto"
+=======
+                            className="md:w-44 md:h-auto"
+>>>>>>> origin/landing_page
                         />
                         <img
                             src="images/streamlined.svg"
                             alt="streamlined"
+<<<<<<< HEAD
                             className="rounded-md w-28 md:w-44 md:h-auto"
+=======
+                            className="md:w-44 md:h-auto"
+>>>>>>> origin/landing_page
                         />
                     </div>
                 </div>
@@ -145,8 +168,13 @@ const Home = () => {
                                     <h2 className="text-5xl text-white font-medium mb-8">
                                         How we work
                                     </h2>
+<<<<<<< HEAD
                                     <ul className="md:space-y-3 lg:space-y-6 ">
                                         <li className="flex  items-center text-white">
+=======
+                                    <ul className="space-y-6">
+                                        <li className="flex items-center text-white">
+>>>>>>> origin/landing_page
                                             <img
                                                 src="images/consult.svg"
                                                 alt="consult"
@@ -156,11 +184,19 @@ const Home = () => {
                                                 Consult with Team
                                             </span>
                                         </li>
+<<<<<<< HEAD
                                         <li className="flex items-center text-white ">
                                             <img
                                                 src="images/plan.svg"
                                                 alt="plan"
                                                 className=" mr-4"
+=======
+                                        <li className="flex items-center text-white">
+                                            <img
+                                                src="images/plan.svg"
+                                                alt="plan"
+                                                className="mr-4"
+>>>>>>> origin/landing_page
                                             />
                                             <span className="text-xl font-medium">
                                                 We Make a Plan
@@ -256,7 +292,11 @@ const Home = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     {/* Form */}
                     <div>
+<<<<<<< HEAD
                         <h2 className="text-2xl md:text-[48px] font-medium mb-4">
+=======
+                        <h2 className="text-[48px] font-medium mb-4">
+>>>>>>> origin/landing_page
                             Determine Your Payments
                         </h2>
                         <p className="text[#202124] mb-6">

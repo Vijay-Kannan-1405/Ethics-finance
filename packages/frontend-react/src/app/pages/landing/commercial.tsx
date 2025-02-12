@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 
@@ -339,3 +340,10 @@ const Commercial = () => {
 };
 
 export default Commercial;
+=======
+const commercial = () => {
+    return <div>commercial</div>;
+};
+
+export default commercial;
+>>>>>>> origin/landing_page

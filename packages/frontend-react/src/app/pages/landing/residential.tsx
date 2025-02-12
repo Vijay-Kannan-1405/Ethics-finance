@@ -17,7 +17,11 @@ type MortgageCategory = {
     image2: string;
 };
 
+<<<<<<< HEAD
 const Residential = () => {
+=======
+const residential = () => {
+>>>>>>> origin/landing_page
     const [activeTab, setActiveTab] = useState<any>('mortgages');
     const [activeIndex, setActiveIndex] = useState(null);
 
@@ -143,10 +147,17 @@ const Residential = () => {
     return (
         <div className="w-full">
             <div
+<<<<<<< HEAD
                 className="h-auto lg:h-[60vh] w-full bg-no-repeat bg-cover"
                 style={{ backgroundImage: `url('images/residential_bg.svg')` }}
             >
                 <div className="px-5 py-12 lg:px-20 lg:pt-28">
+=======
+                className="h-auto md:h-[50vh] w-full bg-no-repeat bg-cover"
+                style={{ backgroundImage: `url('images/residential_bg.svg')` }}
+            >
+                <div className="p-12 lg:px-20 lg:pt-28">
+>>>>>>> origin/landing_page
                     <div className="flex flex-col gap-6 md:gap-12 sm:w-full md:w-full">
                         <div className="flex">
                             <p className="text-base md:text-xl text-white font-medium">
@@ -181,29 +192,49 @@ const Residential = () => {
                 </div>
             </div>
 
+<<<<<<< HEAD
             <div className="px-4 md:px-20 pt-10 lg:pt-20">
                 {/* Tabs */}
                 <div className="flex flex-row  md:justify-around border-b border-[#9E9E9E] mb-6 w-full overflow-auto">
                     <button
                         className={`text-gray-500 hover:text-primary-400 p-2 text-[12px] md:text-2xl ${activeTab === 'mortgages' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
+=======
+            <div className="px-4 md:px-20 pt-20">
+                {/* Tabs */}
+                <div className="flex flex-row md:flex-row justify-around border-b border-[#9E9E9E] mb-6 w-full overflow-auto">
+                    <button
+                        className={`text-gray-500 hover:text-primary-400 px-4 py-2 text-sm md:text-2xl ${activeTab === 'mortgages' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
+>>>>>>> origin/landing_page
                         onClick={() => setActiveTab('mortgages')}
                     >
                         Mortgages
                     </button>
                     <button
+<<<<<<< HEAD
                         className={`text-gray-500 hover:text-primary-400 p-2 text-[12px] md:text-2xl ${activeTab === 'reMortgages' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
+=======
+                        className={`text-gray-500 hover:text-primary-400 px-4 py-2 text-sm md:text-2xl ${activeTab === 'reMortgages' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
+>>>>>>> origin/landing_page
                         onClick={() => setActiveTab('reMortgages')}
                     >
                         Re-Mortgages
                     </button>
                     <button
+<<<<<<< HEAD
                         className={`text-gray-500 hover:text-primary-400 p-2 text-[12px] md:text-2xl ${activeTab === 'firstTimeBuyers' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
+=======
+                        className={`text-gray-500 hover:text-primary-400 px-4 py-2 text-sm md:text-2xl ${activeTab === 'firstTimeBuyers' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
+>>>>>>> origin/landing_page
                         onClick={() => setActiveTab('firstTimeBuyers')}
                     >
                         First Time Buyers
                     </button>
                     <button
+<<<<<<< HEAD
                         className={`text-gray-500 hover:text-primary-400 p-2 text-[12px] md:text-2xl ${activeTab === 'butToLetMortgages' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
+=======
+                        className={`text-gray-500 hover:text-primary-400 px-4 py-2 text-sm md:text-2xl ${activeTab === 'butToLetMortgages' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
+>>>>>>> origin/landing_page
                         onClick={() => setActiveTab('butToLetMortgages')}
                     >
                         Buy-to-let Mortgages
@@ -317,7 +348,11 @@ const Residential = () => {
             </div>
 
             <div className="bg-[#1C1C1C] h-auto text-white flex flex-col  py-16 px-4 md:px-20">
+<<<<<<< HEAD
                 <h1 className="text-3xl md:text-5xl font-medium mb-16">
+=======
+                <h1 className="text-5xl font-medium mb-16">
+>>>>>>> origin/landing_page
                     Frequently Asked Questions
                 </h1>
                 <div className="w-full space-y-4">
@@ -331,7 +366,11 @@ const Residential = () => {
                                 onClick={() => toggleFAQ(index)}
                             >
                                 <h2
+<<<<<<< HEAD
                                     className={`text-base md:text-xl font-medium ${
+=======
+                                    className={`text-xl font-medium ${
+>>>>>>> origin/landing_page
                                         index === activeIndex
                                             ? 'text-primary-300'
                                             : 'text-white'
@@ -366,4 +405,8 @@ const Residential = () => {
     );
 };
 
+<<<<<<< HEAD
 export default Residential;
+=======
+export default residential;
+>>>>>>> origin/landing_page
