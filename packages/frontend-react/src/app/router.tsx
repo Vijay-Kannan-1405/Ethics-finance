@@ -46,6 +46,16 @@ const VerificationPage = lazy(
     () => import('src/app/pages/authentication/verification')
 );
 
+//
+const MainLayout = lazy(() => import('src/app/pages/main/layout'));
+const DashboardPage = lazy(() => import('src/app/pages/main/dashboard'));
+const ClientsPage = lazy(() => import('src/app/pages/main/clients'));
+const MessagesPage = lazy(() => import('src/app/pages/main/messages'));
+const IntroducerPage = lazy(() => import('src/app/pages/main/introducer'));
+const CaseWorkerPage = lazy(() => import('src/app/pages/main/caseWorker'));
+const SettingsPage = lazy(() => import('src/app/pages/main/settings'));
+
+//
 const Router = () =>
     useRoutes([
         {
@@ -99,6 +109,64 @@ const Router = () =>
                     <VerificationPage />
                 </Private>
             ),
+        },
+        {
+            path: routes.app,
+            element: (
+                <Private>
+                    <MainLayout />
+                </Private>
+            ),
+            children: [
+                {
+                    path: routes.dashboard,
+                    element: (
+                        <Private>
+                            <DashboardPage />
+                        </Private>
+                    ),
+                },
+                {
+                    path: routes.clients,
+                    element: (
+                        <Private>
+                            <ClientsPage />
+                        </Private>
+                    ),
+                },
+                {
+                    path: routes.messages,
+                    element: (
+                        <Private>
+                            <MessagesPage />
+                        </Private>
+                    ),
+                },
+                {
+                    path: routes.introducer,
+                    element: (
+                        <Private>
+                            <IntroducerPage />
+                        </Private>
+                    ),
+                },
+                {
+                    path: routes.caseWorker,
+                    element: (
+                        <Private>
+                            <CaseWorkerPage />
+                        </Private>
+                    ),
+                },
+                {
+                    path: routes.settings,
+                    element: (
+                        <Private>
+                            <SettingsPage />
+                        </Private>
+                    ),
+                },
+            ],
         },
         {
             path: '*',

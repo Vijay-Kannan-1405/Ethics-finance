@@ -8,4 +8,11 @@ export const routes = {
     resetPassword: `${baseURL}reset-password`,
     verify: `${baseURL}verify`,
     registerComplete: `${baseURL}registration-complete`,
+    app: `${baseURL}app`,
+    dashboard: `${baseURL}app/dashboard`,
+    clients: `${baseURL}app/clients`,
+    messages: `${baseURL}app/messages`,
+    introducer: `${baseURL}app/introducer`,
+    caseWorker: `${baseURL}app/caseWorker`,
+    settings: `${baseURL}app/settings`,
 };

@@ -52,6 +52,7 @@ interface IUser {
     email: string;
     phoneNumber: string;
     profileURL: string;
+    role: string;
     signedIn: boolean;
     loading: boolean;
     updateUser: () => void;
