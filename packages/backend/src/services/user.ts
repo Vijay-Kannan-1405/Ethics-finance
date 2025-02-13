@@ -9,6 +9,7 @@ import {
     addressListRepo,
     checkUserVerifiedRepo,
     createAddressRepo,
+    createUserBulkServiceRepo,
     createUserRepo,
     deleteAddressRepo,
     getLocalUserByIdRepo,
@@ -17,7 +18,7 @@ import {
     increaseFailedAttemptRepo,
     IUser,
     updateAddressRepo,
-    updateEmailVerification,
+    // updateEmailVerification,
     updatePasswordByKeyRepo,
     updatePasswordRepo,
     updateResetPasswordKeyRepo,
@@ -39,7 +40,6 @@ export const createUserService: IService<string> = async (data) => {
         const userPhone = await getUserBySourceRepo({
             phoneNumber: data.phoneNumber,
         });
-
         if (userPhone)
             throw createError(400, messages.responses.userPhoneAlreadyExist);
     }
@@ -47,26 +47,35 @@ export const createUserService: IService<string> = async (data) => {
     const userEmail = await getUserBySourceRepo({
         email: data.email,
     });
-
     if (userEmail)
         throw createError(400, messages.responses.userEmailAlreadyExist);
 
-    // const verificationResult = await updateVerificationRepo(
-    //     data.phoneNumber,
-    //     'phone',
-    //     data.otp
-    // );
+    const emailVerificationResult = await updateVerificationRepo(
+        data.email,
+        'email',
+        data.emailOTP
+    );
+    if (!emailVerificationResult)
+        throw createError(
+            400,
+            `Email ${messages.responses.otpVerificationFailed}`
+        );
 
-    // if (!verificationResult)
-    //     throw createError(400, messages.responses.otpVerificationFailed);
+    const phoneVerificationResult = await updateVerificationRepo(
+        data.phoneNumber,
+        'phone',
+        data.phoneOTP
+    );
+    if (!phoneVerificationResult)
+        throw createError(
+            400,
+            `Phone ${messages.responses.otpVerificationFailed}`
+        );
 
     const userId = `USR-${generateId()}`;
     const secretKey = generateSecretKey();
     let passwordHash = null;
-    if (data.password) {
-        passwordHash = await generatePasswordHash(data.password);
-    }
-
+    if (data.password) passwordHash = await generatePasswordHash(data.password);
     const result = await createUserRepo({
         userId,
         secretKey,
@@ -78,11 +87,9 @@ export const createUserService: IService<string> = async (data) => {
         phoneNumber: data.phoneNumber,
         profileURL: data.profileURL,
     });
-
     if (!result) throw createError(400, messages.responses.failedToCreateUser);
 
     const addressId = `ADD-${generateId()}`;
-
     await createAddressRepo({
         addressId,
         userId,
@@ -96,19 +103,18 @@ export const createUserService: IService<string> = async (data) => {
         longitude: data.longitude,
     });
 
-    // const payload = {
-    //     userId,
-    //     secretKey,
-    // };
-
-    // const newRefreshToken = await generateToken({
-    //     ...payload,
-    //     lastUsed: Date.now(),
-    // });
-
-    // const newAccessToken = await generateToken(payload);
-
-    // return { refreshToken: newRefreshToken, accessToken: newAccessToken };
+    const services: string[][] = [];
+    if (data.gasExp) services.push([userId, 'Gas', data.gasExp]);
+    if (data.buildingInsuranceExp)
+        services.push([
+            userId,
+            'Building Insurance',
+            data.buildingInsuranceExp,
+        ]);
+    if (data.eCertificateExp)
+        services.push([userId, 'E certificate', data.eCertificateExp]);
+    if (data.epcExp) services.push([userId, 'EPC', data.epcExp]);
+    if (services.length) await createUserBulkServiceRepo(services);
 
     return messages.responses.userCreated;
 };
@@ -175,42 +181,67 @@ export const getUserService: IService<Record<string, string>> = async (
 
 export const requestVerificationService: IService<string> = async (data) => {
     const response = { email: '', phoneNumber: '' };
-    const user = await getUserBySourceRepo({
-        email: data.email,
-    });
+    // if (data.email) {
+    //     const user = await getUserBySourceRepo({
+    //         email: data.email,
+    //     });
+
+    //     const verification = true;
+
+    //     const result = await updateEmailVerification(data.email);
+
+    //     if (!result) throw createError(400, messages.responses.mailFailed);
+
+    //     const verificationToken = await generateToken(
+    //         {
+    //             userId: user.userId,
+    //             email: data.email,
+    //         },
+    //         verification
+    //     );
+    //     const emailVerificationLink = `${process.env.PROTOCOL}://${process.env.DOMAIN}/${process.env.VERIFICATION_URL}${verificationToken}`;
+
+    //     await sendMail(
+    //         `${process.env.MAIN_PATH}/templates/verification.ejs`,
+    //         {
+    //             title: 'Email verification',
+    //             name: user.name,
+    //             verificationLink: emailVerificationLink,
+    //         },
+    //         {
+    //             to: user.email,
+    //             subject: `Welcome to ${process.env.APP_NAME}`,
+    //         }
+    //     );
+
+    //     response.email =
+    //         process.env.MODE === 'development'
+    //             ? verificationToken
+    //             : messages.responses.mailSent;
+    // }
     if (data.email) {
-        const verification = true;
-
-        const result = await updateEmailVerification(data.email);
-
-        if (!result) throw createError(400, messages.responses.mailFailed);
-
-        const verificationToken = await generateToken(
-            {
-                userId: user.userId,
-                email: data.email,
-            },
-            verification
-        );
-        const emailVerificationLink = `${process.env.PROTOCOL}://${process.env.DOMAIN}/${process.env.VERIFICATION_URL}${verificationToken}`;
+        const otp = Math.random().toString().substring(2, 8);
 
         await sendMail(
             `${process.env.MAIN_PATH}/templates/verification.ejs`,
             {
-                title: 'Email verification',
-                name: user.name,
-                verificationLink: emailVerificationLink,
+                title: 'Email OTP verification',
+                otp,
             },
             {
-                to: user.email,
+                to: data.email,
                 subject: `Welcome to ${process.env.APP_NAME}`,
             }
         );
 
+        const result = await updateVerificationOTP(data.email, otp);
+
+        if (!result) throw createError(400, messages.responses.otpFailed);
+
         response.email =
             process.env.MODE === 'development'
-                ? verificationToken
-                : messages.responses.mailSent;
+                ? otp
+                : messages.responses.otpSent;
     }
     if (data.phoneNumber) {
         const otp = Math.random().toString().substring(2, 8);
@@ -225,9 +256,10 @@ export const requestVerificationService: IService<string> = async (data) => {
 
         if (!result) throw createError(400, messages.responses.otpFailed);
 
-        return process.env.MODE === 'development'
-            ? otp
-            : messages.responses.otpSent;
+        response.phoneNumber =
+            process.env.MODE === 'development'
+                ? otp
+                : messages.responses.otpSent;
     }
 
     return Object.values(response).join(' ').trim();

@@ -125,6 +125,24 @@ export default () => {
                         },
                     },
                     2: {
+                        emailOTP: {
+                            label: 'Email verification code',
+                            placeHolder: 'Enter email OTP',
+                            type: 'number',
+                            required: true,
+                            value: data?.emailOTP || '',
+                            requiredLabel: 'Please enter your email OTP',
+                        },
+                        phoneOTP: {
+                            label: 'Phone number verification code',
+                            placeHolder: 'Enter phone OTP',
+                            type: 'number',
+                            required: true,
+                            value: data?.phoneOTP || '',
+                            requiredLabel: 'Please enter your phone OTP',
+                        },
+                    },
+                    3: {
                         findAddress: {
                             label: 'Find your address',
                             type: 'autocomplete',
@@ -193,6 +211,32 @@ export default () => {
                             requiredLabel: 'Please enter country',
                         },
                     },
+                    4: {
+                        gasExp: {
+                            label: 'Gas expiry date',
+                            placeHolder: 'Enter gas expiry date',
+                            type: 'date',
+                            value: data?.gasExp || '',
+                        },
+                        buildingInsuranceExp: {
+                            label: 'Building insurance expiry date',
+                            placeHolder: 'Enter building insurance expiry date',
+                            type: 'date',
+                            value: data?.buildingInsuranceExp || '',
+                        },
+                        eCertificateExp: {
+                            label: 'E certificate expiry date',
+                            placeHolder: 'Enter e certificate expiry date',
+                            type: 'date',
+                            value: data?.eCertificateExp || '',
+                        },
+                        epcExp: {
+                            label: 'EPC expiry date',
+                            placeHolder: 'Enter gas expiry date',
+                            type: 'date',
+                            value: data?.epcExp || '',
+                        },
+                    },
                 }) as Record<string, Record<string, IFormField>>
             )[step],
         [step, places?.length, localAddress, inputText, data]
@@ -204,16 +248,22 @@ export default () => {
     };
 
     const call = async (payload: ILargeRecord) => {
-        if (step === 3) {
+        setData((prev) => ({ ...prev, ...payload }));
+        if (step === 5) {
             const res = await register(data);
             if (!res.error) {
-                await requestVerification({ email: data.email });
                 navigate(routes.registerComplete);
             }
             return !res.error;
+        } else if (step === 1) {
+            await requestVerification({
+                email: payload.email,
+                phoneNumber: payload.phoneNumber,
+            });
+            setStep((prev) => prev + 1);
+            return false;
         } else {
             setStep((prev) => prev + 1);
-            setData((prev) => ({ ...prev, ...payload }));
             return false;
         }
     };
@@ -305,12 +355,22 @@ export default () => {
             <div className="max-w-2xl w-full bg-gray-200 rounded-full h-2.5 dark:bg-gray-700">
                 <div
                     className="bg-blue-600 h-2.5 rounded-full"
-                    style={{ width: `${step * 25}%` }}
+                    style={{ width: `${step * 20}%` }}
                 ></div>
             </div>
             <div className="max-w-2xl w-full flex flex-col gap-2 app-container">
-                <p className="text-2xl font-bold">Personal Information</p>
-                {step === 3 ? (
+                <p className="text-2xl font-bold">
+                    {
+                        {
+                            0: 'Personal Information',
+                            1: 'Contact Details',
+                            2: 'Contact Verification',
+                            3: 'Address',
+                            4: 'Additional Account Setup',
+                        }[step]
+                    }
+                </p>
+                {step === 5 ? (
                     <div className="flex flex-col gap-2">
                         <p className="text-xl font-bold">
                             Review Your Information
@@ -337,6 +397,20 @@ export default () => {
                                 data.country,
                             ].join(', ')}
                         </p>
+                        <p>
+                            <b>Gas Expiry</b> : {data.gasExp || '-'}
+                        </p>
+                        <p>
+                            <b>Building Insurance Expiry</b> :{' '}
+                            {data.buildingInsuranceExp || '-'}
+                        </p>
+                        <p>
+                            <b>E certificate Expiry</b> :{' '}
+                            {data.eCertificateExp || '-'}
+                        </p>
+                        <p>
+                            <b>EPC Expiry</b> : {data.epcExp || '-'}
+                        </p>
                     </div>
                 ) : (
                     <></>
@@ -359,7 +433,7 @@ export default () => {
                                 className="app-button-fill ml-auto"
                                 type="submit"
                             >
-                                {step === 3 ? 'Complete Registration' : 'Next'}
+                                {step === 5 ? 'Complete Registration' : 'Next'}
                             </button>
                         </div>
                     }

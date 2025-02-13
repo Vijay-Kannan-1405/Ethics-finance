@@ -63,7 +63,7 @@ UNLOCK TABLES;
 CREATE TABLE
     `verifications` (
         `id` INT (11) AUTO_INCREMENT,
-        `source` VARCHAR(255) NOT NULL, -- The actual source (email)
+        `source` VARCHAR(255) NOT NULL UNIQUE, -- The actual source (email, phoneNumber)
         `verified` INT (11) NOT NULL DEFAULT 0,
         `code` CHAR(6),
         `isDeleted` INT (11) NOT NULL DEFAULT 0,
@@ -90,6 +90,19 @@ VALUES
 UNLOCK TABLES;
 
 CREATE INDEX idx_source ON `verifications` (`source`);
+
+-- User service expiry
+CREATE TABLE
+    `service_expiry` (
+        `id` INT (11) AUTO_INCREMENT PRIMARY KEY,
+        `userId` CHAR(36) NOT NULL,
+        `serviceName` VARCHAR(40) NOT NULL, -- gas, building insurance, e-certificate, epc
+        `expiryAt` DATE NOT NULL,
+        `isDeleted` TINYINT (1) NOT NULL DEFAULT 0,
+        `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        `updatedAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+         FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
+    );
 
 -- User Assignment (User-Advisor Mapping)
 CREATE TABLE

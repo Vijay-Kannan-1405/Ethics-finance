@@ -26,19 +26,6 @@ export const createUserController: IMiddleWare = async (req, res, next) => {
         const data = req.body;
         const result = await createUserService(data);
 
-        // res.cookie('refreshToken', result.refreshToken, {
-        //     httpOnly: true,
-        //     secure: process.env.MODE === 'production',
-        //     sameSite: 'strict',
-        //     maxAge: +process.env.REFRESH_TOKEN_EXPIRES_IN!,
-        // });
-        // res.cookie('accessToken', result.accessToken, {
-        //     httpOnly: true,
-        //     secure: process.env.MODE === 'production',
-        //     sameSite: 'strict',
-        //     maxAge: +process.env.REFRESH_TOKEN_EXPIRES_IN!,
-        // });
-
         res.status(200).json({
             message: result,
         });

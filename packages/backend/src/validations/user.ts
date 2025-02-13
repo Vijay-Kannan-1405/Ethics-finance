@@ -37,6 +37,13 @@ export const updatePasswordValidation = yup
     })
     .concat(passwordValidation);
 
+export const serviceValidation = yup.object().shape({
+    gasExp: yup.string(),
+    buildingInsuranceExp: yup.string(),
+    eCertificateExp: yup.string(),
+    epcExp: yup.string(),
+});
+
 export const createUserValidation = yup
     .object()
     .shape({
@@ -54,7 +61,8 @@ export const createUserValidation = yup
         country: yup.string().required('Country is required'),
     })
     .concat(emailValidation)
-    // .concat(phoneValidation)
+    .concat(phoneValidation)
+    .concat(serviceValidation)
     .test(
         'either-password-or-providerId',
         'Either password or providerId is required',

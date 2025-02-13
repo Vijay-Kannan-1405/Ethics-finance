@@ -48,13 +48,10 @@ export const updateEmailVerification = async (email: string) => {
     return queryResponse.affectedRows;
 };
 
-export const updateVerificationOTP = async (
-    phoneNumber: string,
-    otp: string
-) => {
+export const updateVerificationOTP = async (source: string, otp: string) => {
     const query = `INSERT INTO verifications (source, code) VALUES (?, ?) ON DUPLICATE KEY UPDATE code = VALUES(code)`;
 
-    const queryResponse = await executeQuery(query, [phoneNumber, otp]);
+    const queryResponse = await executeQuery(query, [source, otp]);
 
     return queryResponse.affectedRows;
 };
@@ -64,10 +61,17 @@ export const updateVerificationRepo = async (
     type: 'email' | 'phone',
     otp?: string
 ) => {
-    if (type === 'email') {
-        const query = `UPDATE verifications SET verified=1 WHERE source=?`;
+    // if (type === 'email') {
+    //     const query = `UPDATE verifications SET verified=1 WHERE source=?`;
 
-        const queryResponse = await executeQuery(query, [source]);
+    //     const queryResponse = await executeQuery(query, [source]);
+
+    //     return queryResponse.affectedRows;
+    // }
+    if (type === 'email') {
+        const query = `UPDATE verifications SET verified=1, code='' WHERE source=? AND code=?`;
+
+        const queryResponse = await executeQuery(query, [source, otp]);
 
         return queryResponse.affectedRows;
     } else if (type === 'phone') {
@@ -262,6 +266,15 @@ export const hardDeleteAddressRepo = async (addressId: string) => {
     const query = `DELETE FROM addresses WHERE addressId=?`;
 
     const queryResponse = await executeQuery(query, [addressId]);
+
+    return queryResponse;
+};
+
+/** ADDRESS CRUD **/
+export const createUserBulkServiceRepo = async (data: string[][]) => {
+    const query = `INSERT INTO service_expiry (userId, serviceName, expiryAt) VALUES ?`;
+
+    const queryResponse = await executeQuery(query, [data]);
 
     return queryResponse;
 };

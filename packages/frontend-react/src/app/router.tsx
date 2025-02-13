@@ -113,58 +113,38 @@ const Router = () =>
         {
             path: routes.app,
             element: (
-                <Private>
+                <Private protect>
                     <MainLayout />
                 </Private>
             ),
             children: [
                 {
+                    path: '',
+                    element: <Navigate to={routes.dashboard} />,
+                },
+                {
                     path: routes.dashboard,
-                    element: (
-                        <Private>
-                            <DashboardPage />
-                        </Private>
-                    ),
+                    element: <DashboardPage />,
                 },
                 {
                     path: routes.clients,
-                    element: (
-                        <Private>
-                            <ClientsPage />
-                        </Private>
-                    ),
+                    element: <ClientsPage />,
                 },
                 {
                     path: routes.messages,
-                    element: (
-                        <Private>
-                            <MessagesPage />
-                        </Private>
-                    ),
+                    element: <MessagesPage />,
                 },
                 {
                     path: routes.introducer,
-                    element: (
-                        <Private>
-                            <IntroducerPage />
-                        </Private>
-                    ),
+                    element: <IntroducerPage />,
                 },
                 {
                     path: routes.caseWorker,
-                    element: (
-                        <Private>
-                            <CaseWorkerPage />
-                        </Private>
-                    ),
+                    element: <CaseWorkerPage />,
                 },
                 {
                     path: routes.settings,
-                    element: (
-                        <Private>
-                            <SettingsPage />
-                        </Private>
-                    ),
+                    element: <SettingsPage />,
                 },
             ],
         },
