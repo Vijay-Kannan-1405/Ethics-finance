@@ -80,8 +80,7 @@ export const createUserService: IService<string> = async (data) => {
         userId,
         secretKey,
         passwordHash,
-        firstName: data.firstName,
-        lastName: data.lastName,
+        name: `${data.firstName} ${data.lastName}`,
         dob: data.dob,
         email: data.email,
         phoneNumber: data.phoneNumber,
@@ -338,7 +337,7 @@ export const changePasswordService: IService<string> = async (data) => {
 
     const isPasswordVerified = await verifyPassword(
         data.password,
-        user.passwordHash
+        user.passwordHash.toString()
     );
 
     if (isPasswordVerified)
@@ -366,7 +365,7 @@ export const updatePasswordService: IService<string> = async (data) => {
 
     const isPasswordVerified = await verifyPassword(
         data.currentPassword,
-        user.passwordHash
+        user.passwordHash.toString()
     );
 
     if (!isPasswordVerified)
@@ -392,8 +391,7 @@ export const logoutService: IService<string> = async (data) => {
 
 export const updateUserService: IService<string> = async (data) => {
     const result = await updateUserRepo(data.userId, {
-        firstName: data.firstName,
-        lastName: data.lastName,
+        name: data.name,
         dob: data.dob,
         profileURL: data.profileURL,
     });

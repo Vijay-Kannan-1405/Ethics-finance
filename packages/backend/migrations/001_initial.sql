@@ -5,8 +5,7 @@ CREATE TABLE
     `users` (
         `id` INT (11) AUTO_INCREMENT PRIMARY KEY,
         `userId` CHAR(36) NOT NULL UNIQUE, -- Use UUID
-        `firstName` VARCHAR(250) NOT NULL,
-        `lastName` VARCHAR(250) NOT NULL,
+        `name` VARCHAR(250) NOT NULL,
         `email` VARCHAR(100) NOT NULL UNIQUE,
         `phoneNumber` VARCHAR(15) NOT NULL UNIQUE,
         `dob` DATE,
@@ -38,7 +37,6 @@ VALUES
         1,
         'USR-sjnq6apfldglalrgldveuxnbyhwy7vh0',
         'Admin',
-        'root',
         'admin@gmail.com',
         '+123456789',
         '2000-01-01',

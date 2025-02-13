@@ -47,10 +47,10 @@ interface Event {
 
 interface IUser {
     userId: string;
-    firstName: string;
-    lastName: string;
+    name: string;
     email: string;
     phoneNumber: string;
+    dob: string;
     profileURL: string;
     role: string;
     signedIn: boolean;

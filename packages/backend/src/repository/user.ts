@@ -14,8 +14,7 @@ export const getUserByIDandSecretKeyRepo = async (
 
 export const createUserRepo = async ({
     userId,
-    firstName,
-    lastName,
+    name,
     dob,
     email,
     phoneNumber,
@@ -23,12 +22,11 @@ export const createUserRepo = async ({
     passwordHash,
     secretKey,
 }: IUser) => {
-    const query = `INSERT INTO users (userId, firstName, lastName, dob, email, phoneNumber, profileURL, passwordHash, secretKey) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+    const query = `INSERT INTO users (userId, name, dob, email, phoneNumber, profileURL, passwordHash, secretKey) VALUES(?, ?, ?, ?, ?, ?, ?, ?)`;
 
     const queryResponse = await executeQuery(query, [
         userId,
-        firstName,
-        lastName,
+        name,
         dob,
         email,
         phoneNumber,
@@ -114,7 +112,7 @@ export const checkUserVerifiedRepo = async (source: string) => {
 };
 
 export const getUserByIdRepo = async (userId: string) => {
-    const query = `SELECT userId, firstName, lastName, email, phoneNumber, profileURL FROM users WHERE userId=? AND status='active' AND isDeleted=0`;
+    const query = `SELECT userId, name, email, phoneNumber, dob, profileURL, role FROM users WHERE userId=? AND status='active' AND isDeleted=0`;
 
     const queryResponse = await executeQuery(query, [userId]);
 
@@ -282,8 +280,7 @@ export const createUserBulkServiceRepo = async (data: string[][]) => {
 //
 export interface IUser {
     userId: string;
-    firstName: string | null;
-    lastName: string | null;
+    name: string | null;
     dob: string | null;
     email: string | null;
     phoneNumber: string | null;

@@ -31,7 +31,7 @@ export default () => {
             </h1>
             <p>
                 {user?.signedIn
-                    ? `${user?.firstName} ${user?.lastName} logged in successfully`
+                    ? `${user?.name} logged in successfully`
                     : 'User need to login'}
             </p>
             {user?.signedIn ? (
