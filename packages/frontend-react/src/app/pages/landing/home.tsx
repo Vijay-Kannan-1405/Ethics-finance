@@ -21,7 +21,7 @@ const Home = () => {
                 style={{ backgroundImage: `url('images/layout_main.svg')` }}
             >
                 <div className="px-5 py-12 lg:px-20 lg:pt-28 z-10">
-                    <div className="flex flex-col gap-6 md:gap-12 sm:w-full md:w-1/2">
+                    <div className="flex flex-col gap-6 md:gap-12 w-full md:w-1/2">
                         <motion.p
                             className="text-4xl md:text-[72px]/[82px] font-medium text-white"
                             variants={textVariants}
@@ -32,7 +32,7 @@ const Home = () => {
                         </motion.p>
 
                         <motion.p
-                            className="text-sm md:text-lg font-normal text-white"
+                            className="text-sm md:text-lg font-normal text-white w-1/2 md:w-full "
                             variants={textVariants}
                             initial="hidden"
                             animate="visible"
@@ -51,7 +51,7 @@ const Home = () => {
             </div>
 
             {/* Content Section */}
-            <div className="p-6 md:p-20">
+            <div className="p-6 md:px-10 lg:p-20">
                 <div className="bg-primary-300 p-2 md:p-4 w-fit text-sm md:text-lg font-medium">
                     ETHICS FINANCE LTD
                 </div>
@@ -111,7 +111,7 @@ const Home = () => {
 
             <div>
                 <div className="bg-primary-300 h-[120px] md:h-[120px] flex items-center">
-                    <p className="px-6 md:px-20 text-2xl md:text-[36px] font-medium text-primary-500 text-center">
+                    <p className="px-6 md:px-10 lg:px-20 text-2xl md:text-[36px] font-medium text-primary-500 text-center">
                         Experience you can trust, Service quality you can easily
                         count on
                     </p>
@@ -185,7 +185,7 @@ const Home = () => {
                 </div>
             </div>
 
-            <div className="px-4 md:px-20 py-10">
+            <div className="px-4 md:px-10 lg:px-20 py-10">
                 {/* Header Section */}
                 <h1 className="text-[48px] font-medium mb-6">Our Service</h1>
 
@@ -416,7 +416,7 @@ const Home = () => {
             </div>
 
             {/* Header Section */}
-            <div className="bg-[#1C1C1C] text-white pt-12 px-6 md:px-20">
+            <div className="bg-[#1C1C1C] text-white pt-12 px-6 md:px-10 lg:px-20">
                 <div>
                     <h1 className="text-3xl md:text-5xl font-medium mb-6">
                         Trusted Commercial
@@ -453,7 +453,7 @@ const Home = () => {
             </div>
 
             {/* Call-to-Action Section */}
-            <div className="bg-primary-300 py-10 px-6 md:px-20 flex flex-col md:flex-row items-center justify-between text-center md:text-left">
+            <div className="bg-primary-300 py-10 px-6 md:px-10 lg:px-20 flex flex-col md:flex-row items-center justify-between text-center md:text-left">
                 <div className="text-4xl">
                     Get your <span className="text-primary-500">FREE</span>
                     <br />
@@ -466,7 +466,7 @@ const Home = () => {
             </div>
 
             {/* Testimonials Section */}
-            <div className="py-24 px-6 md:px-20">
+            <div className="py-24 px-6 md:px-10 lg:px-20">
                 <div className="mb-8">
                     <div className="bg-primary-300 p-2 md:p-4 w-fit text-sm md:text-lg font-medium mb-8">
                         Our Testimonials

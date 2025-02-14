@@ -11,10 +11,11 @@ const Header = () => {
             id: 'residential',
             path: '/residential',
             dropdown: [
-                { name: 'Mortgages', path: '/residential' },
-                { name: 'Re-Mortgages', path: '/residential' },
-                { name: 'First Time Buyers', path: '/residential' },
-                { name: 'Buy-to-let Mortgages', path: '/residential' },
+                { name: 'Mortgages', path: '/residential', image:'images/residential_dropdown1.svg' },
+                { name: 'Re-Mortgages', path: '/residential', image:'images/residential_dropdown2.svg' },
+                { name: 'First Time Buyers', path: '/residential', image:'images/residential_dropdown3.svg' },
+                { name: 'Buy-to-let Mortgages', path: '/residential', image:'images/residential_dropdown4.svg' },
+                { name: 'Product Transfer', path: '/producttransfer', image:'images/residential_dropdown5.svg' },
             ],
         },
         {
@@ -22,12 +23,23 @@ const Header = () => {
             id: 'commercial',
             path: '/commercial',
             dropdown: [
-                { name: 'Mortgages', path: '/commercial' },
-                { name: 'Re-Mortgages', path: '/commercial' },
-                { name: 'Business Loan', path: '/commercial' },
+                { name: 'Mortgages', path: '/commercial' , image:'images/residential_dropdown1.svg'},
+                { name: 'Re-Mortgages', path: '/commercial', image:'images/residential_dropdown2.svg' },
+                { name: 'Business Loan', path: '/commercial' , image:'images/residential_dropdown3.svg'},
             ],
         },
-        { name: 'Protections', id: 'protections', path: '/protections' },
+        { 
+            name: 'Protections',
+            id: 'protections',
+            path: '/protections',
+            dropdown: [
+                { name: 'Life Insurance', path: '/protection', image:'images/residential_dropdown1.svg' },
+                { name: 'Critical Illness Cover', path: '/protection', image:'images/residential_dropdown2.svg' },
+                { name: 'Residential Building Insurance', path: '/protection', image:'images/residential_dropdown3.svg' },
+                { name: 'Contents Insurance', path: '/protection', image:'images/residential_dropdown4.svg' },
+                
+            ],
+        },
         { name: 'Contact', id: 'contact', path: '/contact' },
     ];
 
@@ -42,7 +54,7 @@ const Header = () => {
                     <div key={val.id} className="relative group">
                         <a
                             href={val.path}
-                            className="font-bold text-base hover:text-green-600 transition flex items-center gap-1"
+                            className="font-semibold text-base hover:text-green-600 transition flex items-center gap-1"
                         >
                             {val.name}
                             {val.dropdown && <IoIosArrowDown />}
@@ -51,14 +63,14 @@ const Header = () => {
                         {/* Dropdown Menu */}
                         <div className=' absolute w-full h-10 bg-transparent'></div>
                         {val.dropdown && (
-                            <div className="absolute left-0 top-10 mt-2 w-48 bg-white shadow-xl drop-shadow-lg rounded-lg p-2 opacity-0 group-hover:opacity-100 group-hover:visible invisible transition-opacity duration-200">
+                            <div className="absolute left-0 top-10 mt-2 w-60 bg-white shadow-xl drop-shadow-lg rounded-lg p-2 opacity-0 group-hover:opacity-100 group-hover:visible invisible transition-opacity duration-200">
                                 {val.dropdown.map((item) => (
                                     <a
                                         key={item.path}
                                         href={item.path}
-                                        className="block px-4 py-2 text-gray-700 hover:bg-gray-200 rounded-md"
+                                        className="flex items-center justify-between space-x-2 hover:text-[#267F4C] px-4 py-2 text-[#202124] font-medium hover:bg-gray-200 rounded-md"
                                     >
-                                        {item.name}
+                                        <span>{item.name}</span> <img src={item.image} alt={item.image} />
                                     </a>
                                 ))}
                             </div>

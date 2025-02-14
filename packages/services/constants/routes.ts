@@ -9,6 +9,7 @@ export const routes = {
     verify: `${baseURL}verify`,
     home: `${baseURL}home`,
     residential: `${baseURL}residential`,
+    producttransfer: `${baseURL}producttransfer`,
     commercial: `${baseURL}commercial`,
     protections: `${baseURL}protections`,
     contact: `${baseURL}contact`,

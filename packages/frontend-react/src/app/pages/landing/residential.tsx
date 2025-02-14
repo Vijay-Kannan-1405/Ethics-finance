@@ -17,7 +17,7 @@ type MortgageCategory = {
     image2: string;
 };
 
-const residential = () => {
+const Residential = () => {
     const [activeTab, setActiveTab] = useState<any>('mortgages');
     const [activeIndex, setActiveIndex] = useState(null);
 
@@ -143,10 +143,10 @@ const residential = () => {
     return (
         <div className="w-full">
             <div
-                className="h-auto md:h-[50vh] w-full bg-no-repeat bg-cover"
+                className="h-auto lg:h-[60vh] w-full bg-no-repeat bg-cover"
                 style={{ backgroundImage: `url('images/residential_bg.svg')` }}
             >
-                <div className="p-12 lg:px-20 lg:pt-28">
+                <div className="px-5 py-12 lg:px-20 lg:pt-28">
                     <div className="flex flex-col gap-6 md:gap-12 sm:w-full md:w-full">
                         <div className="flex">
                             <p className="text-base md:text-xl text-white font-medium">
@@ -162,7 +162,7 @@ const residential = () => {
                                 |
                             </p>
                             <p className="text-base md:text-xl text-white font-medium">
-                                Mortgages
+                            {residentialType?.[activeTab]?.name}
                             </p>
                         </div>
                         <motion.p
@@ -181,29 +181,29 @@ const residential = () => {
                 </div>
             </div>
 
-            <div className="px-4 md:px-20 pt-20">
+            <div className="px-4 md:px-10 lg:px-20 pt-20">
                 {/* Tabs */}
-                <div className="flex flex-row md:flex-row justify-around border-b border-[#9E9E9E] mb-6 w-full overflow-auto">
+                <div className="flex flex-row md:flex-row justify-around border-b border-[#9E9E9E] mb-6 w-full overflow-auto lg:pe-56">
                     <button
-                        className={`text-gray-500 hover:text-primary-400 px-4 py-2 text-sm md:text-2xl ${activeTab === 'mortgages' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
+                        className={`text-gray-500 hover:text-primary-400 p-2  text-xs md:text-2xl ${activeTab === 'mortgages' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
                         onClick={() => setActiveTab('mortgages')}
                     >
                         Mortgages
                     </button>
                     <button
-                        className={`text-gray-500 hover:text-primary-400 px-4 py-2 text-sm md:text-2xl ${activeTab === 'reMortgages' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
+                        className={`text-gray-500 hover:text-primary-400 p-2  text-xs md:text-2xl ${activeTab === 'reMortgages' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
                         onClick={() => setActiveTab('reMortgages')}
                     >
                         Re-Mortgages
                     </button>
                     <button
-                        className={`text-gray-500 hover:text-primary-400 px-4 py-2 text-sm md:text-2xl ${activeTab === 'firstTimeBuyers' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
+                        className={`text-gray-500 hover:text-primary-400 p-2 text-xs md:text-2xl ${activeTab === 'firstTimeBuyers' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
                         onClick={() => setActiveTab('firstTimeBuyers')}
                     >
                         First Time Buyers
                     </button>
                     <button
-                        className={`text-gray-500 hover:text-primary-400 px-4 py-2 text-sm md:text-2xl ${activeTab === 'butToLetMortgages' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
+                        className={`text-gray-500 hover:text-primary-400 p-2 text-xs md:text-2xl ${activeTab === 'butToLetMortgages' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
                         onClick={() => setActiveTab('butToLetMortgages')}
                     >
                         Buy-to-let Mortgages
@@ -211,7 +211,7 @@ const residential = () => {
                 </div>
 
                 {/* Content Section */}
-                <div className="container py-12 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="container py-12 grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <div className="pr-12">
                         <h2 className="text-4xl font-medium mb-4">
                             Residential {residentialType?.[activeTab]?.name}
@@ -233,7 +233,7 @@ const residential = () => {
                 </div>
             </div>
 
-            <div className="container min-w-full pb-12 px-4 md:px-20 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="p-8 bg-primary-300">
                     <img
                         src={residentialType?.[activeTab]?.card1Image}
@@ -263,11 +263,11 @@ const residential = () => {
                 </div>
             </div>
 
-            <div className="container min-w-full pb-12 px-4 md:px-20">
+            <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20">
                 <p>{residentialType?.[activeTab]?.description}</p>
             </div>
 
-            <div className="container min-w-full pb-12 px-4 md:px-20 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                     <img
                         src={residentialType?.[activeTab]?.image1}
@@ -362,8 +362,16 @@ const residential = () => {
                     ))}
                 </div>
             </div>
+            <div className='w-full bg-[#DDFA88] py-5 px-3 md:px-10 lg:px-20 h-auto md:h-40 md:flex justify-between items-center mb-20'>
+                <h1 className='text-3xl md:text-5xl text-[#202124]'>Contact with us for <br /> 
+                any advice</h1>
+                <div className='lg:pe-10 mt-5 md:mt-0'>
+                    <h1 className='text-2xl lg:text-5xl md:mb-2 text-[#00482F]'>0190 8046 306</h1>
+                    <p className='text-lg lg:text-2xl text-[#202124]'>Need help? Call us now</p>
+                </div>
+            </div>
         </div>
     );
 };
 
-export default residential;
+export default Residential;

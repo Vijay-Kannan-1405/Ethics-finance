@@ -37,7 +37,7 @@ const Commercial = () => {
             card2Image: 'images/team-line.svg',
             card2Span: 'Investment Growth:',
             card2Text:
-                'Investment Growth: Opportunities to invest in and expand commercial property holdings, supporting business growth and asset accumulation.',
+                'Opportunities to invest in and expand commercial property holdings, supporting business growth and asset accumulation.',
             description:
                 'In addition to purchasing new property, commercial mortgages can also be used for refinancing existing loans, releasing equity from owned properties, or funding large-scale renovations and expansions. This flexibility makes commercial mortgages a valuable financial tool for businesses at various stages of development. By leveraging the right mortgage product, businesses can optimize their property investments, manage cash flow more effectively, and create a solid foundation for long-term growth and success.',
             image1: 'images/commercial_1.svg',
@@ -129,7 +129,7 @@ const Commercial = () => {
                 className="h-auto lg:h-[60vh] w-full bg-no-repeat bg-cover "
                 style={{ backgroundImage: `url('images/residential_bg.svg')` }}
             >
-                <div className="px-5 py-12 lg:px-20 lg:pt-28 ">
+                <div className="px-5 py-12 md:px-10 lg:px-20 lg:pt-28 ">
                     <div className="flex flex-col gap-6 md:gap-12 sm:w-full md:w-full">
                         <div className="flex">
                             <p className="text-base md:text-xl text-white font-medium">
@@ -139,13 +139,13 @@ const Commercial = () => {
                                 |
                             </p>
                             <p className="text-base md:text-xl text-white font-medium">
-                                commercial
+                                Commercial
                             </p>
                             <p className="text-base md:text-xl text-white font-medium mx-4">
                                 |
                             </p>
                             <p className="text-base md:text-xl text-white font-medium">
-                                Mortgages
+                            {commercialType?.[activeTab]?.name}
                             </p>
                         </div>
                         <motion.p
@@ -163,23 +163,23 @@ const Commercial = () => {
                     </div>
                 </div>
             </div>
-            <div className="px-4 md:px-20 pt-10 lg:pt-20">
+            <div className="px-4 md:px-10 lg:px-20 pt-10 lg:pt-20">
                 {/* Tabs */}
-                <div className="flex flex-row md:flex-row justify-around border-b border-[#9E9E9E] mb-6 w-full overflow-auto">
+                <div className="flex flex-row md:flex-row justify-around border-b border-[#9E9E9E] mb-6 w-full overflow-auto lg:pe-96">
                     <button
-                        className={`text-gray-500 hover:text-primary-400 px-4 py-2 text-sm md:text-2xl ${activeTab === 'mortgages' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
+                        className={`text-gray-500 hover:text-primary-400 p-2 text-xs md:text-2xl ${activeTab === 'mortgages' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
                         onClick={() => setActiveTab('mortgages')}
                     >
                         Mortgages
                     </button>
                     <button
-                        className={`text-gray-500 hover:text-primary-400 px-4 py-2 text-sm md:text-2xl ${activeTab === 'reMortgages' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
+                        className={`text-gray-500 hover:text-primary-400 p-2 text-xs md:text-2xl ${activeTab === 'reMortgages' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
                         onClick={() => setActiveTab('reMortgages')}
                     >
                         Re-Mortgages
                     </button>
                     <button
-                        className={`text-gray-500 hover:text-primary-400 px-4 py-2 text-sm md:text-2xl ${activeTab === 'businessLoans' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
+                        className={`text-gray-500 hover:text-primary-400 p-2 text-xs md:text-2xl ${activeTab === 'businessLoans' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
                         onClick={() => setActiveTab('businessLoans')}
                     >
                         Business Loans
@@ -187,7 +187,7 @@ const Commercial = () => {
                 </div>
 
                 {/* Content Section */}
-                <div className="container py-12 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="container py-12 grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <div className="pr-12">
                         <h2 className="text-4xl font-medium mb-4">
                             Commercial {commercialType?.[activeTab]?.name}
@@ -208,7 +208,7 @@ const Commercial = () => {
                     </div>
                 </div>
             </div>
-            <div className="container min-w-full pb-12 px-4 md:px-20 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="p-8 bg-primary-300">
                     <img
                         src={commercialType?.[activeTab]?.card1Image}
@@ -240,7 +240,7 @@ const Commercial = () => {
             <div className="container min-w-full pb-12 px-4 md:px-20">
                 <p>{commercialType?.[activeTab]?.description}</p>
             </div>
-            <div className="container min-w-full pb-12 px-4 md:px-20 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                     <img
                         src={commercialType?.[activeTab]?.image1}
@@ -289,7 +289,7 @@ const Commercial = () => {
             </div>
 
             {/* FAQ Section */}
-            <div className="bg-[#1C1C1C] h-auto text-white flex flex-col  py-16 px-4 md:px-20">
+            <div className="bg-[#1C1C1C] h-auto text-white flex flex-col  py-16 px-4 md:px-10 lg:px-20">
                 <h1 className="text-5xl font-medium mb-16">
                     Frequently Asked Questions
                 </h1>
@@ -333,6 +333,14 @@ const Commercial = () => {
                             )}
                         </div>
                     ))}
+                </div>
+            </div>
+            <div className='w-full bg-[#DDFA88] py-5 px-3 md:px-10 lg:px-20 h-auto md:h-40 md:flex justify-between items-center mb-20'>
+                <h1 className='text-3xl lg:text-5xl text-[#202124]'>Contact with us for <br /> 
+                any advice</h1>
+                <div className='lg:pe-10 mt-5 md:mt-0'>
+                    <h1 className='text-2xl lg:text-5xl md:mb-2 text-[#00482F]'>0190 8046 306</h1>
+                    <p className='text-lg lg:text-2xl text-[#202124]'>Need help? Call us now</p>
                 </div>
             </div>
         </div>

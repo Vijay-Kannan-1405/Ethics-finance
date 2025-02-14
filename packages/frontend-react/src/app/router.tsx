@@ -6,6 +6,7 @@ import { routes } from 'services/constants/routes';
 import { UserContext } from 'src/providers/context';
 import { CommonPage } from 'src/app/components/page';
 
+
 //
 const Private = ({
     protect,
@@ -44,6 +45,7 @@ const VerificationPage = lazy(
 );
 const HomePage = lazy(() => import('src/app/pages/landing/home'));
 const ResdentialPage = lazy(() => import('src/app/pages/landing/residential'));
+const ProductTransferPage = lazy(() => import('src/app/pages/landing/producttransfer'));
 const CommercialPage = lazy(() => import('src/app/pages/landing/commercial'));
 const ProtectionPage = lazy(() => import('src/app/pages/landing/protection'));
 const ContactPage = lazy(() => import('src/app/pages/landing/contact'));
@@ -105,6 +107,10 @@ const Router = () =>
                 {
                     path: routes.residential,
                     element: <ResdentialPage />,
+                },
+                {
+                    path: routes.producttransfer,
+                    element: <ProductTransferPage/>
                 },
                 {
                     path: routes.commercial,
