@@ -82,7 +82,7 @@ const Residential = () => {
             image1: 'images/residential_3.svg',
             image2: 'images/residential_2.svg',
         },
-        butToLetMortgages: {
+        buyToLetMortgages: {
             name: 'Buy-to-let Mortgages',
             firstPara:
                 'Investing in a buy-to-let property can be a lucrative way to generate rental income and potentially achieve capital growth over time. In the UK, buy-to-let mortgages are specifically designed for individuals who want to purchase properties to rent out. These mortgages differ from standard residential mortgages in terms of criteria and structure, often requiring a larger deposit and higher interest rates. For potential landlords, understanding the nuances of buy-to-let mortgages is crucial to making informed investment decisions and managing the financial aspects of property ownership effectively.',
@@ -181,42 +181,46 @@ const Residential = () => {
                 </div>
             </div>
 
-            <div className="px-4 md:px-10 lg:px-20 pt-20">
+            <div className="px-4 md:px-10 lg:px-20">
+            <div className="w-full bg-[#F5F5F7]">
                 {/* Tabs */}
-                <div className="flex flex-row md:flex-row justify-around border-b border-[#9E9E9E] mb-6 w-full overflow-auto lg:pe-56">
-                    <button
-                        className={`text-gray-500 hover:text-primary-400 p-2  text-xs md:text-2xl ${activeTab === 'mortgages' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
+                <div className="flex items-center p-2 mb-6 w-full overflow-auto mt-10 ">
+                    <button 
+                        className={`text-gray-500 hover:text-primary-400 px-2 md:px-6 py-2  rounded font-semibold  text-xs md:text-xl ${activeTab === 'mortgages' ? 'text-primary-400 bg-white  ' : ''}`}
                         onClick={() => setActiveTab('mortgages')}
                     >
                         Mortgages
                     </button>
                     <button
-                        className={`text-gray-500 hover:text-primary-400 p-2  text-xs md:text-2xl ${activeTab === 'reMortgages' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
+                        className={`text-gray-500 hover:text-primary-400 px-2 md:px-6 py-2  rounded font-semibold text-xs md:text-xl ${activeTab === 'reMortgages' ? 'text-primary-400  bg-white ' : ''}`}
                         onClick={() => setActiveTab('reMortgages')}
                     >
                         Re-Mortgages
                     </button>
                     <button
-                        className={`text-gray-500 hover:text-primary-400 p-2 text-xs md:text-2xl ${activeTab === 'firstTimeBuyers' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
+                        className={`text-gray-500 hover:text-primary-400 px-2 md:px-6 py-2  rounded font-semibold text-xs md:text-xl ${activeTab === 'firstTimeBuyers' ? 'text-primary-400  bg-white ' : ''}`}
                         onClick={() => setActiveTab('firstTimeBuyers')}
                     >
                         First Time Buyers
                     </button>
                     <button
-                        className={`text-gray-500 hover:text-primary-400 p-2 text-xs md:text-2xl ${activeTab === 'butToLetMortgages' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
-                        onClick={() => setActiveTab('butToLetMortgages')}
+                        className={`text-gray-500 hover:text-primary-400 px-2 md:px-6 py-2  rounded font-semibold text-xs md:text-xl ${activeTab === 'buyToLetMortgages' ? 'text-primary-400  bg-white ' : ''}`}
+                        onClick={() => setActiveTab('buyToLetMortgages')}
                     >
                         Buy-to-let Mortgages
                     </button>
                 </div>
 
-                {/* Content Section */}
-                <div className="container py-12 grid grid-cols-1 lg:grid-cols-2 gap-4">
+            </div>
+            </div>
+            <div className='w-full  px-4 md:px-10 lg:px-20'>
+                 {/* Content Section */}
+                 <div className=" py-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <div className="pr-12">
-                        <h2 className="text-4xl font-medium mb-4">
+                        <h2 className=" text-2xl md:text-4xl font-medium text-[#111827] mb-4">
                             Residential {residentialType?.[activeTab]?.name}
                         </h2>
-                        <p className="text-[#202124] text-lg mb-4">
+                        <p className="text-[#111827] text-lg mb-4">
                             {residentialType?.[activeTab]?.firstPara}
                         </p>
                         <p className="text-[#202124] text-lg">
@@ -233,12 +237,12 @@ const Residential = () => {
                 </div>
             </div>
 
-            <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-8 bg-primary-300">
+            <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+                <div className="p-8 bg-primary-300 lg:h-60 ">
                     <img
                         src={residentialType?.[activeTab]?.card1Image}
                         alt="House in hands"
-                        className="mt-6 mb-12"
+                        className="mt-2 mb-8"
                     />
                     <p className="text-2xl font-medium">
                         <span className="text-primary-400">
@@ -248,11 +252,11 @@ const Residential = () => {
                     </p>
                 </div>
 
-                <div className="p-8 bg-primary-300">
+                <div className="p-8 bg-primary-300 lg:h-60">
                     <img
                         src={residentialType?.[activeTab]?.card2Image}
                         alt="House in hands"
-                        className="mt-6 mb-12"
+                        className="mt-2 mb-8"
                     />
                     <p className="text-2xl font-medium">
                         <span className="text-primary-400">
@@ -305,7 +309,7 @@ const Residential = () => {
                             <div className="lg:w-[50%] flex items-center justify-center">
                                 <button
                                     className="app-secondary-button-fill h-12 w-fit !bg-white mt-12"
-                                    // className="mt-4 px-6 py-2 bg-white text-green-700 font-semibold rounded-lg shadow-lg hover:bg-gray-200"
+                                    // className="mt-4 px-6 py-2 bg-white text-green-700 font-semibold  rounded font-semibold-lg shadow-lg hover:bg-gray-200"
                                 >
                                     Contact us
                                 </button>

@@ -54,7 +54,7 @@ const Header = () => {
                     <div key={val.id} className="relative group">
                         <a
                             href={val.path}
-                            className="font-semibold text-base hover:text-green-600 transition flex items-center gap-1"
+                            className=" text-base hover:text-green-600 transition flex items-center gap-1"
                         >
                             {val.name}
                             {val.dropdown && <IoIosArrowDown />}
@@ -68,7 +68,7 @@ const Header = () => {
                                     <a
                                         key={item.path}
                                         href={item.path}
-                                        className="flex items-center justify-between space-x-2 hover:text-[#267F4C] px-4 py-2 text-[#202124] font-medium hover:bg-gray-200 rounded-md"
+                                        className="flex items-center justify-between space-x-2 hover:text-[#267F4C] px-4 py-2 text-[#202124] font-normal hover:bg-gray-200 rounded-md"
                                     >
                                         <span>{item.name}</span> <img src={item.image} alt={item.image} />
                                     </a>
@@ -82,7 +82,7 @@ const Header = () => {
             <div className="flex space-x-3 items-center">
                 {/* Buttons */}
                 <div className="hidden md:flex gap-4">
-                    <button className="app-button space-x-2">
+                    <button className=" px-6 py-2 bg-[#F5F5F5] flex items-center space-x-4">
                         <span>English</span> <IoIosArrowDown />
                     </button>
                     <button className="app-button">Login</button>

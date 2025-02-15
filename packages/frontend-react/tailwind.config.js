@@ -323,6 +323,7 @@ module.exports = {
         },
         fontFamily: {
             inter: ['Inter !important'],
+            geist: ['Geist', 'sans-serif'],
         },
         fontSize: {
             xs: ['0.75rem', { lineHeight: '1rem' }],

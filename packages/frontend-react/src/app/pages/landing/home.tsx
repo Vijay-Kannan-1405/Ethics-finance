@@ -2,8 +2,88 @@ import { motion } from 'framer-motion';
 // import { FormBuilder } from 'src/app/components/form/main';
 // import { IFormField } from 'src/app/components/form/form.types';
 import SelectField from 'src/app/components/form/selectField';
-
+import { useState } from "react";
 const Home = () => {
+    type Category = "Residential" | "Commercial" | "Protection";
+
+    const [selectedCategory, setSelectedCategory] = useState<Category>("Residential");
+
+    const services: Record<Category, { title: string; description: string; image: string }[]> = {
+        Residential: [
+            {
+                title: "Mortgage",
+                description:
+                    "Embark on your journey to homeownership with our tailored mortgage solutions.",
+                image: "/images/mortgage_home.svg",
+            },
+            {
+                title: "Re-mortgage",
+                description:
+                    "Unlock the potential of your property with our re-mortgage expertise.",
+                image: "/images/re_mortgage_home.svg",
+            },
+            {
+                title: "First-time buyers",
+                description:
+                    "Our first-time buyer service offers expert guidance and competitive rates to make your dream...",
+                image: "/images/first_time_buyers_home.svg",
+            },
+            {
+                title: "Buy-to-let mortgage",
+                description:
+                    "EthicsFinance Ltd offers specialized buy-to-let mortgage services tailored for property investors.",
+                image: "/images/buy_to_let_home.svg",
+            },
+        ],
+        Commercial: [
+            {
+                title: "Mortgage",
+                description:
+                    "We specialise in providing tailored commercial mortgage solutions to businesses of all sizes. Our expert team works closely with clients to understand their unique needs and offer competitive rates and flexible terms.",
+                image:  "/images/mortgage_home.svg",
+            },
+            {
+                title: "Re-Mortgage",
+                description:
+                    "Unlock the potential of your property with our re-mortgage expertise. Our dedicated team tailors solutions to suit your changing needs, offering competitive rates and flexible terms. Trust us to navigate your re-mortgage journey with ease.",
+                image: "/images/re_mortgage_home.svg",
+            },
+            {
+                title: "Business Loan",
+                description:
+                    "We offer flexible and tailored business loan services designed to meet the unique financial needs of small and medium enterprises. Trust EthicsFinance Ltd to power your business forward with integrity and efficiency.",
+                image: "/images/first_time_buyers_home.svg",
+            },
+        ],
+        Protection: [
+            {
+                title: "Life Insurance",
+                description:
+                    "EthicsFinance Ltd offers specialized buy-to-let mortgage services tailored for property investors.",
+                image:  "/images/mortgage_home.svg",
+            },
+            {
+                title: "Critical Illness Cover",
+                description:
+                    "We offer comprehensive Critical Illness Cover designed to provide financial security during challenging times. Our service covers a wide range of serious illnesses, ensuring that policyholders receive a lump sum payment to help with medical expenses, recovery costs, and maintaining their lifestyle. With a focus on ethical principles and customer care.",
+                image: "/images/re_mortgage_home.svg",
+            },
+
+            {
+                title: "Residential Building Insurance",
+                description:
+                    "Protect your home with comprehensive Residential Building Insurance from EthicsFinance Ltd. Our service offers robust coverage against a variety of risks including fire, theft, natural disasters, and accidental damage. Benefit from quick claims processing, expert support, and peace of mind knowing your home is safeguarded by a trusted provider. Secure your investment with EthicsFinance Ltd’s Residential Building Insurance today.",
+                image: "/images/first_time_buyers_home.svg",
+            },
+            {
+                title: "Contents Insurance",
+                description:
+                    "Protect your home’s interior with EthicsFinance Ltd's comprehensive Building Contents Insurance. Our service covers loss or damage to your belongings caused by theft, fire, water damage, and natural disasters. With flexible coverage options and personalized plans, we ensure that your valuables are safeguarded against unexpected events. Trust EthicsFinance Ltd to provide peace of mind and financial security for your home’s contents.",
+                image: "/images/buy_to_let_home.svg",
+            },
+        ],
+    };
+
     const textVariants = {
         hidden: { opacity: 0, x: -2000 },
         visible: (i: any) => ({
@@ -23,7 +103,7 @@ const Home = () => {
                 <div className="px-5 py-12 lg:px-20 lg:pt-28 z-10">
                     <div className="flex flex-col gap-6 md:gap-12 w-full md:w-1/2">
                         <motion.p
-                            className="text-4xl md:text-[72px]/[82px] font-medium text-white"
+                            className="text-4xl md:text-[72px]/[82px] font-normal text-white"
                             variants={textVariants}
                             initial="hidden"
                             animate="visible"
@@ -186,232 +266,212 @@ const Home = () => {
             </div>
 
             <div className="px-4 md:px-10 lg:px-20 py-10">
-                {/* Header Section */}
-                <h1 className="text-[48px] font-medium mb-6">Our Service</h1>
+            {/* Header Section */}
+            <h1 className="text-[48px] font-medium mb-6">Our Service</h1>
 
-                {/* Tabs */}
-                <div className="flex flex-row md:flex-row gap-2 md:gap-10 border-b border-[#9E9E9E] mb-6 w-full overflow-auto">
-                    <button className="text-primary-400 border-b-2 border-primary-400 px-4 py-2 text-sm md:text-2xl">
-                        Residential
+            {/* Tabs */}
+            <div className="flex flex-row md:flex-row gap-2 md:gap-10 bg-[#F5F5F7] rounded mb-6 w-full p-2 md:w-[600px] me-10 overflow-auto">
+                {(["Residential", "Commercial", "Protection"] as Category[]).map((category) => (
+                    <button
+                        key={category}
+                        onClick={() => setSelectedCategory(category)}
+                        className={`px-4 py-2 text-sm md:text-2xl rounded ${
+                            selectedCategory === category
+                                ? "text-primary-400 bg-white"
+                                : "text-gray-500 hover:text-primary-400"
+                        }`}
+                    >
+                        {category}
                     </button>
-                    <button className="text-gray-500 hover:text-primary-400 px-4 py-2 text-sm md:text-2xl">
-                        Commercial
-                    </button>
-                    <button className="text-gray-500 hover:text-primary-400 px-4 py-2 text-sm md:text-2xl">
-                        Protection
-                    </button>
-                </div>
+                ))}
+            </div>
 
-                {/* Service Cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12 mb-20">
-                    {[
-                        {
-                            title: 'Mortgage',
-                            description:
-                                'Embark on your journey to homeownership with our tailored mortgage solutions.',
-                            image: '/images/mortgage_home.svg',
-                        },
-                        {
-                            title: 'Re-mortgage',
-                            description:
-                                'Unlock the potential of your property with our re-mortgage expertise.',
-                            image: '/images/re_mortgage_home.svg',
-                        },
-                        {
-                            title: 'First-time buyers',
-                            description:
-                                'Our first-time buyer service offers expert guidance and competitive rates to make your dream...',
-                            image: '/images/first_time_buyers_home.svg',
-                        },
-                        {
-                            title: 'Buy-to-let mortgage',
-                            description:
-                                'EthicsFinance Ltd offers specialized buy-to-let mortgage services tailored for property investors.',
-                            image: '/images/buy_to_let_home.svg',
-                        },
-                    ].map((card, idx) => (
-                        <div
-                            key={idx}
-                            className={`border border-[#D2D2D2] rounded-lg p-4 flex flex-col hover:bg-primary-300 hover:border-0 bg-white duration-300`}
-                        >
-                            <img
-                                src={card.image}
-                                alt={card.title}
-                                className="h-40 w-full object-cover rounded-lg mb-4"
-                            />
-                            <h3 className="text-lg mb-2 text-[#202124]">
-                                {card.title}
-                            </h3>
-                            <p className="text-base text-[#20212499] mb-4">
-                                {card.description}
-                            </p>
-                            <button className="text-primary-400 font-medium mt-auto ml-auto">
-                                Read More →
-                            </button>
-                        </div>
-                    ))}
-                </div>
-
-                {/* Determine Your Payments Section */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    {/* Form */}
-                    <div>
-                        <h2 className="text-2xl md:text-[48px] font-medium mb-4">
-                            Determine Your Payments
-                        </h2>
-                        <p className="text[#202124] mb-6">
-                            Ethics Finance Limited, which is committed to
-                            offering ethical and reliable financial services to
-                            its clients.
+            {/* Service Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12 mb-10 justify-around ">
+                {services[selectedCategory].map((card, idx) => (
+                    <div
+                        key={idx}
+                        className="border border-[#D2D2D2] rounded-lg p-4 flex flex-col hover:bg-primary-300 hover:border-0 bg-white duration-300"
+                    >
+                        <img
+                            src={card.image}
+                            alt={card.title}
+                            className="h-40 w-full object-cover rounded-lg mb-4"
+                        />
+                        <h3 className="text-lg mb-2 text-[#202124]">
+                            {card.title}
+                        </h3>
+                        <p className="text-base text-[#20212499] mb-4 line-clamp-3">
+                            {card.description}
                         </p>
+                        <button className="text-primary-400 font-medium mt-auto ml-auto">
+                            Read More →
+                        </button>
+                    </div>
+                ))}
+            </div>
+        </div>
+            {/* Determine Your Payments Section */}
+            <div className="w-full bg-[#267F4C] mb-10 md:flex items-center justify-between px-4 md:10 lg:px-20 py-10">
+                <h1 className="text-2xl md:text-5xl text-white font-medium">
+                    Determine Your Payments
+                </h1>
+                <p className="text-sm md:text-base text-white w-full md:w-1/2 md:px-28">
+                    Ethics Finance Limited, which is committed to offering
+                    ethical and reliable financial services to its clients.
+                </p>
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 px-4 md:px-10 lg:px-20 mb-10">
+                {/* Form */}
+                <div>
+                    <h2 className="text-xl font-medium mb-4">
+                        Determine Your Payments
+                    </h2>
 
-                        <form className="space-y-4">
-                            <div>
-                                <SelectField
-                                    lable="Mortgage Purpose"
-                                    id="loanType"
-                                    defaultValue="home-loan"
-                                    options={[
-                                        { value: 'Home Loan', id: 'home-loan' },
-                                        { value: 'Car Loan', id: 'car-loan' },
-                                    ]}
+                    <form className="space-y-4">
+                        <div>
+                            <SelectField
+                                lable="Mortgage Purpose"
+                                id="loanType"
+                                defaultValue="home-loan"
+                                options={[
+                                    { value: 'Home Loan', id: 'home-loan' },
+                                    { value: 'Car Loan', id: 'car-loan' },
+                                ]}
+                            />
+                        </div>
+
+                        <div>
+                            <label className="block font-normal mb-2 text-base">
+                                Enter Your Payment
+                            </label>
+                            <div className="border border-[#C0C0C0] rounded overflow-hidden bg-[#F5F5F780] w-full flex">
+                                <div className="m-auto py-3 px-4 bg-[#F5F5F5] text-xl border-r-[1px] border-[#C0C0C0]">
+                                    ₹
+                                </div>
+                                <input
+                                    type="text"
+                                    placeholder="500,000"
+                                    className="w-full border-none font-normal text-base text-[#202124] bg-[#F5F5F780] p-3"
                                 />
                             </div>
+                        </div>
 
+                        <div>
+                            <p className="text-[#727272] text-sm">
+                                Down Payment (If down payment is 0, use Mortgage
+                                Renewal Calculator)
+                            </p>
+                        </div>
+
+                        <div className="!mt-10">
+                            <p className="text-4xl font-semibold">₹25,000</p>
+                        </div>
+
+                        <div className="flex gap-4 !my-6">
+                            <button className="bg-gray-100 rounded-md py-2 px-4 w-fit">
+                                Minimum 5%
+                            </button>
+                            <button className="bg-gray-100 rounded-md py-2 px-4 w-fit">
+                                20%
+                            </button>
+                            <button className="bg-gray-100 rounded-md py-2 px-4 w-fit">
+                                Custom
+                            </button>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-4">
+                            <SelectField
+                                lable="Mortgage Term"
+                                id="mortgageTerm"
+                                defaultValue="5"
+                                options={[
+                                    { value: '5 Years Fixed', id: '5' },
+                                    { value: '10 Years Fixed', id: '10' },
+                                ]}
+                            />
                             <div>
                                 <label className="block font-normal mb-2 text-base">
-                                    Enter Your Payment
+                                    Mortgage Rate
                                 </label>
                                 <div className="border border-[#C0C0C0] rounded overflow-hidden bg-[#F5F5F780] w-full flex">
-                                    <div className="m-auto py-3 px-4 bg-[#F5F5F5] text-xl border-r-[1px] border-[#C0C0C0]">
-                                        ₹
-                                    </div>
                                     <input
                                         type="text"
                                         placeholder="500,000"
                                         className="w-full border-none font-normal text-base text-[#202124] bg-[#F5F5F780] p-3"
                                     />
-                                </div>
-                            </div>
-
-                            <div>
-                                <p className="text-[#727272] text-sm">
-                                    Down Payment (If down payment is 0, use
-                                    Mortgage Renewal Calculator)
-                                </p>
-                            </div>
-
-                            <div className="!mt-10">
-                                <p className="text-4xl font-semibold">
-                                    ₹25,000
-                                </p>
-                            </div>
-
-                            <div className="flex gap-4 !my-6">
-                                <button className="bg-gray-100 rounded-md py-2 px-4 w-fit">
-                                    Minimum 5%
-                                </button>
-                                <button className="bg-gray-100 rounded-md py-2 px-4 w-fit">
-                                    20%
-                                </button>
-                                <button className="bg-gray-100 rounded-md py-2 px-4 w-fit">
-                                    Custom
-                                </button>
-                            </div>
-
-                            <div className="grid grid-cols-2 gap-4">
-                                <SelectField
-                                    lable="Mortgage Term"
-                                    id="mortgageTerm"
-                                    defaultValue="5"
-                                    options={[
-                                        { value: '5 Years Fixed', id: '5' },
-                                        { value: '10 Years Fixed', id: '10' },
-                                    ]}
-                                />
-                                <div>
-                                    <label className="block font-normal mb-2 text-base">
-                                        Mortgage Rate
-                                    </label>
-                                    <div className="border border-[#C0C0C0] rounded overflow-hidden bg-[#F5F5F780] w-full flex">
-                                        <input
-                                            type="text"
-                                            placeholder="500,000"
-                                            className="w-full border-none font-normal text-base text-[#202124] bg-[#F5F5F780] p-3"
-                                        />
-                                        <div className="m-auto py-3 px-4 bg-[#F5F5F5] font-bold text-xl border-l-[1px] border-[#C0C0C0]">
-                                            %
-                                        </div>
+                                    <div className="m-auto py-3 px-4 bg-[#F5F5F5] font-bold text-xl border-l-[1px] border-[#C0C0C0]">
+                                        %
                                     </div>
                                 </div>
                             </div>
+                        </div>
 
-                            <div className="grid grid-cols-2 gap-4">
-                                <SelectField
-                                    lable="Payment Frequency"
-                                    id="paymentFrequency"
-                                    defaultValue="monthly"
-                                    options={[
-                                        { value: 'Monthly', id: 'monthly' },
-                                        { value: 'Quarterly', id: 'quarterly' },
-                                        { value: 'Yearly', id: 'yearly' },
-                                    ]}
-                                />
-                                <SelectField
-                                    lable="Amortization Period"
-                                    id="amortizationPeriod"
-                                    defaultValue="25"
-                                    options={[
-                                        { value: '25 Years', id: '25' },
-                                        { value: '30 Years', id: '30' },
-                                    ]}
-                                />
-                            </div>
-                        </form>
-                    </div>
+                        <div className="grid grid-cols-2 gap-4">
+                            <SelectField
+                                lable="Payment Frequency"
+                                id="paymentFrequency"
+                                defaultValue="monthly"
+                                options={[
+                                    { value: 'Monthly', id: 'monthly' },
+                                    { value: 'Quarterly', id: 'quarterly' },
+                                    { value: 'Yearly', id: 'yearly' },
+                                ]}
+                            />
+                            <SelectField
+                                lable="Amortization Period"
+                                id="amortizationPeriod"
+                                defaultValue="25"
+                                options={[
+                                    { value: '25 Years', id: '25' },
+                                    { value: '30 Years', id: '30' },
+                                ]}
+                            />
+                        </div>
+                    </form>
+                </div>
 
-                    {/* Payment Summary */}
-                    <div className="flex flex-col shadow-xs border rounded-lg shadow px-8 lg:px-16 pt-12 pb-8 bg-[#F5F5F780] border-[#C0C0C0]">
-                        <p className="text-2xl font-medium pb-8">Payments of</p>
-                        <p className="font-black text-6xl text-primary-400 pb-12">
-                            ₹2,649
-                        </p>
-                        <ul className="text-sm text-gray-500 space-y-8 mb-6">
-                            <li className="flex justify-between text-xl">
-                                Required mortgage insurance:{' '}
-                                <span className="text-2xl font-semibold">
-                                    ₹19,000
-                                </span>
-                            </li>
-                            <li className="flex justify-between text-xl">
-                                Total mortgage required:{' '}
-                                <span className="text-2xl font-semibold">
-                                    ₹494,000
-                                </span>
-                            </li>
-                            <li className="flex justify-between text-xl">
-                                Interest paid over term:{' '}
-                                <span className="text-2xl font-semibold">
-                                    ₹96,438
-                                </span>
-                            </li>
-                            <li className="flex justify-between text-xl">
-                                Principal paid over term:{' '}
-                                <span className="text-2xl font-semibold">
-                                    ₹62,542
-                                </span>
-                            </li>
-                            <li className="flex justify-between text-xl">
-                                Balance at end of term:{' '}
-                                <span className="text-2xl font-semibold">
-                                    ₹431,457
-                                </span>
-                            </li>
-                        </ul>
-                        <button className="w-fit  bg-primary-400 text-white rounded-sm py-3 px-8 mt-auto mx-auto">
-                            Apply Now
-                        </button>
-                    </div>
+                {/* Payment Summary */}
+                <div className="flex flex-col shadow-xs border rounded-lg shadow px-8 lg:px-16 pt-12 pb-8 bg-[#F5F5F780] border-[#C0C0C0]">
+                    <p className="text-xl font-medium pb-8">Payments of</p>
+                    <p className="font-black text-6xl text-primary-400 pb-12">
+                        ₹2,649
+                    </p>
+                    <ul className="text-sm text-[#202124] space-y-8 mb-6">
+                        <li className="flex justify-between text-xl">
+                            Required mortgage insurance:{' '}
+                            <span className="text-2xl font-semibold">
+                                ₹19,000
+                            </span>
+                        </li>
+                        <li className="flex justify-between text-xl">
+                            Total mortgage required:{' '}
+                            <span className="text-2xl font-semibold">
+                                ₹494,000
+                            </span>
+                        </li>
+                        <li className="flex justify-between text-xl">
+                            Interest paid over term:{' '}
+                            <span className="text-2xl font-semibold">
+                                ₹96,438
+                            </span>
+                        </li>
+                        <li className="flex justify-between text-xl">
+                            Principal paid over term:{' '}
+                            <span className="text-2xl font-semibold">
+                                ₹62,542
+                            </span>
+                        </li>
+                        <li className="flex justify-between text-xl">
+                            Balance at end of term:{' '}
+                            <span className="text-2xl font-semibold">
+                                ₹431,457
+                            </span>
+                        </li>
+                    </ul>
+                    <button className="w-fit  bg-primary-400 text-white rounded-sm py-3 px-8 mt-auto mx-auto">
+                        Apply Now
+                    </button>
                 </div>
             </div>
 
