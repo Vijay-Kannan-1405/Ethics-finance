@@ -19,6 +19,10 @@ export default () => {
         navigate(routes.signUp);
     };
 
+    const goToApp = () => {
+        navigate(routes.app);
+    };
+
     const _logout = async () => {
         await logout();
         user?.updateUser?.();
@@ -35,9 +39,14 @@ export default () => {
                     : 'User need to login'}
             </p>
             {user?.signedIn ? (
-                <button className="app-button" onClick={_logout}>
-                    Logout
-                </button>
+                <div className="flex gap-2">
+                    <button className="app-button" onClick={goToApp}>
+                        Dashboard
+                    </button>
+                    <button className="app-button" onClick={_logout}>
+                        Logout
+                    </button>
+                </div>
             ) : (
                 <div className="flex gap-2">
                     <button className="app-button" onClick={goToSignIn}>

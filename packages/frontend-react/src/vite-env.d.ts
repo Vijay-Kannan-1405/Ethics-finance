@@ -57,3 +57,12 @@ interface IUser {
     loading: boolean;
     updateUser: () => void;
 }
+
+type IDocType =
+    | 'photoID'
+    | 'videoID'
+    | 'passport'
+    | 'drivingLicense'
+    | 'nationalID'
+    | 'bankStatement'
+    | 'other';

@@ -113,7 +113,7 @@ export const FileUpload = ({
             ? file
             : file.type.includes('image')
               ? URL.createObjectURL(file)
-              : '/images/svg/file.svg';
+              : '/icons/svg/app/file.svg';
     };
     const removeLocalImages = (index: number) => {
         setFiles((prev) => {
@@ -231,7 +231,9 @@ export const FileUpload = ({
                                     className="rounded-lg border-white object-cover h-full w-full pointer-events-none"
                                 />
                             )}
-
+                            <p className="text-[10px] text-gray-500 mt-2">
+                                {image.name}
+                            </p>
                             <button
                                 aria-label="close-information"
                                 data-testid="REMOVE_FILE"

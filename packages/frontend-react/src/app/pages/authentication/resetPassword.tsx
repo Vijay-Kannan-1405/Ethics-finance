@@ -53,7 +53,7 @@ export default () => {
     //
     const call = async (payload: ILargeRecord) => {
         const res = await changePassword(
-            payload,
+            payload.password,
             searchParams.get('token') as string
         );
         if (!res.error) navigate(routes.signIn);

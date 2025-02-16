@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+
+//
 import {
     emailRegex,
     fullNameRegex,
-    passwordRegex,
     phoneNumberRegex,
 } from 'services/constants/regex';
 import { routes } from 'services/constants/routes';
 import {
+    checkSource,
     register,
     requestVerification,
 } from 'services/repository/authentication';
@@ -21,10 +23,10 @@ import { IFormField } from 'src/app/components/form/form.types';
 import { FormBuilder } from 'src/app/components/form/main';
 
 //
-
 export default () => {
     const [data, setData] = useState<Record<string, string>>({});
     const [step, setStep] = useState(0);
+    const [otpSent, setOTPSent] = useState(false);
     const [inputText, setInputText] = useState('');
     const [places, setPlaces] = useState<IPlace[]>([]);
     const [placeId, setPlaceId] = useState('');
@@ -90,6 +92,11 @@ export default () => {
                                     validate: emailRegex,
                                     message: 'Invalid email',
                                 },
+                                {
+                                    type: 'function',
+                                    validate: (payload) =>
+                                        checkSource({ email: payload.email }),
+                                },
                             ],
                         },
                         phoneNumber: {
@@ -105,21 +112,12 @@ export default () => {
                                     validate: phoneNumberRegex,
                                     message: 'Invalid phone number',
                                 },
-                            ],
-                        },
-                        password: {
-                            label: 'Password',
-                            placeHolder: 'Enter your password',
-                            type: 'password',
-                            required: true,
-                            value: data?.password || '',
-                            requiredLabel: 'Please enter your password',
-                            validations: [
                                 {
-                                    type: 'regex',
-                                    validate: passwordRegex,
-                                    message:
-                                        'Password must contain at least one uppercase letter, one lower case, one number, one symbol(@$!%*?&#), and be at least 8 characters long',
+                                    type: 'function',
+                                    validate: (payload) =>
+                                        checkSource({
+                                            phoneNumber: payload.phoneNumber,
+                                        }),
                                 },
                             ],
                         },
@@ -161,6 +159,7 @@ export default () => {
                             value: data?.findAddress || inputText,
                             required: true,
                             requiredLabel: 'Please find your address here',
+                            alignClass: 'col-span-2',
                         },
                         doorNo: {
                             label: 'Door No',
@@ -242,24 +241,56 @@ export default () => {
         [step, places?.length, localAddress, inputText, data]
     );
 
+    console.log(data);
+
     const previous = () => {
-        if (step === 0) navigate(routes.signIn);
+        if (step === 0) navigate(-1);
         else setStep((prev) => prev - 1);
     };
 
+    const requestOTP = async (payload: {
+        email: string;
+        phoneNumber: string;
+    }) => {
+        await requestVerification(payload);
+    };
+
     const call = async (payload: ILargeRecord) => {
-        setData((prev) => ({ ...prev, ...payload }));
+        setData((prev) => ({ ...payload, ...prev }));
         if (step === 5) {
-            const res = await register(data);
+            const res = await register({
+                firstName: data.firstName,
+                lastName: data.lastName,
+                dob: data.dob,
+                email: data.email,
+                phoneNumber: data.phoneNumber,
+                emailOTP: data.emailOTP,
+                phoneOTP: data.phoneOTP,
+                doorNo: data.doorNo,
+                street: data.street,
+                city: data.city,
+                state: data.state,
+                zipCode: data.zipCode,
+                country: data.country,
+                gasExp: data.gasExp,
+                buildingInsuranceExp: data.buildingInsuranceExp,
+                eCertificateExp: data.eCertificateExp,
+                epcExp: data.epcExp,
+                latitude: data.latitude,
+                longitude: data.longitude,
+            });
             if (!res.error) {
                 navigate(routes.registerComplete);
             }
             return !res.error;
         } else if (step === 1) {
-            await requestVerification({
-                email: payload.email,
-                phoneNumber: payload.phoneNumber,
-            });
+            if (!otpSent) {
+                await requestOTP({
+                    email: payload.email,
+                    phoneNumber: payload.phoneNumber,
+                });
+                setOTPSent(true);
+            }
             setStep((prev) => prev + 1);
             return false;
         } else {
@@ -421,7 +452,9 @@ export default () => {
                     buttonClass="self-end ml-auto app-button-fill"
                     layoutClass="gap-1"
                     formBottom={
-                        <div className="flex justify-between gap-2 my-3">
+                        <div
+                            className={`flex justify-between gap-2 my-3 ${step === 3 ? 'col-span-2' : ''}`}
+                        >
                             <button
                                 className="app-button"
                                 type="button"
@@ -431,6 +464,7 @@ export default () => {
                             </button>
                             <button
                                 className="app-button-fill ml-auto"
+                                data-testid="SUBMIT"
                                 type="submit"
                             >
                                 {step === 5 ? 'Complete Registration' : 'Next'}

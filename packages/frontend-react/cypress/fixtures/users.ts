@@ -1,3 +1,44 @@
+import { faker } from '@faker-js/faker';
+
+export const generateUserDetails = () => {
+    const firstName = faker.person.firstName();
+    const lastName = faker.person.lastName();
+    const dob = faker.date
+        .birthdate({ min: 18, max: 65, mode: 'age' })
+        .toISOString()
+        .split('T')[0]; // Format as YYYY-MM-DD
+    const email = faker.internet.email({ firstName, lastName });
+    const phoneNumber = faker.phone.number({ style: 'international' });
+
+    const postCode = 'mk109fa';
+    const doorNo = faker.location.buildingNumber();
+
+    const gasExp = faker.date.future({ years: 5 }).toISOString().split('T')[0];
+    const buildingInsuranceExp = faker.date
+        .future({ years: 5 })
+        .toISOString()
+        .split('T')[0];
+    const eCertificateExp = faker.date
+        .future({ years: 5 })
+        .toISOString()
+        .split('T')[0];
+    const epcExp = faker.date.future({ years: 5 }).toISOString().split('T')[0];
+
+    return {
+        firstName,
+        lastName,
+        dob,
+        email,
+        phoneNumber,
+        postCode,
+        doorNo,
+        gasExp,
+        buildingInsuranceExp,
+        eCertificateExp,
+        epcExp,
+    };
+};
+
 export const register = {
     name: 'TestUserFrontendReact',
     email: 'TestUserFrontendReact@mail.com',

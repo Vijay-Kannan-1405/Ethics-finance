@@ -21,7 +21,7 @@ export const fileUpload = multer({
     }),
     fileFilter: async (req, file, cb) => {
         req.headers['content-type'] = 'application/json';
-        const filetypes = /jpg|jpeg|png|gif/;
+        const filetypes = /jpg|jpeg|png|gif|mp4|webm|ogg/;
         const extname = filetypes.test(
             path.extname(file.originalname).toLowerCase()
         );

@@ -95,3 +95,7 @@ export const byteFormat = (bytes: number, decimals: number) => {
 
     return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`;
 };
+
+export const generateKey = () => {
+    return Math.random().toString(36).substring(2, 12);
+};

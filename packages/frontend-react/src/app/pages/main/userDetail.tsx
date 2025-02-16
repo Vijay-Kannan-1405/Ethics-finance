@@ -1,0 +1,377 @@
+import { useEffect, useMemo, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { fullNameRegex } from 'services/constants/regex';
+import { routes } from 'services/constants/routes';
+
+//
+import {
+    getUserDetail,
+    getMortgageList,
+    IUserDetail,
+    updateUserDetail,
+} from 'services/repository/management';
+import { DialogView } from 'src/app/components/dialog';
+import { Filter } from 'src/app/components/filter';
+import { IFormField } from 'src/app/components/form/form.types';
+import { FormBuilder } from 'src/app/components/form/main';
+import SvgIcon from 'src/app/components/svg';
+import { ITable, Table } from 'src/app/components/table';
+
+//
+const filterForm = {
+    filter: {
+        type: 'text',
+        className: 'max-w-[250px]',
+        size: 'p-2 px-3',
+        placeHolder: 'Search...',
+        startIcon: (
+            <SvgIcon
+                path="/icons/svg/app/search.svg"
+                className="w-5 h-5 ml-3 -mr-1"
+            />
+        ),
+        noError: true,
+    },
+    status: {
+        type: 'select',
+        className: 'max-w-[250px]',
+        size: 'p-2 px-3',
+        placeHolder: 'Status',
+        options: [
+            { id: '', label: 'all' },
+            { id: 'active', label: 'Active' },
+            { id: 'inactive', label: 'Inactive' },
+        ],
+        noError: true,
+    },
+} as Record<string, IFormField>;
+
+export default () => {
+    const [editOpen, setEditOpen] = useState(false);
+    const [data, setData] = useState<ILargeRecord>([]);
+    const [detail, setDetail] = useState<IUserDetail>();
+    const { state } = useLocation();
+    const navigate = useNavigate();
+
+    const columns: ITable['columns'] = [
+        {
+            field: 'mortgageId',
+            header: 'Mortgage ID',
+        },
+        {
+            field: 'propertyValue',
+            header: 'Property',
+            cell: (params) =>
+                [
+                    params.row.doorNo,
+                    params.row.street,
+                    params.row.city,
+                    params.row.state,
+                    params.row.country,
+                    params.row.zipCode,
+                ]
+                    .filter(Boolean)
+                    .join(', '),
+        },
+        {
+            field: 'amount',
+            header: 'Amount',
+        },
+        {
+            field: 'interest',
+            header: 'Rate',
+        },
+        {
+            field: 'renewalDate',
+            header: 'Renewal Date',
+            cell: (params) =>
+                new Date(params.value)
+                    .toLocaleDateString()
+                    .split('/')
+                    .reverse()
+                    .join('-'),
+        },
+        {
+            field: 'status',
+            header: 'Status',
+        },
+        {
+            field: '',
+            header: 'Actions',
+            cell: () => (
+                <div className="flex gap-1">
+                    <button>Details</button>
+                    <button>Renew</button>
+                </div>
+            ),
+        },
+    ];
+
+    const form = useMemo(
+        () =>
+            ({
+                name: {
+                    label: 'Name',
+                    placeHolder: 'Enter your name',
+                    type: 'text',
+                    required: true,
+                    value: detail?.name || '',
+                    requiredLabel: 'Please enter your name',
+                    validations: [
+                        {
+                            type: 'regex',
+                            validate: fullNameRegex,
+                            message: 'Invalid name',
+                        },
+                    ],
+                },
+                dob: {
+                    label: 'Date of birth',
+                    placeHolder: 'Select your date of birth',
+                    type: 'date',
+                    required: true,
+                    value: detail?.dob
+                        ? new Date(detail?.dob)
+                              .toLocaleDateString()
+                              .split('/')
+                              .reverse()
+                              .join('-')
+                        : '',
+                    requiredLabel: 'Please select date of birth',
+                },
+                status: {
+                    label: 'Status',
+                    placeHolder: 'Select status',
+                    type: 'select',
+                    options: [
+                        { id: 'active', label: 'Active' },
+                        {
+                            id: 'inactive',
+                            label: 'Inactive',
+                        },
+                    ],
+                    value: detail?.status || '',
+                },
+                role: {
+                    label: 'Role',
+                    placeHolder: 'Select role',
+                    type: 'select',
+                    options: [
+                        // { id: 'admin', label: 'Admin' },
+                        {
+                            id: 'introducer',
+                            label: 'Introducer',
+                        },
+                        {
+                            id: 'caseWorker',
+                            label: 'Case Worker',
+                        },
+                        {
+                            id: 'user',
+                            label: 'User',
+                        },
+                    ],
+                    value: detail?.role || '',
+                },
+                email: {
+                    label: 'Email',
+                    placeHolder: 'Enter your email',
+                    type: 'text',
+                    required: true,
+                    value: detail?.email || '',
+                    requiredLabel: 'Please enter your email',
+                    disabled: true,
+                },
+                phoneNumber: {
+                    label: 'Phone number',
+                    placeHolder: 'Enter your phone number',
+                    type: 'text',
+                    required: true,
+                    value: detail?.phoneNumber || '',
+                    requiredLabel: 'Please enter your phone number',
+                    disabled: true,
+                },
+            }) as Record<string, IFormField>,
+        [detail]
+    );
+
+    const handleEditOpen = () => setEditOpen((prev) => !prev);
+
+    const updateCall = async (payload: ILargeRecord) => {
+        const result = await updateUserDetail({
+            clientId: detail!.userId,
+            name: payload.name,
+            dob: payload.dob,
+            status: payload.status,
+            role: payload.role,
+        });
+        if (!result.error) {
+            getUserDetail(state?.userId).then(setDetail);
+            handleEditOpen();
+        }
+        return !result.error;
+    };
+
+    useEffect(() => {
+        if (!state?.userId) navigate(-1);
+        else
+            getUserDetail(state?.userId).then((res) => {
+                if (res) setDetail(res);
+                else navigate(-1);
+            });
+    }, [state?.userId]);
+
+    return (
+        <div className="flex flex-col gap-6">
+            <div className="flex max-sm:flex-col md:items-center justify-between gap-2">
+                <div className="flex flex-col gap-2">
+                    <p className="text-2xl font-bold text-primary-500">
+                        {detail?.name}{' '}
+                        <span className="text-sm text-gray-500 capitalize">
+                            ({detail?.role})
+                        </span>
+                    </p>
+                    <p className="text-gray-400">
+                        Customer ID : {detail?.userIdVisible}
+                    </p>
+                </div>
+                <div className="flex gap-2 self-end">
+                    <button
+                        className="app-button-fill gap-2"
+                        onClick={handleEditOpen}
+                    >
+                        Edit
+                    </button>
+                    <button className="app-button flex items-center gap-2">
+                        <SvgIcon
+                            path="/icons/svg/app/chat.svg"
+                            className="w-4 h-4 -ml-1"
+                        />
+                        Chat
+                    </button>
+                </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div className="app-container flex flex-col gap-1 !p-4 !text-sm">
+                    <p className="font-bold mb-2 text-base">
+                        Personal Information
+                    </p>
+                    <p className="flex justify-between gap-2">
+                        Status{' '}
+                        <span className="font-bold text-white bg-black p-0.5 px-2 rounded-md capitalize">
+                            {detail?.status}
+                        </span>
+                    </p>
+                    <p className="flex items-center gap-2">
+                        <SvgIcon
+                            path="/icons/svg/app/calendar.svg"
+                            className="w-4 h-4 text-gray-500"
+                        />
+                        Date of Birth : {detail?.dob}
+                    </p>
+                    <p className="flex items-center gap-2">
+                        <SvgIcon
+                            path="/icons/svg/app/call.svg"
+                            className="w-4 h-4 text-gray-500"
+                        />
+                        {detail?.phoneNumber}
+                    </p>
+                    <p className="flex items-center gap-2">
+                        <SvgIcon
+                            path="/icons/svg/app/mail.svg"
+                            className="w-4 h-4 text-gray-500"
+                        />
+                        {detail?.email}
+                    </p>
+                    <p className="flex items-center gap-2">
+                        <SvgIcon
+                            path="/icons/svg/app/location.svg"
+                            className="w-4 h-4 text-gray-500"
+                        />
+                        {[
+                            detail?.doorNo,
+                            detail?.street,
+                            detail?.city,
+                            detail?.state,
+                            detail?.country,
+                            detail?.zipCode,
+                        ].join(', ')}
+                    </p>
+                </div>
+                <div className="app-container flex flex-col gap-1 !p-4 !text-sm">
+                    <p className="font-bold mb-2 text-base">
+                        Additional Details
+                    </p>
+                    {detail?.services?.map((service) => (
+                        <p>
+                            {service?.serviceName} service
+                            {service.isActive
+                                ? ` will expiry at ${service.expiryAt}`
+                                : ' Expired'}
+                        </p>
+                    ))}
+                </div>
+            </div>
+            {detail?.userId && (
+                <>
+                    <div className="flex gap-2 max-sm:flex-col items-center justify-between">
+                        <Filter
+                            form={filterForm}
+                            call={async (filter) => {
+                                return await getMortgageList(
+                                    detail?.userId,
+                                    filter || ''
+                                );
+                            }}
+                            setData={setData}
+                        />
+                        <button
+                            className="app-button-fill gap-2"
+                            onClick={() =>
+                                navigate(routes.createMortgage, {
+                                    state: {
+                                        userId: detail?.userId,
+                                    },
+                                })
+                            }
+                        >
+                            <SvgIcon
+                                path="/icons/svg/app/add.svg"
+                                className="w-4 h-4"
+                            />
+                            New Mortgage
+                        </button>
+                    </div>
+                    <Table columns={columns} data={data} />
+                </>
+            )}
+            <DialogView open={editOpen} close={handleEditOpen}>
+                <div className="flex flex-col gap-2 rounded-md max-w-screen-sm p-5">
+                    <p className="text-xl font-bold mb-5">Edit Details</p>
+                    <FormBuilder
+                        form={form}
+                        call={updateCall}
+                        layoutClass={`gap-1 sm:gap-2 sm:grid-cols-2`}
+                        formBottom={
+                            <div className="flex gap-2 self-end ml-auto col-span-2">
+                                <button
+                                    className="app-button"
+                                    type="button"
+                                    onClick={handleEditOpen}
+                                >
+                                    Cancel
+                                </button>
+                                <button
+                                    className="app-button-fill"
+                                    type="submit"
+                                >
+                                    Save
+                                </button>
+                            </div>
+                        }
+                    />
+                </div>
+            </DialogView>
+        </div>
+    );
+};

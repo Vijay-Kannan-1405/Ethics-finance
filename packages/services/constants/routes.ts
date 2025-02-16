@@ -8,6 +8,7 @@ export const routes = {
     resetPassword: `${baseURL}reset-password`,
     verify: `${baseURL}verify`,
     registerComplete: `${baseURL}registration-complete`,
+    user: `${baseURL}user`,
     app: `${baseURL}app`,
     dashboard: `${baseURL}app/dashboard`,
     clients: `${baseURL}app/clients`,
@@ -15,4 +16,7 @@ export const routes = {
     introducer: `${baseURL}app/introducer`,
     caseWorker: `${baseURL}app/caseWorker`,
     settings: `${baseURL}app/settings`,
+    userDetail: `${baseURL}app/user-detail`,
+    userVerification: `${baseURL}app/user-verification`,
+    createMortgage: `${baseURL}app/create-mortgage`,
 };

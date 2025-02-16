@@ -75,6 +75,7 @@ export default () => {
                             </a>
                             <button
                                 className="app-button-fill ml-auto !w-full my-3"
+                                data-testid="SUBMIT"
                                 type="submit"
                             >
                                 Sign in

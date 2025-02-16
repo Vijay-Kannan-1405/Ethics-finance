@@ -393,7 +393,7 @@ export const TextField = ({
                             {filterOptions.map((option, index) => (
                                 <li
                                     key={index}
-                                    data-testid={option}
+                                    data-testid={`${name}-option`}
                                     className="app-menu-item capitalize"
                                     onClick={() => selectOption(option.id)}
                                 >

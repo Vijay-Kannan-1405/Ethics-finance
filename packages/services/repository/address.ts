@@ -17,7 +17,7 @@ export const getPlaceDetail = (placeId: string): Promise<ILargeRecord> =>
             url: 'v1/map/get-place',
         },
         { placeId }
-    ).then((res) => res?.data);
+    ).then((res) => res?.data || []);
 
 //
 export interface IAddress {

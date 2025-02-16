@@ -28,7 +28,7 @@ export default () => {
     const navigate = useNavigate();
 
     const call = async (payload: ILargeRecord) => {
-        const res = await requestResetPassword(payload);
+        const res = await requestResetPassword(payload.email);
         return !res.error;
     };
 

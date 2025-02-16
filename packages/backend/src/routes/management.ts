@@ -1,0 +1,123 @@
+import express from 'express';
+
+//
+import { validator } from '../handler/validator';
+import { tokenChecker } from '../handler/tokenVerification';
+import { adminChecker } from '../handler/userRoleCheck';
+import {
+    createMortgageController,
+    deleteDocController,
+    deleteUserController,
+    getMortgageDetailController,
+    getMortgageListController,
+    getUserDetailController,
+    getUserListController,
+    updateDocStatusController,
+    updateDocumentController,
+    updateHandlerController,
+    updateUserController,
+} from '../../src/controller/management';
+import {
+    docIdValidation,
+    docStatusValidation,
+    documentValidation,
+    clientIdValidation,
+    updateUserValidation,
+    mortgageIdValidation,
+    handlerValidation,
+    createMortgageValidation,
+} from '../../src/validations/management';
+
+//
+const router = express.Router();
+
+router.route('/users').get(tokenChecker, adminChecker, getUserListController);
+
+router
+    .route('/user/detail')
+    .post(
+        tokenChecker,
+        adminChecker,
+        validator(clientIdValidation),
+        getUserDetailController
+    );
+
+router
+    .route('/update-user')
+    .put(
+        tokenChecker,
+        adminChecker,
+        validator(updateUserValidation),
+        updateUserController
+    );
+
+router
+    .route('/delete-user')
+    .delete(tokenChecker, adminChecker, deleteUserController);
+
+//
+router
+    .route('/update-document')
+    .post(
+        tokenChecker,
+        adminChecker,
+        validator(documentValidation),
+        updateDocumentController
+    );
+
+router
+    .route('/update-document-status')
+    .post(
+        tokenChecker,
+        adminChecker,
+        validator(docStatusValidation),
+        updateDocStatusController
+    );
+
+router
+    .route('/delete-document')
+    .delete(
+        tokenChecker,
+        adminChecker,
+        validator(docIdValidation),
+        deleteDocController
+    );
+
+router
+    .route('/update-handler')
+    .post(
+        tokenChecker,
+        adminChecker,
+        validator(handlerValidation),
+        updateHandlerController
+    );
+
+// Mortgage
+router
+    .route('/create-mortgage')
+    .post(
+        tokenChecker,
+        adminChecker,
+        validator(createMortgageValidation),
+        createMortgageController
+    );
+
+router
+    .route('/mortgages')
+    .post(
+        tokenChecker,
+        adminChecker,
+        validator(clientIdValidation),
+        getMortgageListController
+    );
+
+router
+    .route('/mortgage-detail')
+    .post(
+        tokenChecker,
+        adminChecker,
+        validator(mortgageIdValidation),
+        getMortgageDetailController
+    );
+
+export default router;

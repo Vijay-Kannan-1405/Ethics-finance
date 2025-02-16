@@ -31,7 +31,7 @@ export const tokenChecker: IMiddleWare = async (
     optional = false
 ) => {
     try {
-        req.body.userId = req.cookies.browserId;
+        // req.body.userId = req.cookies.browserId;
 
         const refreshToken = req.cookies.refreshToken;
         const accessToken = req.cookies.accessToken;

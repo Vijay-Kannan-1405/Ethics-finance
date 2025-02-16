@@ -39,6 +39,7 @@ export default [
                 ...globals.es2024,
                 ILargeRecord: true,
                 IUser: true,
+                IDocType: true,
                 ITimer: true,
                 Cypress: true,
                 cy: true,

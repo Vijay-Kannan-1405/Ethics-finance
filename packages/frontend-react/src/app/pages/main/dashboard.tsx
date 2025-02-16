@@ -36,21 +36,23 @@ const information = [
 
 export default () => {
     return (
-        <div className="flex flex-col gap-2 h-full w-full pt-10 px-4">
+        <>
             <p className="text-2xl font-bold">Dashboard</p>
             <p className="text-gray-500">
                 Track and manage mortgage applications across all stages
             </p>
-            <div className="flex gap-4">
-                {information.map((info) => (
-                    <InfoCard
-                        label={info.label}
-                        value={info.value}
-                        subTitle={info.subTitle}
-                        color={info.color}
-                    />
-                ))}
+            <div className="overflow-x-auto w-full no-scrollbar">
+                <div className="flex gap-4">
+                    {information.map((info) => (
+                        <InfoCard
+                            label={info.label}
+                            value={info.value}
+                            subTitle={info.subTitle}
+                            color={info.color}
+                        />
+                    ))}
+                </div>
             </div>
-        </div>
+        </>
     );
 };

@@ -19,6 +19,8 @@ const Private = ({
 
     if (user?.loading) return <Loading />;
 
+    if (user?.role === 'user') return <Navigate to={routes.user} />;
+
     if (
         (Boolean(user?.signedIn) && protect) ||
         (Boolean(!user?.signedIn) && !protect)
@@ -45,6 +47,7 @@ const ResetPasswordPage = lazy(
 const VerificationPage = lazy(
     () => import('src/app/pages/authentication/verification')
 );
+const UserPage = lazy(() => import('src/app/pages/authentication/user'));
 
 //
 const MainLayout = lazy(() => import('src/app/pages/main/layout'));
@@ -54,6 +57,13 @@ const MessagesPage = lazy(() => import('src/app/pages/main/messages'));
 const IntroducerPage = lazy(() => import('src/app/pages/main/introducer'));
 const CaseWorkerPage = lazy(() => import('src/app/pages/main/caseWorker'));
 const SettingsPage = lazy(() => import('src/app/pages/main/settings'));
+const UserDetailPage = lazy(() => import('src/app/pages/main/userDetail'));
+const UserVerificationPage = lazy(
+    () => import('src/app/pages/main/userVerification')
+);
+const CreateMortgagePage = lazy(
+    () => import('src/app/pages/main/createMortgage')
+);
 
 //
 const Router = () =>
@@ -72,19 +82,15 @@ const Router = () =>
         },
         {
             path: routes.signUp,
-            element: (
-                <Private>
-                    <SignUpPage />
-                </Private>
-            ),
+            element: <SignUpPage />,
         },
         {
             path: routes.registerComplete,
-            element: (
-                <Private>
-                    <RegistrationCompletePage />
-                </Private>
-            ),
+            element: <RegistrationCompletePage />,
+        },
+        {
+            path: routes.user,
+            element: <UserPage />,
         },
         {
             path: routes.forgotPassword,
@@ -145,6 +151,18 @@ const Router = () =>
                 {
                     path: routes.settings,
                     element: <SettingsPage />,
+                },
+                {
+                    path: routes.userDetail,
+                    element: <UserDetailPage />,
+                },
+                {
+                    path: routes.userVerification,
+                    element: <UserVerificationPage />,
+                },
+                {
+                    path: routes.createMortgage,
+                    element: <CreateMortgagePage />,
                 },
             ],
         },

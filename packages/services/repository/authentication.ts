@@ -19,7 +19,39 @@ export const login = (payload: { email: string; password: string }) =>
         return res;
     });
 
-export const register = (payload: Record<string, string>) =>
+export const checkSource = (payload: {
+    email?: string;
+    phoneNumber?: string;
+}) =>
+    Request(
+        {
+            method: 'post',
+            url: `v1/user/check-source`,
+        },
+        payload
+    ).then((res) => (res?.error ? res?.message : ''));
+
+export const register = (payload: {
+    firstName: string;
+    lastName: string;
+    dob: string;
+    email: string;
+    phoneNumber: string;
+    emailOTP: string;
+    phoneOTP: string;
+    doorNo: string;
+    street: string;
+    city: string;
+    state: string;
+    zipCode: string;
+    country: string;
+    gasExp: string;
+    buildingInsuranceExp: string;
+    eCertificateExp: string;
+    epcExp: string;
+    latitude: string;
+    longitude: string;
+}) =>
     Request(
         {
             method: 'post',
@@ -34,13 +66,13 @@ export const register = (payload: Record<string, string>) =>
         return res;
     });
 
-export const requestResetPassword = (payload: { email: string }) =>
+export const requestResetPassword = (email: string) =>
     Request(
         {
             method: 'post',
             url: `v1/user/request-reset-password`,
         },
-        payload
+        { email }
     ).then((res) => {
         window.showToast({
             type: res.error ? 'error' : 'success',
@@ -49,13 +81,13 @@ export const requestResetPassword = (payload: { email: string }) =>
         return res;
     });
 
-export const changePassword = (payload: { password: string }, token: string) =>
+export const changePassword = (password: string, token: string) =>
     Request(
         {
             method: 'post',
             url: `v1/user/change-password`,
         },
-        payload,
+        { password },
         {
             Authorization: `Bearer ${token}`,
         }
@@ -99,7 +131,11 @@ export const getUserDetail = () =>
         res.error ? res : res?.data?.user
     );
 
-export const updateUser = (payload: Record<string, string>) =>
+export const updateUser = (payload: {
+    name: string;
+    dob: string;
+    profileURL: string;
+}) =>
     Request(
         {
             method: 'put',
@@ -114,7 +150,10 @@ export const updateUser = (payload: Record<string, string>) =>
         return res;
     });
 
-export const updatePassword = (payload: Record<string, string>) =>
+export const updatePassword = (payload: {
+    currentPassword: string;
+    password: string;
+}) =>
     Request(
         {
             method: 'put',

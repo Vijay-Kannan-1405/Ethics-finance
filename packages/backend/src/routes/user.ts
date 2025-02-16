@@ -15,6 +15,8 @@ import {
     addressListController,
     updateAddressController,
     deleteAddressController,
+    updateDocumentController,
+    checkSourceController,
 } from '../../src/controller/user';
 import {
     headerTokenChecker,
@@ -24,8 +26,10 @@ import { validator } from '../../src/handler/validator';
 import {
     addressIdValidation,
     addressValidation,
+    checkSourceValidation,
     createAddressValidation,
     createUserValidation,
+    documentValidation,
     emailValidation,
     loginValidation,
     passwordValidation,
@@ -39,10 +43,19 @@ import {
 const router = express.Router();
 const optional = true;
 
-// Create user API
+//
 router
-    .route('/create')
-    .post(validator(createUserValidation), createUserController);
+    .route('/check-source')
+    .post(validator(checkSourceValidation), checkSourceController);
+
+// Create user API
+router.route('/create').post(
+    (req, res, next) => {
+        tokenChecker(req, res, next, optional);
+    },
+    validator(createUserValidation),
+    createUserController
+);
 
 // User login API
 router.route('/login').post(validator(loginValidation), loginController);
@@ -119,6 +132,14 @@ router
         tokenChecker,
         validator(addressIdValidation),
         deleteAddressController
+    );
+
+router
+    .route('/document/update')
+    .post(
+        tokenChecker,
+        validator(documentValidation),
+        updateDocumentController
     );
 
 export default router;

@@ -1,0 +1,150 @@
+import { Request } from '../libraries/api';
+
+//
+export const getUsersList = (filter: string): Promise<IUserDetail[]> =>
+    Request({
+        method: 'get',
+        url: `/v1/management/users?${filter}`,
+    }).then((res) => res.data);
+
+export const getUserDetail = (clientId: string): Promise<IUserDetail> =>
+    Request(
+        {
+            method: 'post',
+            url: '/v1/management/user/detail',
+        },
+        { clientId }
+    ).then((res) => res.data);
+
+export const updateUserDetail = (
+    payload: { clientId: string } & Partial<{
+        name: string;
+        dob: string;
+        status: string;
+        role: string;
+    }>
+) =>
+    Request(
+        {
+            method: 'put',
+            url: '/v1/management/update-user',
+        },
+        payload
+    );
+
+export const updateUserDocument = (payload: {
+    clientId: string;
+    docId?: string;
+    docType: string;
+    url: string;
+}) =>
+    Request(
+        {
+            method: 'post',
+            url: '/v1/management/update-document',
+        },
+        payload
+    );
+
+export const updateDocumentStatus = (payload: {
+    docId: string;
+    status: string;
+}) =>
+    Request(
+        {
+            method: 'post',
+            url: '/v1/management/update-document-status',
+        },
+        payload
+    );
+
+export const deleteDocument = (docId: string) =>
+    Request(
+        {
+            method: 'delete',
+            url: '/v1/management/delete-document',
+        },
+        { docId }
+    );
+
+// Mortgages
+export const createMortgage = (payload: Record<string, string>) =>
+    Request(
+        {
+            method: 'POST',
+            url: '/v1/management/create-mortgage',
+        },
+        payload
+    ).then((res) => {
+        window.showToast({
+            type: res.error ? 'error' : 'success',
+            message: res.message,
+        });
+        return res;
+    });
+
+export const getMortgageList = (
+    clientId: string,
+    filter: string
+): Promise<ILargeRecord> =>
+    Request(
+        {
+            method: 'post',
+            url: `/v1/management/mortgages?filter=${filter}`,
+        },
+        { clientId }
+    ).then((res) => res.data);
+
+export const getMortgageDetail = (mortgageId: string): Promise<ILargeRecord> =>
+    Request(
+        {
+            method: 'post',
+            url: '/v1/management/mortgage-detail',
+        },
+        { mortgageId }
+    ).then((res) => {
+        window.showToast({
+            type: res?.error ? 'error' : 'success',
+            message: res.message,
+        });
+        return res;
+    });
+
+//
+export interface IUserDetail {
+    userId: string;
+    userIdVisible: string;
+    name: string;
+    email: string;
+    phoneNumber: string;
+    dob: string;
+    profileURL: string;
+    role: string;
+    status: string;
+    doorNo: string;
+    street: string;
+    city: string;
+    state: string;
+    country: string;
+    zipCode: string;
+    idVerified: string;
+    docStatus: string;
+    services: Iservice[];
+    documents: IUserDoc[];
+}
+
+export interface Iservice {
+    serviceName: string;
+    expiryAt: string;
+    isActive: number;
+}
+
+export interface IUserDoc {
+    docId: string;
+    uploadedBy: string;
+    docType: string;
+    url: string;
+    status: string;
+    createdAt: string;
+    updatedAt: string;
+}

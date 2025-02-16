@@ -10,7 +10,7 @@ const ErrorHandler = ({ error, resetErrorBoundary }: FallbackProps) => (
         <div className="flex flex-col items-center gap-3">
             <p className="text-2xl font-bold">{error.name}</p>
             <p className="text-lg">{error.message}</p>
-            <button className="app-button" onClick={resetErrorBoundary}>
+            <button className="app-button-fill" onClick={resetErrorBoundary}>
                 Try again
             </button>
         </div>

@@ -44,13 +44,28 @@ export const serviceValidation = yup.object().shape({
     epcExp: yup.string(),
 });
 
+export const checkSourceValidation = yup
+    .object()
+    .shape({
+        email: yup.string().email(),
+        phoneNumber: yup.string(),
+    })
+    .test(
+        'either-email-or-phoneNumber',
+        'Either Email or Phonenumber is required',
+        (value) => {
+            const { email, phoneNumber } = value || {};
+            return !!email || !!phoneNumber;
+        }
+    );
+
 export const createUserValidation = yup
     .object()
     .shape({
         firstName: yup.string().required('First name is required'),
         lastName: yup.string().required('Last name is required'),
-        password: yup.string(),
-        providerId: yup.string(),
+        // password: yup.string(),
+        // providerId: yup.string(),
         profileURL: yup.string(),
         dob: yup.string().required('Date of birth is required'),
         doorNo: yup.string().required('Door no is required'),
@@ -62,15 +77,15 @@ export const createUserValidation = yup
     })
     .concat(emailValidation)
     .concat(phoneValidation)
-    .concat(serviceValidation)
-    .test(
-        'either-password-or-providerId',
-        'Either password or providerId is required',
-        (value) => {
-            const { password, providerId } = value || {};
-            return !!password || !!providerId;
-        }
-    );
+    .concat(serviceValidation);
+// .test(
+//     'either-password-or-providerId',
+//     'Either password or providerId is required',
+//     (value) => {
+//         const { password, providerId } = value || {};
+//         return !!password || !!providerId;
+//     }
+// );
 
 export const updateUserValidation = yup.object().shape({
     name: yup.string(),
@@ -123,3 +138,18 @@ export const placeInputValidation = yup.object().shape({
 export const placeIdValidation = yup.object().shape({
     placeId: yup.string().required('Place ID validation'),
 });
+
+export const documentValidation = yup
+    .object()
+    .shape({
+        docId: yup.string(),
+        uploadType: yup
+            .string()
+            .oneOf(
+                ['admin', 'user', 'caseWorker', 'introducer'],
+                'uploadType should be one of "admin" or "user" or "caseWorker" or "introducer"'
+            ),
+        docType: yup.string().required('Document type is required'),
+        url: yup.string().required('URL is required'),
+    })
+    .concat(userIdValidation);

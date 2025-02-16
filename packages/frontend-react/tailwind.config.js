@@ -1092,11 +1092,15 @@ module.exports = {
         function ({ addUtilities }) {
             addUtilities({
                 '.app-button': {
-                    '@apply px-4 py-1.5 rounded-md w-fit flex items-center border justify-center hover:bg-primary-500 hover:text-white hover:dark:bg-white hover:dark:text-black hover:shadow-[0_0_8px_3px_#00000025] dark:hover:shadow-[0_0_10px_5px_#ffffff50] transition-all duration-300':
+                    '@apply px-4 py-1.5 rounded-md w-fit h-fit flex items-center border justify-center hover:bg-primary-500 hover:text-white hover:dark:bg-white hover:dark:text-black hover:shadow-[0_0_8px_3px_#00000020] dark:hover:shadow-[0_0_10px_5px_#ffffff50] transition-all duration-300':
                         {},
                 },
                 '.app-button-fill': {
-                    '@apply px-4 py-1.5 rounded-md w-fit flex items-center border justify-center bg-primary-400 text-white dark:bg-white dark:text-black hover:shadow-[0_0_8px_3px_#00000025] dark:hover:shadow-[0_0_10px_5px_#ffffff50] transition-all duration-300':
+                    '@apply px-4 py-1.5 rounded-md w-fit h-fit flex items-center border border-primary-400 justify-center bg-primary-400 text-white dark:bg-white dark:text-black hover:shadow-[0_0_8px_3px_#00000020] dark:hover:shadow-[0_0_10px_5px_#ffffff50] transition-all duration-300':
+                        {},
+                },
+                '.app-button-gradient': {
+                    '@apply px-4 py-1.5 rounded-md w-fit h-fit flex items-center justify-center bg-gradient-to-r from-50% from-primary-300 to-primary-200 text-white dark:bg-white dark:text-black hover:shadow-[0_0_8px_3px_#00000020] dark:hover:shadow-[0_0_10px_5px_#ffffff50] transition-all duration-300':
                         {},
                 },
                 '.app-menu': {

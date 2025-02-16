@@ -21,8 +21,9 @@ export const createUserRepo = async ({
     profileURL,
     passwordHash,
     secretKey,
+    createdBy,
 }: IUser) => {
-    const query = `INSERT INTO users (userId, name, dob, email, phoneNumber, profileURL, passwordHash, secretKey) VALUES(?, ?, ?, ?, ?, ?, ?, ?)`;
+    const query = `INSERT INTO users (userId, name, dob, email, phoneNumber, profileURL, passwordHash, secretKey, createdBy) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)`;
 
     const queryResponse = await executeQuery(query, [
         userId,
@@ -33,6 +34,7 @@ export const createUserRepo = async ({
         profileURL,
         passwordHash,
         secretKey,
+        createdBy,
     ]);
 
     return queryResponse.insertId;
@@ -46,7 +48,18 @@ export const updateEmailVerification = async (email: string) => {
     return queryResponse.affectedRows;
 };
 
-export const updateVerificationOTP = async (source: string, otp: string) => {
+export const getOTPRepo = async ({ source }: { source: string }) => {
+    const query = `SELECT code FROM verifications WHERE source=?`;
+
+    const queryResponse = await executeQuery(query, [source]);
+
+    return queryResponse[0];
+};
+
+export const updateVerificationOTPRepo = async (
+    source: string,
+    otp: string
+) => {
     const query = `INSERT INTO verifications (source, code) VALUES (?, ?) ON DUPLICATE KEY UPDATE code = VALUES(code)`;
 
     const queryResponse = await executeQuery(query, [source, otp]);
@@ -112,7 +125,7 @@ export const checkUserVerifiedRepo = async (source: string) => {
 };
 
 export const getUserByIdRepo = async (userId: string) => {
-    const query = `SELECT userId, name, email, phoneNumber, dob, profileURL, role FROM users WHERE userId=? AND status='active' AND isDeleted=0`;
+    const query = `SELECT userId, name, email, phoneNumber, dob, profileURL, role, isTempPassword FROM users WHERE userId=? AND status='active' AND isDeleted=0`;
 
     const queryResponse = await executeQuery(query, [userId]);
 
@@ -160,7 +173,7 @@ export const updatePasswordRepo = async (
     passwordHash: string,
     userId: string
 ) => {
-    const query = `UPDATE users SET passwordHash=? WHERE userId=? AND isDeleted=0`;
+    const query = `UPDATE users SET passwordHash=?, isTempPassword=0 WHERE userId=? AND isDeleted=0`;
 
     const queryResponse = await executeQuery(query, [passwordHash, userId]);
 
@@ -277,6 +290,34 @@ export const createUserBulkServiceRepo = async (data: string[][]) => {
     return queryResponse;
 };
 
+export const updateDocumentRepo = async (
+    userId: string,
+    {
+        docId,
+        uploadType,
+        docType,
+        url,
+    }: {
+        docId: string;
+        uploadType: string;
+        docType: string;
+        url: string;
+    }
+) => {
+    const query = `INSERT INTO users_document (docId, userId, uploadType, docType, url, uploadedUserId) VALUES (?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE url = VALUES(url)`;
+
+    const queryResponse = await executeQuery(query, [
+        docId,
+        userId,
+        uploadType,
+        docType,
+        url,
+        userId,
+    ]);
+
+    return queryResponse;
+};
+
 //
 export interface IUser {
     userId: string;
@@ -287,6 +328,7 @@ export interface IUser {
     profileURL: string | null;
     passwordHash: string | null;
     secretKey: string;
+    createdBy: string | null;
 }
 
 export interface IAddress {

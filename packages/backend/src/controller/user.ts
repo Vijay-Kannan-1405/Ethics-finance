@@ -2,6 +2,7 @@ import type { IError, IMiddleWare } from '../../src/handler/middleware';
 import {
     addressListService,
     changePasswordService,
+    checkSourceService,
     createAddressService,
     createUserService,
     deleteAddressService,
@@ -11,6 +12,7 @@ import {
     logoutService,
     requestVerificationService,
     updateAddressService,
+    updateDocumentService,
     updatePasswordService,
     updateUserService,
     verificationEmailService,
@@ -21,6 +23,20 @@ import {
 import messages from '../utils/messages';
 
 //
+export const checkSourceController: IMiddleWare = async (req, res, next) => {
+    try {
+        const data = req.body;
+        const result = await checkSourceService(data);
+
+        res.status(200).json({
+            message: messages.responses.success,
+            data: result,
+        });
+    } catch (e) {
+        next(e as IError);
+    }
+};
+
 export const createUserController: IMiddleWare = async (req, res, next) => {
     try {
         const data = req.body;
@@ -225,6 +241,19 @@ export const deleteAddressController: IMiddleWare = async (req, res, next) => {
         const result = await deleteAddressService(data);
 
         res.status(200).json({ message: result });
+    } catch (e) {
+        next(e as IError);
+    }
+};
+
+export const updateDocumentController: IMiddleWare = async (req, res, next) => {
+    try {
+        const data = req.body;
+        const result = await updateDocumentService(data);
+
+        res.status(200).json({
+            message: result,
+        });
     } catch (e) {
         next(e as IError);
     }

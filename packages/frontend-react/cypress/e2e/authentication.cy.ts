@@ -67,7 +67,7 @@ describe('Authentication', () => {
         cy.get('[data-testid="SUBMIT"]').click();
 
         cy.wait('@createAccount').then((interception) => {
-            if (interception.response?.statusCode === 401) {
+            if (interception.response?.statusCode === 403) {
                 cy.wait('@createAccount').then((interception) => {
                     token = interception.response?.body?.message;
 
@@ -129,7 +129,7 @@ describe('Authentication', () => {
         cy.get('[data-testid="SUBMIT"]').click();
 
         cy.wait('@loginAccount').then((interception) => {
-            if (interception.response?.statusCode === 401) {
+            if (interception.response?.statusCode === 403) {
                 cy.wait('@loginAccount').then((interception) => {
                     expect(interception.response?.statusCode).to.equal(200);
                 });
@@ -171,7 +171,7 @@ describe('Authentication', () => {
         cy.get('[data-testid="SUBMIT"]').click();
 
         cy.wait('@forgotPassword').then((interception) => {
-            if (interception.response?.statusCode === 401) {
+            if (interception.response?.statusCode === 403) {
                 cy.wait('@forgotPassword').then((interception) => {
                     token = interception.response?.body?.message;
                     expect(interception.response?.statusCode).to.equal(200);
@@ -225,7 +225,7 @@ describe('Authentication', () => {
         cy.get('[data-testid="SUBMIT"]').click();
 
         cy.wait('@changePassword').then((interception) => {
-            if (interception.response?.statusCode === 401) {
+            if (interception.response?.statusCode === 403) {
                 cy.wait('@changePassword').then((interception) => {
                     expect(interception.response?.statusCode).to.equal(200);
                 });
@@ -252,7 +252,7 @@ describe('Authentication', () => {
         cy.get('[data-testId="SUBMIT"]').click();
 
         cy.wait('@changePassword').then((interception) => {
-            if (interception.response?.statusCode === 401) {
+            if (interception.response?.statusCode === 403) {
                 cy.wait('@changePassword').then((interception) => {
                     expect(interception.response?.statusCode).to.equal(400);
                     expect(interception.response?.body?.message).to.equal(
@@ -278,7 +278,7 @@ describe('Authentication', () => {
             cy.get('[data-testId="SUBMIT"]').click();
 
             cy.wait('@loginAccount').then((interception) => {
-                if (interception.response?.statusCode === 401) {
+                if (interception.response?.statusCode === 403) {
                     cy.wait('@loginAccount').then((interception) => {
                         expect(interception.response?.statusCode).to.equal(400);
                     });

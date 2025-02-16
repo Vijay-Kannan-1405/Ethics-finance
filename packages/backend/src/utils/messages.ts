@@ -46,5 +46,24 @@ export default {
         addressDeleted: 'Address deleted successfully.',
         maxAddressReached:
             'You have reached the maximum limit of saved addresses.',
+
+        userRoleUpdated: 'User role updated successfully',
+        userRoleUpdateFailed: 'User role update failed',
+        userDeleteFailed: 'User deletion failed. Please try again.',
+        userDeleted: 'User has been deleted successfully.',
+
+        userDocUpdated: 'User document updated successfully',
+        userDocUpdateFailed: 'User document update failed',
+        userDocStatusUpdated: 'User document status updated successfully',
+        userDocStatusFailed: 'User document status update failed',
+        userDocDeleted: 'User document deleted successfully',
+        userDocDeleteFailed: 'User document deletion failed',
+
+        handlerUpdateFailed: 'User handler update failed',
+        handlerUpdated: 'User handler updated',
+
+        mortgageNotFound: 'Mortgage not found',
+        mortgageCreated: 'Mortgage created successfully',
+        mortgageCreateFailed: 'Mortgage creation failed',
     },
 };

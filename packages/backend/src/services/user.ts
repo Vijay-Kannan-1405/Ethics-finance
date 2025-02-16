@@ -13,21 +13,27 @@ import {
     createUserRepo,
     deleteAddressRepo,
     getLocalUserByIdRepo,
+    getOTPRepo,
     getUserByIdRepo,
     getUserBySourceRepo,
     increaseFailedAttemptRepo,
     IUser,
     updateAddressRepo,
+    updateDocumentRepo,
     // updateEmailVerification,
     updatePasswordByKeyRepo,
     updatePasswordRepo,
     updateResetPasswordKeyRepo,
     updateSecretKeyRepo,
     updateUserRepo,
-    updateVerificationOTP,
+    updateVerificationOTPRepo,
     updateVerificationRepo,
 } from '../../src/repository/user';
-import { generateSecretKey, generateId } from '../../src/utils';
+import {
+    generateSecretKey,
+    generateId,
+    generatePassword,
+} from '../../src/utils';
 import { sendMail } from '../../src/utils/mail';
 import { sendOTP } from '../../src/libraries/otp';
 
@@ -35,6 +41,24 @@ import { sendOTP } from '../../src/libraries/otp';
 import messages from '../utils/messages';
 
 //
+export const checkSourceService: IService<string> = async (data) => {
+    if (data.phoneNumber) {
+        const userPhone = await getUserBySourceRepo({
+            phoneNumber: data.phoneNumber,
+        });
+        if (userPhone)
+            throw createError(400, messages.responses.userPhoneAlreadyExist);
+    }
+
+    const userEmail = await getUserBySourceRepo({
+        email: data.email,
+    });
+    if (userEmail)
+        throw createError(400, messages.responses.userEmailAlreadyExist);
+
+    return messages.responses.userNotFound;
+};
+
 export const createUserService: IService<string> = async (data) => {
     if (data.phoneNumber) {
         const userPhone = await getUserBySourceRepo({
@@ -74,8 +98,8 @@ export const createUserService: IService<string> = async (data) => {
 
     const userId = `USR-${generateId()}`;
     const secretKey = generateSecretKey();
-    let passwordHash = null;
-    if (data.password) passwordHash = await generatePasswordHash(data.password);
+    const password = generatePassword();
+    const passwordHash = await generatePasswordHash(password);
     const result = await createUserRepo({
         userId,
         secretKey,
@@ -85,6 +109,7 @@ export const createUserService: IService<string> = async (data) => {
         email: data.email,
         phoneNumber: data.phoneNumber,
         profileURL: data.profileURL,
+        createdBy: data.userId || null,
     });
     if (!result) throw createError(400, messages.responses.failedToCreateUser);
 
@@ -114,6 +139,22 @@ export const createUserService: IService<string> = async (data) => {
         services.push([userId, 'E certificate', data.eCertificateExp]);
     if (data.epcExp) services.push([userId, 'EPC', data.epcExp]);
     if (services.length) await createUserBulkServiceRepo(services);
+
+    await sendMail(
+        `${process.env.MAIN_PATH}/templates/accountCreated.ejs`,
+        {
+            title: 'Account created',
+            name: `${data.firstName} ${data.lastName}`,
+            brokerName: '',
+            password,
+            appStoreLink: process.env.APP_STORE_LINK!,
+            playStoreLink: process.env.PLAY_STORE_LINK!,
+        },
+        {
+            to: data.email,
+            subject: `Your account in mortgage service was created`,
+        }
+    );
 
     return messages.responses.userCreated;
 };
@@ -219,7 +260,9 @@ export const requestVerificationService: IService<string> = async (data) => {
     //             : messages.responses.mailSent;
     // }
     if (data.email) {
-        const otp = Math.random().toString().substring(2, 8);
+        const codeResult = await getOTPRepo(data.email);
+        const otp =
+            codeResult?.code || Math.random().toString().substring(2, 8);
 
         await sendMail(
             `${process.env.MAIN_PATH}/templates/verification.ejs`,
@@ -233,7 +276,7 @@ export const requestVerificationService: IService<string> = async (data) => {
             }
         );
 
-        const result = await updateVerificationOTP(data.email, otp);
+        const result = await updateVerificationOTPRepo(data.email, otp);
 
         if (!result) throw createError(400, messages.responses.otpFailed);
 
@@ -243,7 +286,9 @@ export const requestVerificationService: IService<string> = async (data) => {
                 : messages.responses.otpSent;
     }
     if (data.phoneNumber) {
-        const otp = Math.random().toString().substring(2, 8);
+        const codeResult = await getOTPRepo(data.email);
+        const otp =
+            codeResult?.code || Math.random().toString().substring(2, 8);
 
         if (process.env.MODE !== 'development') {
             const res = await sendOTP(data.phoneNumber, otp);
@@ -251,7 +296,7 @@ export const requestVerificationService: IService<string> = async (data) => {
             if (!res) throw createError(400, messages.responses.otpFailed);
         }
 
-        const result = await updateVerificationOTP(data.phoneNumber, otp);
+        const result = await updateVerificationOTPRepo(data.phoneNumber, otp);
 
         if (!result) throw createError(400, messages.responses.otpFailed);
 
@@ -456,6 +501,21 @@ export const deleteAddressService: IService<string> = async (data) => {
     if (!result) throw createError(400, messages.responses.addressDeleteFailed);
 
     return messages.responses.addressDeleted;
+};
+
+export const updateDocumentService: IService<string> = async (data) => {
+    const docId = data.docId || `DOC-${generateId()}`;
+
+    const result = await updateDocumentRepo(data.userId, {
+        docId,
+        uploadType: data.uploadType || 'user',
+        docType: data.docType,
+        url: data.url,
+    });
+
+    if (!result) throw createError(400, messages.responses.userDocUpdateFailed);
+
+    return messages.responses.userDocUpdated;
 };
 
 // Utils
