@@ -67,6 +67,21 @@ export const deleteDocument = (docId: string) =>
         { docId }
     );
 
+export const assignCaseWorker = (payload: {
+    handlerId: string;
+    clientIDs: string[];
+}) =>
+    Request(
+        { method: 'POST', url: '/v1/management/update-handler' },
+        payload
+    ).then((res) => {
+        window.showToast({
+            type: res.error ? 'error' : 'success',
+            message: res.message,
+        });
+        return res;
+    });
+
 // Mortgages
 export const createMortgage = (payload: Record<string, string>) =>
     Request(

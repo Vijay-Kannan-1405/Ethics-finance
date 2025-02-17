@@ -84,7 +84,7 @@ export default () => {
             header: '',
             cell: (params) => (
                 <button
-                    className="app-button-fill !rounded-full"
+                    className="app-button !rounded-full !text-xs !py-1.5"
                     onClick={() =>
                         navigate(routes.userDetail, {
                             state: {

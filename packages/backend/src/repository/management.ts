@@ -76,7 +76,7 @@ WHERE role = ?`;
 
     const queryParams = [role];
     if (userRole !== 'admin') {
-        query += ' AND createdBy = ? OR handlerId = ?';
+        query += ' AND (createdBy = ? OR handlerId = ?)';
         queryParams.push(userId);
         queryParams.push(userId);
     }
@@ -239,17 +239,17 @@ export const deleteDocRepo = async (docId: string) => {
 };
 
 export const updateHandlerRepo = async ({
-    clientId,
+    clientIDs,
     handlerId,
 }: {
-    clientId: string[];
+    clientIDs: string[];
     handlerId: string;
 }) => {
     const query = `UPDATE users SET handlerId = ? WHERE userId IN (?)`;
 
-    const queryResponse = await executeQuery(query, [handlerId, clientId]);
+    const queryResponse = await executeQuery(query, [handlerId, clientIDs]);
 
-    return queryResponse;
+    return queryResponse.affectedRows;
 };
 
 // Mortgages

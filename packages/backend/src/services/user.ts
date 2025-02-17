@@ -152,7 +152,7 @@ export const createUserService: IService<string> = async (data) => {
         },
         {
             to: data.email,
-            subject: `Your account in mortgage service was created`,
+            subject: `Welcome to ${process.env.APP_NAME}`,
         }
     );
 
@@ -272,7 +272,7 @@ export const requestVerificationService: IService<string> = async (data) => {
             },
             {
                 to: data.email,
-                subject: `Welcome to ${process.env.APP_NAME}`,
+                subject: `Email OTP`,
             }
         );
 
@@ -294,6 +294,18 @@ export const requestVerificationService: IService<string> = async (data) => {
             const res = await sendOTP(data.phoneNumber, otp);
 
             if (!res) throw createError(400, messages.responses.otpFailed);
+        } else {
+            await sendMail(
+                `${process.env.MAIN_PATH}/templates/verification.ejs`,
+                {
+                    title: 'Mobile OTP verification',
+                    otp,
+                },
+                {
+                    to: data.email,
+                    subject: `Mobile OTP`,
+                }
+            );
         }
 
         const result = await updateVerificationOTPRepo(data.phoneNumber, otp);

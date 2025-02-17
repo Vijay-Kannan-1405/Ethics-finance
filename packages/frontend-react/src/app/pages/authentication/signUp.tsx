@@ -241,8 +241,6 @@ export default () => {
         [step, places?.length, localAddress, inputText, data]
     );
 
-    console.log(data);
-
     const previous = () => {
         if (step === 0) navigate(-1);
         else setStep((prev) => prev - 1);

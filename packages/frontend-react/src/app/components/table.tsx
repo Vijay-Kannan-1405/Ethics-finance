@@ -14,7 +14,7 @@ export const Table = ({ data, columns }: ITable) => {
                                 scope="col"
                                 className="px-2 py-4 truncate"
                             >
-                                {c.header}
+                                {c.headerCell ? c.headerCell : c.header}
                             </th>
                         ))}
                     </tr>
@@ -64,8 +64,9 @@ export const Table = ({ data, columns }: ITable) => {
 
 export interface ITable {
     columns: {
-        header: string;
+        header?: string;
         field: string;
+        headerCell?: ReactNode;
         cell?: (params: { value: string; row: ILargeRecord }) => ReactNode;
         cellClass?: string;
     }[];

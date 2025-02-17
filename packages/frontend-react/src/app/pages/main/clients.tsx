@@ -1,16 +1,22 @@
-import { useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 //
 import { routes } from 'services/constants/routes';
-import { getUsersList, IUserDetail } from 'services/repository/management';
+import {
+    assignCaseWorker,
+    getUsersList,
+    IUserDetail,
+} from 'services/repository/management';
 import { generateKey } from 'services/repository/utils';
 import { Avatar } from 'src/app/components/avatar';
 import { Filter } from 'src/app/components/filter';
 import { IFormField } from 'src/app/components/form/form.types';
+import { TextField } from 'src/app/components/form/textField';
 import { StatusTag } from 'src/app/components/statusTag';
 import SvgIcon from 'src/app/components/svg';
 import { ITable, Table } from 'src/app/components/table';
+import { UserContext } from 'src/providers/context';
 
 //
 const filterForm = {
@@ -33,7 +39,7 @@ const filterForm = {
         size: 'p-2 px-3',
         placeHolder: 'Status',
         options: [
-            { id: '', label: 'all' },
+            { id: '', label: 'All' },
             { id: 'verified', label: 'Verified' },
             { id: 'pending', label: 'Pending' },
         ],
@@ -42,8 +48,12 @@ const filterForm = {
 } as Record<string, IFormField>;
 
 export default () => {
+    const user = useContext(UserContext);
     const navigate = useNavigate();
+    const [selectedIDs, selectIDs] = useState<string[]>([]);
+    const [caseWorkerID, setCaseWorkerID] = useState('');
     const [data, setData] = useState<IUserDetail[]>([]);
+    const [caseWorkers, setCaseWorkers] = useState<IUserDetail[]>([]);
     const [tab, setTab] = useState('all');
 
     const tabs = [
@@ -53,6 +63,43 @@ export default () => {
     ];
 
     const columns: ITable['columns'] = [
+        {
+            field: '',
+            headerCell: (
+                <button className="ml-2 flex items-center justify-center">
+                    <input
+                        type="checkbox"
+                        className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+                        checked={selectedIDs.length === data.length}
+                        onClick={() => {
+                            if (selectedIDs.length === data.length)
+                                selectIDs([]);
+                            else selectIDs(data.map((u) => u.userId));
+                        }}
+                    />
+                </button>
+            ),
+            cell: (params) => (
+                <button className="ml-2 flex items-center justify-center">
+                    <input
+                        type="checkbox"
+                        className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+                        checked={selectedIDs.includes(params.row.userId)}
+                        onClick={() =>
+                            selectIDs((prev) => {
+                                let data = [...prev];
+                                if (prev.includes(params.row.userId))
+                                    data = data.filter(
+                                        (v) => v !== params.row.userId
+                                    );
+                                else data.push(params.row.userId);
+                                return data;
+                            })
+                        }
+                    />
+                </button>
+            ),
+        },
         {
             field: 'name',
             header: 'Client Name',
@@ -119,7 +166,7 @@ export default () => {
             header: '',
             cell: (params) => (
                 <button
-                    className="app-button !rounded-full !text-xs !py-1"
+                    className="app-button !rounded-full !text-xs !py-1.5"
                     onClick={() =>
                         navigate(routes.userDetail, {
                             state: {
@@ -133,6 +180,28 @@ export default () => {
             ),
         },
     ];
+
+    const assignWorker = async () => {
+        if (!caseWorkerID)
+            window.showToast({
+                type: 'error',
+                message: 'Please select case worker to assign',
+            });
+        else if (!selectedIDs.length)
+            window.showToast({
+                type: 'error',
+                message: 'Please select users to assign case worker',
+            });
+        else
+            await assignCaseWorker({
+                handlerId: caseWorkerID,
+                clientIDs: selectedIDs,
+            });
+    };
+
+    useEffect(() => {
+        getUsersList(`role=caseWorker`).then(setCaseWorkers);
+    }, []);
 
     return (
         <>
@@ -169,6 +238,38 @@ export default () => {
                     />
                     Add New Client
                 </button>
+                {user?.role === 'admin' ? (
+                    <>
+                        <TextField
+                            name="caseWorker"
+                            type="autocomplete"
+                            options={caseWorkers.map((c) => ({
+                                id: c.userId,
+                                label: c.name,
+                            }))}
+                            onChange={(field) => {
+                                setCaseWorkerID(field.value);
+                            }}
+                            value={caseWorkerID}
+                            size="p-2"
+                            layoutClass="max-w-42"
+                            className="!w-fit ml-auto"
+                            noError={true}
+                        />
+                        <button
+                            className="app-button-fill gap-2"
+                            onClick={assignWorker}
+                        >
+                            <SvgIcon
+                                path="/icons/svg/app/user.svg"
+                                className="w-4 h-4"
+                            />
+                            Assign Caseworker
+                        </button>
+                    </>
+                ) : (
+                    <></>
+                )}
             </div>
             <Table columns={columns} data={data} />
         </>

@@ -13,11 +13,11 @@ import {
     updateHandlerRepo,
     updateUserRepo,
 } from '../repository/management';
+import { createAddressRepo } from '../../src/repository/user';
 import { generateId } from '../../src/utils';
 
 //
 import messages from '../utils/messages';
-import { createAddressRepo } from 'src/repository/user';
 
 //
 export const getUserListService: IService<string> = async (data) => {
@@ -92,7 +92,7 @@ export const deleteDocService: IService<string> = async (data) => {
 
 export const updateHandlerService: IService<string> = async (data) => {
     const result = await updateHandlerRepo({
-        clientId: data.clientId,
+        clientIDs: data.clientIDs,
         handlerId: data.handlerId,
     });
 

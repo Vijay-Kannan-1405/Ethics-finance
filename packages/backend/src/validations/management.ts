@@ -49,7 +49,15 @@ export const docStatusValidation = yup
     })
     .concat(docIdValidation);
 
-export const handlerValidation = clientIdValidation.concat(handlerIdValidation);
+export const handlerValidation = yup
+    .object()
+    .shape({
+        clientIDs: yup
+            .array()
+            .of(yup.string().required('Client ID is required'))
+            .min(1, 'Minimum one client ID is required'),
+    })
+    .concat(handlerIdValidation);
 
 export const mortgageIdValidation = yup.object().shape({
     mortgageId: yup.string().required('Mortgage ID is required'),

@@ -47,6 +47,7 @@ VALUES
         'active',
         'admin',
         NULL,
+        NULL,
         '$2a$10$1YmUWZUGEVh1he4e98pLUuoBjqMepRhxI8YAU68SvIqIxekbaEGOO',
         '4ecuyapv2x',
         NULL,
