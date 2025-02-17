@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { IoIosArrowDown } from 'react-icons/io';
+import { IoIosArrowDown, IoIosArrowUp } from 'react-icons/io';
 import { IoMenu, IoCloseSharp } from 'react-icons/io5';
 
 const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+
     const modules = [
         { name: 'Home', id: 'home', path: '/home' },
         {
@@ -11,11 +13,31 @@ const Header = () => {
             id: 'residential',
             path: '/residential',
             dropdown: [
-                { name: 'Mortgages', path: '/residential', image:'images/residential_dropdown1.svg' },
-                { name: 'Re-Mortgages', path: '/residential', image:'images/residential_dropdown2.svg' },
-                { name: 'First Time Buyers', path: '/residential', image:'images/residential_dropdown3.svg' },
-                { name: 'Buy-to-let Mortgages', path: '/residential', image:'images/residential_dropdown4.svg' },
-                { name: 'Product Transfer', path: '/producttransfer', image:'images/residential_dropdown5.svg' },
+                {
+                    name: 'Mortgages',
+                    path: '/residential',
+                    image: 'images/residential_dropdown1.svg',
+                },
+                {
+                    name: 'Re-Mortgages',
+                    path: '/residential',
+                    image: 'images/residential_dropdown2.svg',
+                },
+                {
+                    name: 'First Time Buyers',
+                    path: '/residential',
+                    image: 'images/residential_dropdown3.svg',
+                },
+                {
+                    name: 'Buy-to-let Mortgages',
+                    path: '/residential',
+                    image: 'images/residential_dropdown4.svg',
+                },
+                {
+                    name: 'Product Transfer',
+                    path: '/producttransfer',
+                    image: 'images/residential_dropdown5.svg',
+                },
             ],
         },
         {
@@ -23,30 +45,65 @@ const Header = () => {
             id: 'commercial',
             path: '/commercial',
             dropdown: [
-                { name: 'Mortgages', path: '/commercial' , image:'images/residential_dropdown1.svg'},
-                { name: 'Re-Mortgages', path: '/commercial', image:'images/residential_dropdown2.svg' },
-                { name: 'Business Loan', path: '/commercial' , image:'images/residential_dropdown3.svg'},
+                {
+                    name: 'Mortgages',
+                    path: '/commercial',
+                    image: 'images/residential_dropdown1.svg',
+                },
+                {
+                    name: 'Re-Mortgages',
+                    path: '/commercial',
+                    image: 'images/residential_dropdown2.svg',
+                },
+                {
+                    name: 'Business Loan',
+                    path: '/commercial',
+                    image: 'images/residential_dropdown3.svg',
+                },
             ],
         },
-        { 
+        {
             name: 'Protections',
             id: 'protections',
             path: '/protections',
             dropdown: [
-                { name: 'Life Insurance', path: '/protection', image:'images/residential_dropdown1.svg' },
-                { name: 'Critical Illness Cover', path: '/protection', image:'images/residential_dropdown2.svg' },
-                { name: 'Residential Building Insurance', path: '/protection', image:'images/residential_dropdown3.svg' },
-                { name: 'Contents Insurance', path: '/protection', image:'images/residential_dropdown4.svg' },
-                
+                {
+                    name: 'Life Insurance',
+                    path: '/protection',
+                    image: 'images/residential_dropdown1.svg',
+                },
+                {
+                    name: 'Critical Illness Cover',
+                    path: '/protection',
+                    image: 'images/residential_dropdown2.svg',
+                },
+                {
+                    name: 'Residential Building Insurance',
+                    path: '/protection',
+                    image: 'images/residential_dropdown3.svg',
+                },
+                {
+                    name: 'Contents Insurance',
+                    path: '/protection',
+                    image: 'images/residential_dropdown4.svg',
+                },
             ],
         },
         { name: 'Contact', id: 'contact', path: '/contact' },
     ];
 
+    const toggleDropdown = (id: string) => {
+        setOpenDropdown(openDropdown === id ? null : id);
+    };
+
     return (
         <header className="h-[100px] w-full flex items-center justify-between px-6 md:px-20 sticky top-0 bg-white z-50 shadow-md">
             {/* Logo */}
-            <img src="images/ethics_finance_logo.svg" alt="logo" className="w-36" />
+            <img
+                src="images/ethics_finance_logo.svg"
+                alt="logo"
+                className="w-36"
+            />
 
             {/* Navigation */}
             <nav className="hidden lg:flex gap-12">
@@ -61,7 +118,7 @@ const Header = () => {
                         </a>
 
                         {/* Dropdown Menu */}
-                        <div className=' absolute w-full h-10 bg-transparent'></div>
+                        <div className=" absolute w-full h-10 bg-transparent"></div>
                         {val.dropdown && (
                             <div className="absolute left-0 top-10 mt-2 w-60 bg-white shadow-xl drop-shadow-lg rounded-lg p-2 opacity-0 group-hover:opacity-100 group-hover:visible invisible transition-opacity duration-200">
                                 {val.dropdown.map((item) => (
@@ -70,7 +127,11 @@ const Header = () => {
                                         href={item.path}
                                         className="flex items-center justify-between space-x-2 hover:text-[#267F4C] px-4 py-2 text-[#202124] font-normal hover:bg-gray-200 rounded-md"
                                     >
-                                        <span>{item.name}</span> <img src={item.image} alt={item.image} />
+                                        <span>{item.name}</span>{' '}
+                                        <img
+                                            src={item.image}
+                                            alt={item.image}
+                                        />
                                     </a>
                                 ))}
                             </div>
@@ -94,29 +155,75 @@ const Header = () => {
                     className="lg:hidden flex items-center cursor-pointer"
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
                 >
-                    {!isMenuOpen ? <IoMenu className="size-10" /> : <IoCloseSharp className="size-10" />}
+                    {!isMenuOpen ? (
+                        <IoMenu className="size-10" />
+                    ) : (
+                        <IoCloseSharp className="size-10" />
+                    )}
                 </div>
             </div>
 
             {/* Mobile Menu */}
             {isMenuOpen && (
-                <div className="absolute top-full left-0 w-full bg-white shadow-md lg:hidden">
+                <div className="absolute top-full h-[700px] left-0 w-full bg-white shadow-md lg:hidden">
                     <nav className="flex flex-col items-start gap-4 ps-5 py-4">
                         {modules.map((val) => (
-                            <a
-                                key={val.id}
-                                href={val.path}
-                                className="font-bold text-lg md:text-2xl lg:text-base hover:text-green-600 transition"
-                                onClick={() => setIsMenuOpen(false)}
-                            >
-                                {val.name}
-                            </a>
+                            <div key={val.id} className="w-full">
+                                <div
+                                    className="font-bold text-lg md:text-2xl lg:text-base hover:text-green-600 transition flex items-center justify-between w-full"
+                                    onClick={() =>
+                                        val.dropdown && toggleDropdown(val.id)
+                                    }
+                                >
+                                    <a
+                                        href={val.path}
+                                        onClick={() => setIsMenuOpen(false)}
+                                    >
+                                        {val.name}
+                                    </a>
+                                    {val.dropdown && (
+                                        <span className="pe-10">
+                                            {openDropdown === val.id ? (
+                                                <IoIosArrowUp size={30} />
+                                            ) : (
+                                                <IoIosArrowDown size={30} />
+                                            )}
+                                        </span>
+                                    )}
+                                </div>
+                                {val.dropdown && openDropdown === val.id && (
+                                    <div className="flex flex-col items-start gap-2 ps-4 py-2 ">
+                                        {val.dropdown.map((item) => (
+                                            <a
+                                                key={item.path}
+                                                href={item.path}
+                                                className="flex items-center  justify-between   space-x-2 hover:text-[#267F4C] px-2 py-2 text-[#202124] font-normal hover:bg-gray-200  w-full"
+                                                onClick={() =>
+                                                    setIsMenuOpen(false)
+                                                }
+                                            >
+                                                <span>{item.name}</span>{' '}
+                                                <img
+                                                    src={item.image}
+                                                    alt={item.image}
+                                                    className="pe-20"
+                                                />
+                                            </a>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
                         ))}
                     </nav>
 
                     <div className="flex flex-col items-start gap-4 py-4 ps-5">
+                        <button className=" px-6 py-2 bg-[#F5F5F5] flex items-center space-x-4">
+                            <span>English</span> <IoIosArrowDown />
+                        </button>
                         <button className="app-button w-3/4">Login</button>
-                        <button className="app-button-fill w-3/4">Register</button>
+                        <button className="app-button-fill w-3/4">
+                            Register
+                        </button>
                     </div>
                 </div>
             )}

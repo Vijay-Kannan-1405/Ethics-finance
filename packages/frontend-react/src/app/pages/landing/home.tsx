@@ -270,7 +270,7 @@ const Home = () => {
             <h1 className="text-[48px] font-medium mb-6">Our Service</h1>
 
             {/* Tabs */}
-            <div className="flex flex-row md:flex-row gap-2 md:gap-10 bg-[#F5F5F7] rounded mb-6 w-full p-2 md:w-[600px] me-10 overflow-auto">
+            <div className="flex flex-row md:flex-row md:gap-10 bg-[#F5F5F7] rounded mb-6 w-full p-2 md:w-[600px] md:me-10 md:overflow-auto">
                 {(["Residential", "Commercial", "Protection"] as Category[]).map((category) => (
                     <button
                         key={category}

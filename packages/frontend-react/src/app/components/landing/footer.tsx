@@ -35,10 +35,10 @@ const Footer = () => {
                 <div className="md:w-1/4">
                     <h4 className="font-medium text-2xl">Social Links</h4>
                     <div className="flex gap-4 mt-2 text-xl">
-                        <i className="fab fa-facebook"></i>
-                        <i className="fab fa-twitter"></i>
-                        <i className="fab fa-youtube"></i>
-                        <i className="fab fa-instagram"></i>
+                        <img src="images/facebook.svg" alt="facebook" />
+                        <img src="images/twitter.svg" alt="twitter" />
+                        <img src="images/youtube.svg" alt="youtube" />
+                        <img src="images/insta.svg" alt="insta" />
                     </div>
                 </div>
             </div>

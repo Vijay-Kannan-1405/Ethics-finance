@@ -161,7 +161,7 @@ const Residential = () => {
                             <p className="text-base md:text-xl text-white font-medium mx-4">
                                 |
                             </p>
-                            <p className="text-base md:text-xl text-white font-medium">
+                            <p className="text-base md:text-xl text-white font-medium ">
                             {residentialType?.[activeTab]?.name}
                             </p>
                         </div>
@@ -220,7 +220,7 @@ const Residential = () => {
                         <h2 className=" text-2xl md:text-4xl font-medium text-[#111827] mb-4">
                             Residential {residentialType?.[activeTab]?.name}
                         </h2>
-                        <p className="text-[#111827] text-lg mb-4">
+                        <p className="text-[#111827] text-lg mb-4 ">
                             {residentialType?.[activeTab]?.firstPara}
                         </p>
                         <p className="text-[#202124] text-lg">
