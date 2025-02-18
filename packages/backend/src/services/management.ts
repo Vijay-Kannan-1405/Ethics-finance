@@ -23,9 +23,10 @@ import messages from '../utils/messages';
 //
 export const getUserListService: IService<string> = async (data) => {
     const result = await getUserListRepo({
-        userId: data.userId,
+        userId: data.handlerId || data.userId,
         role: data.role,
         filter: data.filter,
+        status: data.status,
     });
 
     return result;
@@ -68,6 +69,7 @@ export const updateDocumentService: IService<string> = async (data) => {
         uploadedBy: data.userId,
         docType: data.docType,
         url: data.url,
+        mortgageId: data.mortgageId,
     });
 
     if (!result) throw createError(400, messages.responses.userDocUpdateFailed);

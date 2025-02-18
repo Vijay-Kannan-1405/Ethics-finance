@@ -37,6 +37,7 @@ export const updateUserDocument = (payload: {
     docId?: string;
     docType: string;
     url: string;
+    mortgageId?: string;
 }) =>
     Request(
         {
@@ -168,6 +169,8 @@ export interface Iservice {
 
 export interface IUserDoc {
     docId: string;
+    mortgageId: string;
+    mortgageIdVisible: string;
     uploadedBy: string;
     docType: string;
     url: string;

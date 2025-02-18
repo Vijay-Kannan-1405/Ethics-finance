@@ -148,6 +148,7 @@ CREATE TABLE
         `id` INT AUTO_INCREMENT PRIMARY KEY,
         `docId` CHAR(40) NOT NULL UNIQUE,
         `userId` CHAR(40) NOT NULL,
+        `mortgageId` CHAR(40) DEFAULT NULL,
         `uploadedBy` CHAR(40) DEFAULT NULL, -- UUID of admin who created the user
         `docType` VARCHAR(40) NOT NULL,
         `url` TEXT NOT NULL, -- Use TEXT for long URLs
@@ -158,7 +159,8 @@ CREATE TABLE
         `updatedAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE,
         FOREIGN KEY (`uploadedBy`) REFERENCES `users` (`userId`) ON DELETE SET NULL,
-        FOREIGN KEY (`verifiedUserId`) REFERENCES `users` (`userId`) ON DELETE SET NULL
+        FOREIGN KEY (`verifiedUserId`) REFERENCES `users` (`userId`) ON DELETE SET NULL,
+        FOREIGN KEY (`mortgageId`) REFERENCES `mortgages` (`mortgageId`) ON DELETE SET NULL
     );
 
 -- User Documents

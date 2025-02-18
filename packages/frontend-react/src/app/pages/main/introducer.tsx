@@ -53,7 +53,10 @@ export default () => {
             field: 'name',
             header: 'Name',
         },
-
+        {
+            field: 'email',
+            header: 'Email',
+        },
         {
             field: 'phoneNumber',
             header: 'Phone number',

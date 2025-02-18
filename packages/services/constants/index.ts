@@ -10,3 +10,15 @@ export const getTagValues = (v: string) => {
         ),
     ];
 };
+
+export const docTypes = {
+    photoID: `Photo ID`,
+    videoID: `Video ID`,
+    passport: `Passport`,
+    drivingLicense: `Driving License`,
+    nationalID: `National ID`,
+    bankStatement: `Bank Statement`,
+    mortgage: `Mortgage Certificate`,
+    offerIssue: `Offer Issue Certificate`,
+    other: `Other Document`,
+};

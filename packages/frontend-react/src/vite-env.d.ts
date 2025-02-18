@@ -66,4 +66,6 @@ type IDocType =
     | 'drivingLicense'
     | 'nationalID'
     | 'bankStatement'
+    | 'mortgage'
+    | 'offerIssue'
     | 'other';

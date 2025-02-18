@@ -13,74 +13,87 @@ export const getUserListRepo = async ({
     userId,
     filter,
     role = 'user',
+    status,
 }: {
     userId: string;
     filter: string;
     role: string;
+    status?: string;
 }) => {
-    const roleQuery = `SELECT role FROM users WHERE userId=?`;
+    // Fetch the role of the current user
+    const roleQuery = `SELECT role FROM users WHERE userId = ?`;
     const roleResponse = await executeQuery(roleQuery, [userId]);
 
     const userRole = roleResponse.length > 0 ? roleResponse[0].role : '';
 
+    // Optimized query using LEFT JOINs
     let query = `
-SELECT userId, 
-       CONCAT('${{ user: 'CUS', caseWorker: 'CWR', introducer: 'IND' }[role]}', LPAD(id, GREATEST(3, LENGTH(id)), '0')) AS userIdVisible, 
-       name, email, phoneNumber, 
-       DATE_FORMAT(dob, "%Y-%m-%d") AS dob, 
-       profileURL, status, role, createdBy, createdAt, updatedAt,
-       CASE 
-           WHEN (
-               SELECT COUNT(*) 
-               FROM users_document AS ud 
-               WHERE ud.userId = u.userId 
-                     AND ud.isDeleted = 0
-                     AND ((ud.docType = 'photoID' AND ud.status = 'approved') 
-                     OR (ud.docType = 'videoID' AND ud.status = 'approved'))
-           ) = 2 THEN 'verified'
-           ELSE 'pending'
-       END AS idVerified,
-       CASE 
-            -- If at least 3 of the required documents are approved -> VERIFIED
-            WHEN (
-                SELECT COUNT(*) 
-                FROM users_document AS ud 
-                WHERE ud.userId = u.userId 
-                    AND ud.isDeleted = 0 
-                    AND ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') 
-                    AND ud.status = 'approved'
-            ) >= 3 THEN 'verified'
-
-            -- If ANY document is rejected -> REJECTED
-            WHEN EXISTS (
-                SELECT 1 FROM users_document AS ud 
-                WHERE ud.userId = u.userId 
-                    AND ud.isDeleted = 0 
-                    AND ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') 
-                    AND ud.status = 'rejected'
-            ) THEN 'rejected'
-            
-            -- If at least ONE is approved but others are pending -> UNDER REVIEW
-            WHEN EXISTS (
-                SELECT 1 FROM users_document AS ud 
-                WHERE ud.userId = u.userId 
-                    AND ud.isDeleted = 0 
-                    AND ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') 
-                    AND ud.status = 'approved'
-            ) THEN 'underReview'
-            
-            ELSE 'pending'
-        END AS docStatus
-FROM users AS u
-WHERE role = ?`;
+        SELECT 
+            u.userId, 
+            CONCAT('CUS', LPAD(u.id, GREATEST(3, LENGTH(u.id)), '0')) AS userIdVisible, 
+            u.name, u.email, u.phoneNumber, 
+            DATE_FORMAT(u.dob, "%Y-%m-%d") AS dob, 
+            u.profileURL, u.status, u.role, u.createdBy, u.createdAt, u.updatedAt,
+            CASE 
+                WHEN COUNT(CASE WHEN ud.docType = 'photoID' AND ud.status = 'approved' THEN 1 END) > 0
+                AND COUNT(CASE WHEN ud.docType = 'videoID' AND ud.status = 'approved' THEN 1 END) > 0
+                THEN 'verified'
+                ELSE 'pending'
+            END AS idVerified,
+            CASE 
+                WHEN COUNT(CASE WHEN ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') AND ud.status = 'approved' THEN 1 END) >= 3 
+                THEN 'verified'
+                WHEN COUNT(CASE WHEN ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') AND ud.status = 'rejected' THEN 1 END) > 0
+                THEN 'rejected'
+                WHEN COUNT(CASE WHEN ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') AND ud.status = 'approved' THEN 1 END) > 0
+                THEN 'underReview'
+                ELSE 'pending'
+            END AS docStatus
+        FROM users AS u
+        LEFT JOIN users_document AS ud ON u.userId = ud.userId AND ud.isDeleted = 0
+        WHERE u.role = ?`;
 
     const queryParams = [role];
-    if (userRole !== 'admin') {
-        query += ' AND (createdBy = ? OR handlerId = ?)';
-        queryParams.push(userId);
-        queryParams.push(userId);
+
+    // Handle search filter
+    if (filter) {
+        query += ` AND (
+            CONCAT('CUS', LPAD(u.id, GREATEST(3, LENGTH(u.id)), '0')) LIKE ? OR 
+            u.name LIKE ? OR 
+            u.email LIKE ? OR 
+            u.phoneNumber LIKE ?
+        )`;
+        const filterPattern = `%${filter}%`;
+        queryParams.push(
+            filterPattern,
+            filterPattern,
+            filterPattern,
+            filterPattern
+        );
     }
 
+    // Restrict access for non-admin users
+    if (userRole !== 'admin') {
+        query +=
+            userRole === 'introducer'
+                ? ' AND u.createdBy = ?'
+                : ' AND (u.createdBy = ? OR u.handlerId = ?)';
+        queryParams.push(userId, userId);
+    }
+
+    // Group by user to aggregate document data properly
+    query += ` GROUP BY u.userId`;
+
+    // Handle status filter using HAVING
+    if (status) {
+        if (status === 'verified') {
+            query += ` HAVING idVerified = 'verified' AND docStatus = 'verified'`;
+        } else if (status === 'pending') {
+            query += ` HAVING idVerified != 'verified' OR docStatus != 'verified'`;
+        }
+    }
+
+    // Execute query
     const queryResponse = await executeQuery(query, queryParams);
     return queryResponse;
 };
@@ -106,6 +119,8 @@ export const getUserDetailRepo = async (userId: string) => {
     a.state, 
     a.country, 
     a.zipCode,
+
+    -- Service Expiry JSON
     COALESCE((
         SELECT JSON_ARRAYAGG(
             JSON_OBJECT(
@@ -117,10 +132,14 @@ export const getUserDetailRepo = async (userId: string) => {
         FROM service_expiry AS s
         WHERE s.userId = u.userId AND s.isDeleted=0
     ), JSON_ARRAY()) AS services,
+
+    -- Documents JSON
     COALESCE((
         SELECT JSON_ARRAYAGG(
             JSON_OBJECT(
                 'docId', ud.docId,
+                'mortgageId', ud.mortgageId, 
+                'mortgageIdVisible', LPAD(m.id, GREATEST(3, LENGTH(m.id)), '0'), 
                 'uploadedBy', ud.uploadedBy,
                 'docType', ud.docType,
                 'url', ud.url,
@@ -130,8 +149,11 @@ export const getUserDetailRepo = async (userId: string) => {
             )
         )
         FROM users_document AS ud
+        LEFT JOIN mortgages AS m ON ud.mortgageId = m.mortgageId  
         WHERE ud.userId = u.userId AND ud.isDeleted=0
     ), JSON_ARRAY()) AS documents,
+
+    -- ID Verification Status
     CASE 
         WHEN (
             SELECT COUNT(*) 
@@ -143,45 +165,40 @@ export const getUserDetailRepo = async (userId: string) => {
         ) = 2 THEN 'verified'
         ELSE 'pending'
     END AS idVerified,
+
+    -- Document Verification Status
     CASE 
-            -- If at least 3 of the required documents are approved -> VERIFIED
-            WHEN (
-                SELECT COUNT(*) 
-                FROM users_document AS ud 
-                WHERE ud.userId = u.userId 
-                    AND ud.isDeleted = 0 
-                    AND ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') 
-                    AND ud.status = 'approved'
-            ) >= 3 THEN 'verified'
+        WHEN (
+            SELECT COUNT(*) 
+            FROM users_document AS ud 
+            WHERE ud.userId = u.userId 
+                AND ud.isDeleted = 0 
+                AND ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') 
+                AND ud.status = 'approved'
+        ) >= 3 THEN 'verified'
 
-            -- If ANY document is rejected -> REJECTED
-            WHEN EXISTS (
-                SELECT 1 FROM users_document AS ud 
-                WHERE ud.userId = u.userId 
-                    AND ud.isDeleted = 0 
-                    AND ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') 
-                    AND ud.status = 'rejected'
-            ) THEN 'rejected'
-            
-            -- If at least ONE is approved but others are pending -> UNDER REVIEW
-            WHEN EXISTS (
-                SELECT 1 FROM users_document AS ud 
-                WHERE ud.userId = u.userId 
-                    AND ud.isDeleted = 0 
-                    AND ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') 
-                    AND ud.status = 'approved'
-            ) THEN 'underReview'
-            
-            ELSE 'pending'
-        END AS docStatus
-FROM 
-    users AS u 
-LEFT JOIN 
-    addresses AS a ON a.userId = u.userId 
+        WHEN EXISTS (
+            SELECT 1 FROM users_document AS ud 
+            WHERE ud.userId = u.userId 
+                AND ud.isDeleted = 0 
+                AND ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') 
+                AND ud.status = 'rejected'
+        ) THEN 'rejected'
+        
+        WHEN EXISTS (
+            SELECT 1 FROM users_document AS ud 
+            WHERE ud.userId = u.userId 
+                AND ud.isDeleted = 0 
+                AND ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') 
+                AND ud.status = 'approved'
+        ) THEN 'underReview'
+        
+        ELSE 'pending'
+    END AS docStatus
 
-WHERE 
-    u.userId = ?
-
+FROM users AS u 
+LEFT JOIN addresses AS a ON a.userId = u.userId 
+WHERE u.userId = ?;
 `;
 
     const queryResponse = await executeQuery(query, [userId]);
@@ -233,14 +250,16 @@ export const updateDocumentRepo = async (
         uploadedBy,
         docType,
         url,
+        mortgageId,
     }: {
         docId: string;
         uploadedBy: string;
         docType: string;
         url: string;
+        mortgageId?: string;
     }
 ) => {
-    const query = `INSERT INTO users_document (docId, userId, uploadedBy, docType, url) VALUES (?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE url = VALUES(url)`;
+    const query = `INSERT INTO users_document (docId, userId, uploadedBy, docType, url, mortgageId) VALUES (?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE url = VALUES(url)`;
 
     const queryResponse = await executeQuery(query, [
         docId,
@@ -248,6 +267,7 @@ export const updateDocumentRepo = async (
         uploadedBy,
         docType,
         url,
+        mortgageId,
     ]);
 
     return queryResponse.affectedRows;

@@ -1,5 +1,6 @@
 import { useContext, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { docTypes } from 'services/constants';
 
 //
 import { uploadFile } from 'services/repository/authentication';
@@ -38,21 +39,17 @@ export default () => {
                               label: 'Document Type',
                               placeHolder: 'Select document type',
                               type: 'select',
-                              options: [
-                                  { id: 'passport', label: 'Passport' },
-                                  {
-                                      id: 'drivingLicense',
-                                      label: 'Driving License',
-                                  },
-                                  {
-                                      id: 'nationalID',
-                                      label: 'National ID',
-                                  },
-                                  {
-                                      id: 'bankStatement',
-                                      label: 'Bank Statement',
-                                  },
-                              ],
+                              options: Object.entries(docTypes)
+                                  .filter(
+                                      ([key]) =>
+                                          !['mortgage', 'offerIssue'].includes(
+                                              key
+                                          )
+                                  )
+                                  .map(([key, value]) => ({
+                                      id: key,
+                                      label: value,
+                                  })),
                               required: true,
                               requiredLabel: 'Please select document type',
                           },
@@ -252,7 +249,7 @@ export default () => {
                                 </div>
                                 <div className="flex flex-col gap-2">
                                     <p className="flex gap-2 items-center font-bold capitalize">
-                                        {doc.docType}
+                                        {doc.docType} {doc.mortgageIdVisible}
                                     </p>
                                     <p className="text-gray-400 text-sm">
                                         Uploaded on{' '}
@@ -333,18 +330,7 @@ export default () => {
             <DialogView open={!!docType} close={closeDocument}>
                 <div className="flex flex-col gap-2 p-5 max-w-sm w-[400px]">
                     <p className="text-xl font-bold mb-4">
-                        {
-                            {
-                                photoID: `Upload Photo ID`,
-                                videoID: `Upload Video ID`,
-                                passport: `Upload Passport`,
-                                drivingLicense: `Upload Driving License`,
-                                nationalID: `Upload National ID`,
-                                bankStatement: `Upload Bank Statement`,
-                                other: `Upload Other Document`,
-                                undefined: 'Upload Document',
-                            }[docType as IDocType]
-                        }
+                        Upload {docTypes[docType as IDocType]}
                     </p>
                     <FormBuilder
                         form={form}
