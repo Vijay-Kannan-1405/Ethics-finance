@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { useState } from 'react';
+import { useEffect ,useState } from 'react';
+import { useLocation } from 'react-router-dom';
 type InsuranceCategory = {
     name: string;
     firstPara: string;
@@ -19,6 +20,17 @@ type InsuranceCategory = {
 const Protection = () => {
     const [activeTab, setActiveTab] = useState<any>('protections');
     const [activeIndex, setActiveIndex] = useState(null);
+    const location = useLocation();
+
+    useEffect(() => {
+        const params = new URLSearchParams(location.search);
+        const tabFromURL = params.get("tab")
+
+        if(tabFromURL) {
+            setActiveTab(tabFromURL)
+        }
+    }, [location])
+
     const textVariants = {
         hidden: { opacity: 0, x: -2000 },
         visible: (i: any) => ({
@@ -172,9 +184,9 @@ const Protection = () => {
                         >
                            {insuranceType?.[activeTab]?.name}
                         </motion.p>
-                        <button className="app-secondary-button-fill h-12 w-fit">
+                        <a href='/contact' className="app-secondary-button-fill h-12 w-fit">
                             Contact Us
-                        </button>
+                        </a>
                     </div>
                 </div>
             </div>

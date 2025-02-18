@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 
 type MortgageCategory = {
     name: string;
@@ -18,8 +19,18 @@ type MortgageCategory = {
 };
 
 const Residential = () => {
+    const navigate = useNavigate();
     const [activeTab, setActiveTab] = useState<any>('mortgages');
     const [activeIndex, setActiveIndex] = useState(null);
+
+    useEffect(()=> {
+        const params = new URLSearchParams(location.search);
+        const tabFromURL = params.get("tab");
+
+        if(tabFromURL) {
+            setActiveTab(tabFromURL)
+        }
+    },[location])
 
     const residentialType: Record<string, MortgageCategory> = {
         mortgages: {
@@ -174,9 +185,9 @@ const Residential = () => {
                             Residential {residentialType?.[activeTab]?.name}
                         </motion.p>
 
-                        <button className="app-secondary-button-fill h-12 w-fit">
+                        <a href='/contact' className="app-secondary-button-fill h-12 w-fit">
                             Contact Us
-                        </button>
+                        </a>
                     </div>
                 </div>
             </div>

@@ -1,10 +1,14 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { IoIosArrowDown, IoIosArrowUp } from 'react-icons/io';
 import { IoMenu, IoCloseSharp } from 'react-icons/io5';
 
 const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+    const location = useLocation();
+
+    
 
     const modules = [
         { name: 'Home', id: 'home', path: '/home' },
@@ -15,27 +19,27 @@ const Header = () => {
             dropdown: [
                 {
                     name: 'Mortgages',
-                    path: '/residential',
+                    path: `/residential?tab=mortgages`,
                     image: 'images/residential_dropdown1.svg',
                 },
                 {
                     name: 'Re-Mortgages',
-                    path: '/residential',
+                    path: `/residential?tab=reMortgages`,
                     image: 'images/residential_dropdown2.svg',
                 },
                 {
                     name: 'First Time Buyers',
-                    path: '/residential',
+                    path: `/residential?tab=firstTimeBuyers`,
                     image: 'images/residential_dropdown3.svg',
                 },
                 {
                     name: 'Buy-to-let Mortgages',
-                    path: '/residential',
+                    path: `/residential?tab=buyToLetMortgages`,
                     image: 'images/residential_dropdown4.svg',
                 },
                 {
                     name: 'Product Transfer',
-                    path: '/producttransfer',
+                    path: `/producttransfer`,
                     image: 'images/residential_dropdown5.svg',
                 },
             ],
@@ -47,17 +51,17 @@ const Header = () => {
             dropdown: [
                 {
                     name: 'Mortgages',
-                    path: '/commercial',
+                    path: `/commercial?tab=mortgages`,
                     image: 'images/residential_dropdown1.svg',
                 },
                 {
                     name: 'Re-Mortgages',
-                    path: '/commercial',
+                    path: `/commercial?tab=reMortgages`,
                     image: 'images/residential_dropdown2.svg',
                 },
                 {
                     name: 'Business Loan',
-                    path: '/commercial',
+                    path: `/commercial?tab=businessLoans`,
                     image: 'images/residential_dropdown3.svg',
                 },
             ],
@@ -69,23 +73,43 @@ const Header = () => {
             dropdown: [
                 {
                     name: 'Life Insurance',
-                    path: '/protection',
+                    path: `/protections?tab=protections`,
                     image: 'images/residential_dropdown1.svg',
                 },
                 {
                     name: 'Critical Illness Cover',
-                    path: '/protection',
+                    path: `/protections?tab=criticalilllnescover`,
                     image: 'images/residential_dropdown2.svg',
                 },
                 {
                     name: 'Residential Building Insurance',
-                    path: '/protection',
+                    path: `/protections?tab=residentialbuildinginsurance`,
                     image: 'images/residential_dropdown3.svg',
                 },
                 {
                     name: 'Contents Insurance',
-                    path: '/protection',
+                    path: `/protections?tab=contentsinsurance`,
                     image: 'images/residential_dropdown4.svg',
+                },
+                {
+                    name: 'Income & Accident Protection',
+                    path: `/protections?tab=contentsInsurance`,
+                    image: 'images/residential_dropdown1.svg',
+                },
+                {
+                    name: 'LandLord Insurance',
+                    path: `/protections?tab=contentsInsurance`,
+                    image: 'images/residential_dropdown2.svg',
+                },
+                {
+                    name: 'Commercial Insurance',
+                    path: `/protections?tab=contentsInsurance`,
+                    image: 'images/residential_dropdown4.svg',
+                },
+                {
+                    name: 'Private Medical Insurance',
+                    path: `/protections?tab=contentsInsurance`,
+                    image: 'images/residential_dropdown3.svg',
                 },
             ],
         },
@@ -111,7 +135,9 @@ const Header = () => {
                     <div key={val.id} className="relative group">
                         <a
                             href={val.path}
-                            className=" text-base hover:text-green-600 transition flex items-center gap-1"
+                            className={`text-base hover:text-green-600 transition flex items-center gap-1 ${
+                                location.pathname === val.path ? 'text-green-600 font-bold' : ''
+                            }`}
                         >
                             {val.name}
                             {val.dropdown && <IoIosArrowDown />}
@@ -123,7 +149,7 @@ const Header = () => {
                             <div className="absolute left-0 top-10 mt-2 w-60 bg-white shadow-xl drop-shadow-lg rounded-lg p-2 opacity-0 group-hover:opacity-100 group-hover:visible invisible transition-opacity duration-200">
                                 {val.dropdown.map((item) => (
                                     <a
-                                        key={item.path}
+                                        key={`${val.path}`}
                                         href={item.path}
                                         className="flex items-center justify-between space-x-2 hover:text-[#267F4C] px-4 py-2 text-[#202124] font-normal hover:bg-gray-200 rounded-md"
                                     >
@@ -170,7 +196,9 @@ const Header = () => {
                         {modules.map((val) => (
                             <div key={val.id} className="w-full">
                                 <div
-                                    className="font-bold text-lg md:text-2xl lg:text-base hover:text-green-600 transition flex items-center justify-between w-full"
+                                    className={`font-bold text-lg md:text-2xl lg:text-base hover:text-green-600 transition flex items-center justify-between w-full ${
+                                        location.pathname === val.path ? 'text-green-600' : ''
+                                    }`}
                                     onClick={() =>
                                         val.dropdown && toggleDropdown(val.id)
                                     }

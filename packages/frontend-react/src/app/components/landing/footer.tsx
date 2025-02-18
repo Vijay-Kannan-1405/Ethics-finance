@@ -18,18 +18,18 @@ const Footer = () => {
                 <div className="md:w-1/4">
                     <h4 className="font-medium text-2xl">Explore</h4>
                     <ul className="mt-2 space-y-2 text-sm">
-                        <li className="text-lg font-normal">About</li>
-                        <li className="text-lg font-normal">Contact Us</li>
-                        <li className="text-lg font-normal">Terms of Use</li>
-                        <li className="text-lg font-normal">Privacy Policy</li>
+                        <li className="text-lg font-normal"><a href="/contact">About</a></li>
+                        <li className="text-lg font-normal"><a href="/contact">Contact Us</a></li>
+                        <li className="text-lg font-normal"><a href="/contact">Terms of Use</a></li>
+                        <li className="text-lg font-normal"><a href="/contact">Privacy Policy</a></li>
                     </ul>
                 </div>
                 <div className="md:w-1/4">
                     <h4 className="font-medium text-2xl">About Us</h4>
                     <ul className="mt-2 space-y-2 text-sm">
-                        <li className="text-lg font-normal">Company</li>
-                        <li className="text-lg font-normal">Contact</li>
-                        <li className="text-lg font-normal">Career</li>
+                        <li className="text-lg font-normal"><a href="/contact">Company</a></li>
+                        <li className="text-lg font-normal"><a href="/contact">Contact</a></li>
+                        <li className="text-lg font-normal"><a href="/contact">Career</a></li>
                     </ul>
                 </div>
                 <div className="md:w-1/4">

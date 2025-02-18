@@ -1,89 +1,135 @@
 import { motion } from 'framer-motion';
 // import { FormBuilder } from 'src/app/components/form/main';
 // import { IFormField } from 'src/app/components/form/form.types';
-import SelectField from 'src/app/components/form/selectField';
-import { useState } from "react";
+// import SelectField from 'src/app/components/form/selectField';
+import { useEffect, useState } from 'react';
+import { TiMediaPlay, TiMediaPlayReverse } from 'react-icons/ti';
+import { useNavigate } from 'react-router-dom';
 const Home = () => {
-    type Category = "Residential" | "Commercial" | "Protection";
+    const navigate = useNavigate();
 
-    const [selectedCategory, setSelectedCategory] = useState<Category>("Residential");
+    type Category = 'Residential' | 'Commercial' | 'Protection';
 
-    const services: Record<Category, { title: string; description: string; image: string }[]> = {
+    const [selectedCategory, setSelectedCategory] =
+        useState<Category>('Residential');
+    const services: Record<
+        Category,
+        { title: string; description: string; image: string; path: string }[]
+    > = {
         Residential: [
             {
-                title: "Mortgage",
+                title: 'Mortgage',
                 description:
-                    "Embark on your journey to homeownership with our tailored mortgage solutions.",
-                image: "/images/mortgage_home.svg",
+                    'Embark on your journey to homeownership with our tailored mortgage solutions.',
+                image: '/images/mortgage_home.svg',
+                path: 'residential',
             },
             {
-                title: "Re-mortgage",
+                title: 'Re-mortgage',
                 description:
-                    "Unlock the potential of your property with our re-mortgage expertise.",
-                image: "/images/re_mortgage_home.svg",
+                    'Unlock the potential of your property with our re-mortgage expertise.',
+                image: '/images/re_mortgage_home.svg',
+                path: 'residential',
             },
             {
-                title: "First-time buyers",
+                title: 'First-time buyers',
                 description:
-                    "Our first-time buyer service offers expert guidance and competitive rates to make your dream...",
-                image: "/images/first_time_buyers_home.svg",
+                    'Our first-time buyer service offers expert guidance and competitive rates to make your dream...',
+                image: '/images/first_time_buyers_home.svg',
+                path: 'residential',
             },
             {
-                title: "Buy-to-let mortgage",
+                title: 'Buy-to-let mortgage',
                 description:
-                    "EthicsFinance Ltd offers specialized buy-to-let mortgage services tailored for property investors.",
-                image: "/images/buy_to_let_home.svg",
+                    'EthicsFinance Ltd offers specialized buy-to-let mortgage services tailored for property investors.',
+                image: '/images/buy_to_let_home.svg',
+                path: 'residential',
             },
         ],
         Commercial: [
             {
-                title: "Mortgage",
+                title: 'Mortgage',
                 description:
-                    "We specialise in providing tailored commercial mortgage solutions to businesses of all sizes. Our expert team works closely with clients to understand their unique needs and offer competitive rates and flexible terms.",
-                image:  "/images/mortgage_home.svg",
+                    'We specialise in providing tailored commercial mortgage solutions to businesses of all sizes. Our expert team works closely with clients to understand their unique needs and offer competitive rates and flexible terms.',
+                image: '/images/mortgage_home.svg',
+                path: 'commercial',
             },
             {
-                title: "Re-Mortgage",
+                title: 'Re-Mortgage',
                 description:
-                    "Unlock the potential of your property with our re-mortgage expertise. Our dedicated team tailors solutions to suit your changing needs, offering competitive rates and flexible terms. Trust us to navigate your re-mortgage journey with ease.",
-                image: "/images/re_mortgage_home.svg",
+                    'Unlock the potential of your property with our re-mortgage expertise. Our dedicated team tailors solutions to suit your changing needs, offering competitive rates and flexible terms. Trust us to navigate your re-mortgage journey with ease.',
+                image: '/images/re_mortgage_home.svg',
+                path: 'commercial',
             },
             {
-                title: "Business Loan",
+                title: 'Business Loan',
                 description:
-                    "We offer flexible and tailored business loan services designed to meet the unique financial needs of small and medium enterprises. Trust EthicsFinance Ltd to power your business forward with integrity and efficiency.",
-                image: "/images/first_time_buyers_home.svg",
+                    'We offer flexible and tailored business loan services designed to meet the unique financial needs of small and medium enterprises. Trust EthicsFinance Ltd to power your business forward with integrity and efficiency.',
+                image: '/images/first_time_buyers_home.svg',
+                path: 'commercial',
             },
         ],
         Protection: [
             {
-                title: "Life Insurance",
+                title: 'Life Insurance',
                 description:
-                    "EthicsFinance Ltd offers specialized buy-to-let mortgage services tailored for property investors.",
-                image:  "/images/mortgage_home.svg",
+                    'EthicsFinance Ltd offers specialized buy-to-let mortgage services tailored for property investors.',
+                image: '/images/mortgage_home.svg',
+                path: 'protections',
             },
             {
-                title: "Critical Illness Cover",
+                title: 'Critical Illness Cover',
                 description:
-                    "We offer comprehensive Critical Illness Cover designed to provide financial security during challenging times. Our service covers a wide range of serious illnesses, ensuring that policyholders receive a lump sum payment to help with medical expenses, recovery costs, and maintaining their lifestyle. With a focus on ethical principles and customer care.",
-                image: "/images/re_mortgage_home.svg",
+                    'We offer comprehensive Critical Illness Cover designed to provide financial security during challenging times. Our service covers a wide range of serious illnesses, ensuring that policyholders receive a lump sum payment to help with medical expenses, recovery costs, and maintaining their lifestyle. With a focus on ethical principles and customer care.',
+                image: '/images/re_mortgage_home.svg',
+                path: 'protections',
             },
 
             {
-                title: "Residential Building Insurance",
+                title: 'Residential Building Insurance',
                 description:
-                    "Protect your home with comprehensive Residential Building Insurance from EthicsFinance Ltd. Our service offers robust coverage against a variety of risks including fire, theft, natural disasters, and accidental damage. Benefit from quick claims processing, expert support, and peace of mind knowing your home is safeguarded by a trusted provider. Secure your investment with EthicsFinance Ltd’s Residential Building Insurance today.",
-                image: "/images/first_time_buyers_home.svg",
+                    'Protect your home with comprehensive Residential Building Insurance from EthicsFinance Ltd. Our service offers robust coverage against a variety of risks including fire, theft, natural disasters, and accidental damage. Benefit from quick claims processing, expert support, and peace of mind knowing your home is safeguarded by a trusted provider. Secure your investment with EthicsFinance Ltd’s Residential Building Insurance today.',
+                image: '/images/first_time_buyers_home.svg',
+                path: 'protections',
             },
             {
-                title: "Contents Insurance",
+                title: 'Contents Insurance',
                 description:
                     "Protect your home’s interior with EthicsFinance Ltd's comprehensive Building Contents Insurance. Our service covers loss or damage to your belongings caused by theft, fire, water damage, and natural disasters. With flexible coverage options and personalized plans, we ensure that your valuables are safeguarded against unexpected events. Trust EthicsFinance Ltd to provide peace of mind and financial security for your home’s contents.",
-                image: "/images/buy_to_let_home.svg",
+                image: '/images/buy_to_let_home.svg',
+                path: 'protections',
+            },
+            {
+                title: 'Contents Insurance',
+                description:
+                    "Protect your home’s interior with EthicsFinance Ltd's comprehensive Building Contents Insurance. Our service covers loss or damage to your belongings caused by theft, fire, water damage, and natural disasters. With flexible coverage options and personalized plans, we ensure that your valuables are safeguarded against unexpected events. Trust EthicsFinance Ltd to provide peace of mind and financial security for your home’s contents.",
+                image: '/images/buy_to_let_home.svg',
+                path: 'protections',
+            },
+            {
+                title: 'Residential Building Insurance',
+                description:
+                    'Protect your home with comprehensive Residential Building Insurance from EthicsFinance Ltd. Our service offers robust coverage against a variety of risks including fire, theft, natural disasters, and accidental damage. Benefit from quick claims processing, expert support, and peace of mind knowing your home is safeguarded by a trusted provider. Secure your investment with EthicsFinance Ltd’s Residential Building Insurance today.',
+                image: '/images/first_time_buyers_home.svg',
+                path: 'protections',
+            },
+            {
+                title: 'Critical Illness Cover',
+                description:
+                'We offer comprehensive Critical Illness Cover designed to provide financial security during challenging times. Our service covers a wide range of serious illnesses, ensuring that policyholders receive a lump sum payment to help with medical expenses, recovery costs, and maintaining their lifestyle. With a focus on ethical principles and customer care.',
+                image: '/images/re_mortgage_home.svg',
+                path: 'protections',
+            },
+            {
+                title: 'Life Insurance',
+                description:
+                    'EthicsFinance Ltd offers specialized buy-to-let mortgage services tailored for property investors.',
+                image: '/images/mortgage_home.svg',
+                path: 'protections',
             },
         ],
     };
-
+    
     const textVariants = {
         hidden: { opacity: 0, x: -2000 },
         visible: (i: any) => ({
@@ -91,6 +137,40 @@ const Home = () => {
             x: 0,
             transition: { delay: i * 0.4, duration: 0.6, ease: 'easeOut' },
         }),
+    };
+
+    const [startIndex, setStartIndex] = useState(0);
+    const [visibleItems, setVisibleItems] = useState(1);
+
+    const handleResize = () => {
+        if (window.innerWidth >= 1024) {
+            setVisibleItems(4);
+        } else if (window.innerWidth >= 768) {
+            setVisibleItems(3);
+        } else {
+            setVisibleItems(1);
+        }
+    };
+
+    useEffect(() => {
+        handleResize();
+        window.addEventListener('resize', handleResize);
+
+        return () => {
+            window.removeEventListener('resize', handleResize);
+        };
+    }, [selectedCategory]);
+
+    const nextSlide = () => {
+        if (startIndex + visibleItems < services[selectedCategory].length) {
+            setStartIndex(startIndex + 1);
+        }
+    };
+
+    const prevSlide = () => {
+        if (startIndex > 0) {
+            setStartIndex(startIndex - 1);
+        }
     };
 
     return (
@@ -123,7 +203,10 @@ const Home = () => {
                             can help you achieve long-term stability and wealth.
                         </motion.p>
 
-                        <button className="app-secondary-button-fill h-12 w-fit">
+                        <button
+                            className="app-secondary-button-fill h-12 w-fit"
+                            onClick={() => navigate('/contact')}
+                        >
                             Discover More
                         </button>
                     </div>
@@ -266,53 +349,97 @@ const Home = () => {
             </div>
 
             <div className="px-4 md:px-10 lg:px-20 py-10">
-            {/* Header Section */}
-            <h1 className="text-[48px] font-medium mb-6">Our Service</h1>
+                {/* Header Section */}
+                <h1 className="text-[48px] font-medium mb-6">Our Service</h1>
 
-            {/* Tabs */}
-            <div className="flex flex-row md:flex-row md:gap-10 bg-[#F5F5F7] rounded mb-6 w-full p-2 md:w-[600px] md:me-10 md:overflow-auto">
-                {(["Residential", "Commercial", "Protection"] as Category[]).map((category) => (
-                    <button
-                        key={category}
-                        onClick={() => setSelectedCategory(category)}
-                        className={`px-4 py-2 text-sm md:text-2xl rounded ${
-                            selectedCategory === category
-                                ? "text-primary-400 bg-white"
-                                : "text-gray-500 hover:text-primary-400"
-                        }`}
-                    >
-                        {category}
-                    </button>
-                ))}
-            </div>
-
-            {/* Service Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12 mb-10 justify-around ">
-                {services[selectedCategory].map((card, idx) => (
-                    <div
-                        key={idx}
-                        className="border border-[#D2D2D2] rounded-lg p-4 flex flex-col hover:bg-primary-300 hover:border-0 bg-white duration-300"
-                    >
-                        <img
-                            src={card.image}
-                            alt={card.title}
-                            className="h-40 w-full object-cover rounded-lg mb-4"
-                        />
-                        <h3 className="text-lg mb-2 text-[#202124]">
-                            {card.title}
-                        </h3>
-                        <p className="text-base text-[#20212499] mb-4 line-clamp-3">
-                            {card.description}
-                        </p>
-                        <button className="text-primary-400 font-medium mt-auto ml-auto">
-                            Read More →
+                {/* Tabs */}
+                <div className="flex flex-row md:flex-row md:gap-10 bg-[#F5F5F7] rounded mb-6 w-full p-2 md:w-[600px] md:me-10 md:overflow-auto">
+                    {(
+                        [
+                            'Residential',
+                            'Commercial',
+                            'Protection',
+                        ] as Category[]
+                    ).map((category) => (
+                        <button
+                            key={category}
+                            onClick={() => setSelectedCategory(category)}
+                            className={`px-4 py-2 text-sm md:text-2xl rounded ${
+                                selectedCategory === category
+                                    ? 'text-primary-400 bg-white'
+                                    : 'text-gray-500 hover:text-primary-400'
+                            }`}
+                        >
+                            {category}
                         </button>
+                    ))}
+                </div>
+
+                {/* Service Cards */}
+                <div className="relative flex items-center">
+                    <button
+                        className="absolute -left-5 z-10 p-2 md:p-4 bg-white text-[#F19983] rounded-full shadow-md hover:bg-gray-100"
+                        onClick={prevSlide}
+                        disabled={startIndex === 0}
+                        style={{
+                            visibility: startIndex === 0 ? 'hidden' : 'visible',
+                        }}
+                    >
+                        <TiMediaPlayReverse size={28} className='text-primary-400'  />
+                    </button>
+                    <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-12 mb-10 justify-around w-full">
+                        {services[selectedCategory]
+                            .slice(startIndex, startIndex + visibleItems)
+                            .map((card, idx) => (
+                                <div
+                                    key={idx}
+                                    className="border border-[#D2D2D2] rounded-lg p-4 flex flex-col hover:bg-primary-300 hover:border-0 bg-white duration-500 ease-linear"
+                                >
+                                    <img
+                                        src={card.image}
+                                        alt={card.title}
+                                        className="h-40 w-full object-cover rounded-lg mb-4"
+                                    />
+                                    <a
+                                        href={card.path}
+                                        className="text-lg mb-2 text-[#202124] hover:text-black"
+                                    >
+                                        {card.title}
+                                    </a>
+                                    <p className="text-base text-[#20212499] mb-4 line-clamp-3">
+                                        {card.description}
+                                    </p>
+                                    <a
+                                        href={card.path}
+                                        className="text-primary-400 font-medium mt-auto ml-auto hover:text-primary-500"
+                                    >
+                                        Read More →
+                                    </a>
+                                </div>
+                            ))}
                     </div>
-                ))}
+
+                    <button
+                        className="absolute -right-5 z-10 p-2 md:p-4 bg-white text-[#F19983] rounded-full shadow-md hover:bg-gray-100"
+                        onClick={nextSlide}
+                        disabled={
+                            startIndex + visibleItems >=
+                            services[selectedCategory].length
+                        }
+                        style={{
+                            visibility:
+                                startIndex + visibleItems >=
+                                services[selectedCategory].length
+                                    ? 'hidden'
+                                    : 'visible',
+                        }}
+                    >
+                        <TiMediaPlay size={28} className='text-primary-400' />
+                    </button>
+                </div>
             </div>
-        </div>
             {/* Determine Your Payments Section */}
-            <div className="w-full bg-[#267F4C] mb-10 md:flex items-center justify-between px-4 md:10 lg:px-20 py-10">
+            {/* <div className="w-full bg-[#267F4C] mb-10 md:flex items-center justify-between px-4 md:10 lg:px-20 py-10">
                 <h1 className="text-2xl md:text-5xl text-white font-medium">
                     Determine Your Payments
                 </h1>
@@ -320,9 +447,9 @@ const Home = () => {
                     Ethics Finance Limited, which is committed to offering
                     ethical and reliable financial services to its clients.
                 </p>
-            </div>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 px-4 md:px-10 lg:px-20 mb-10">
-                {/* Form */}
+            </div> */}
+            {/* Form */}
+            {/* <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 px-4 md:px-10 lg:px-20 mb-10">
                 <div>
                     <h2 className="text-xl font-medium mb-4">
                         Determine Your Payments
@@ -431,7 +558,7 @@ const Home = () => {
                     </form>
                 </div>
 
-                {/* Payment Summary */}
+                
                 <div className="flex flex-col shadow-xs border rounded-lg shadow px-8 lg:px-16 pt-12 pb-8 bg-[#F5F5F780] border-[#C0C0C0]">
                     <p className="text-xl font-medium pb-8">Payments of</p>
                     <p className="font-black text-6xl text-primary-400 pb-12">
@@ -473,9 +600,8 @@ const Home = () => {
                         Apply Now
                     </button>
                 </div>
-            </div>
+            </div> */}
 
-            {/* Header Section */}
             <div className="bg-[#1C1C1C] text-white pt-12 px-6 md:px-10 lg:px-20">
                 <div>
                     <h1 className="text-3xl md:text-5xl font-medium mb-6">
@@ -486,7 +612,6 @@ const Home = () => {
                     </h1>
                 </div>
 
-                {/* Statistics Section */}
                 <div className="py-12 grid grid-cols-1 md:grid-cols-3 gap-8 w-fit overflow-auto">
                     {[
                         { title: '10+', subtitle: 'Experience' },
