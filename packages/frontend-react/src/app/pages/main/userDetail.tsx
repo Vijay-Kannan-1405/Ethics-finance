@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useContext, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { fullNameRegex } from 'services/constants/regex';
 import { routes } from 'services/constants/routes';
@@ -16,6 +16,7 @@ import { IFormField } from 'src/app/components/form/form.types';
 import { FormBuilder } from 'src/app/components/form/main';
 import SvgIcon from 'src/app/components/svg';
 import { ITable, Table } from 'src/app/components/table';
+import { UserContext } from 'src/providers/context';
 
 //
 const filterForm = {
@@ -47,39 +48,68 @@ const filterForm = {
 } as Record<string, IFormField>;
 
 export default () => {
+    const user = useContext(UserContext);
     const [editOpen, setEditOpen] = useState(false);
     const [data, setData] = useState<ILargeRecord>([]);
     const [detail, setDetail] = useState<IUserDetail>();
     const { state } = useLocation();
     const navigate = useNavigate();
 
+    const verified = useMemo(
+        () =>
+            detail?.idVerified === 'verified' &&
+            detail?.docStatus === 'verified',
+        [detail?.idVerified, detail?.docStatus]
+    );
+
     const columns: ITable['columns'] = [
         {
-            field: 'mortgageId',
+            field: 'mortgageIdVisible',
             header: 'Mortgage ID',
         },
         {
+            field: 'type',
+            header: 'Type',
+            cell: (params) => <p className="capitalize">{params.value}</p>,
+        },
+        {
+            field: 'provider',
+            header: 'Provider',
+        },
+        {
             field: 'propertyValue',
-            header: 'Property',
-            cell: (params) =>
-                [
-                    params.row.doorNo,
-                    params.row.street,
-                    params.row.city,
-                    params.row.state,
-                    params.row.country,
-                    params.row.zipCode,
-                ]
-                    .filter(Boolean)
-                    .join(', '),
+            header: 'Property value',
+            cell: (params) => (
+                <>
+                    {user?.currency}
+                    {parseFloat(params.value).toLocaleString()}
+                </>
+            ),
         },
         {
             field: 'amount',
-            header: 'Amount',
+            header: 'Mortgage Amount',
+            cell: (params) => (
+                <>
+                    {user?.currency}
+                    {parseFloat(params.value).toLocaleString()}
+                </>
+            ),
         },
         {
             field: 'interest',
-            header: 'Rate',
+            header: 'Interest Rate',
+            cell: (params) => <>{parseFloat(params.value).toLocaleString()}%</>,
+        },
+        {
+            field: 'issuedDate',
+            header: 'Issued Date',
+            cell: (params) =>
+                new Date(params.value)
+                    .toLocaleDateString()
+                    .split('/')
+                    .reverse()
+                    .join('-'),
         },
         {
             field: 'renewalDate',
@@ -91,17 +121,27 @@ export default () => {
                     .reverse()
                     .join('-'),
         },
-        {
-            field: 'status',
-            header: 'Status',
-        },
+        // {
+        //     field: 'status',
+        //     header: 'Status',
+        // },
         {
             field: '',
-            header: 'Actions',
+            header: 'Certificates',
             cell: () => (
                 <div className="flex gap-1">
-                    <button>Details</button>
-                    <button>Renew</button>
+                    <button className="app-button !px-2">
+                        <SvgIcon
+                            path="/icons/svg/app/view.svg"
+                            className="w-5 h-5"
+                        />
+                    </button>
+                    <button className="app-button !px-2">
+                        <SvgIcon
+                            path="/icons/svg/app/upload.svg"
+                            className="w-5 h-5"
+                        />
+                    </button>
                 </div>
             ),
         },
@@ -252,63 +292,86 @@ export default () => {
                 </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div className="app-container flex flex-col gap-1 !p-4 !text-sm">
+                <div className="app-container flex flex-col gap-3 !p-4 !text-sm">
                     <p className="font-bold mb-2 text-base">
                         Personal Information
                     </p>
-                    <p className="flex justify-between gap-2">
-                        Status{' '}
-                        <span className="font-bold text-white bg-black p-0.5 px-2 rounded-md capitalize">
-                            {detail?.status}
-                        </span>
-                    </p>
-                    <p className="flex items-center gap-2">
-                        <SvgIcon
-                            path="/icons/svg/app/calendar.svg"
-                            className="w-4 h-4 text-gray-500"
-                        />
-                        Date of Birth : {detail?.dob}
-                    </p>
-                    <p className="flex items-center gap-2">
-                        <SvgIcon
-                            path="/icons/svg/app/call.svg"
-                            className="w-4 h-4 text-gray-500"
-                        />
-                        {detail?.phoneNumber}
-                    </p>
-                    <p className="flex items-center gap-2">
-                        <SvgIcon
-                            path="/icons/svg/app/mail.svg"
-                            className="w-4 h-4 text-gray-500"
-                        />
-                        {detail?.email}
-                    </p>
-                    <p className="flex items-center gap-2">
-                        <SvgIcon
-                            path="/icons/svg/app/location.svg"
-                            className="w-4 h-4 text-gray-500"
-                        />
-                        {[
-                            detail?.doorNo,
-                            detail?.street,
-                            detail?.city,
-                            detail?.state,
-                            detail?.country,
-                            detail?.zipCode,
-                        ].join(', ')}
-                    </p>
+                    {[
+                        {
+                            title: 'Status',
+                            value: (
+                                <span className="font-bold text-white bg-black p-0.5 px-2 rounded-md capitalize">
+                                    {detail?.status}
+                                </span>
+                            ),
+                        },
+                        {
+                            icon: (
+                                <SvgIcon
+                                    path="/icons/svg/app/calendar.svg"
+                                    className="w-4 h-4 text-gray-500"
+                                />
+                            ),
+                            title: 'Date of Birth',
+                            value: detail?.dob,
+                        },
+                        {
+                            icon: (
+                                <SvgIcon
+                                    path="/icons/svg/app/call.svg"
+                                    className="w-4 h-4 text-gray-500"
+                                />
+                            ),
+                            title: 'Phone',
+                            value: detail?.phoneNumber,
+                        },
+                        {
+                            icon: (
+                                <SvgIcon
+                                    path="/icons/svg/app/mail.svg"
+                                    className="w-4 h-4 text-gray-500"
+                                />
+                            ),
+                            title: 'Email',
+                            value: detail?.email,
+                        },
+                        {
+                            icon: (
+                                <SvgIcon
+                                    path="/icons/svg/app/location.svg"
+                                    className="w-4 h-4 text-gray-500"
+                                />
+                            ),
+                            title: 'Address',
+                            value: [
+                                detail?.doorNo,
+                                detail?.street,
+                                detail?.city,
+                                detail?.state,
+                                detail?.country,
+                                detail?.zipCode,
+                            ].join(', '),
+                        },
+                    ].map((d) => (
+                        <div className="flex gap-2 items-center justify-between">
+                            <p className="text-gray-500">{d.title}</p>
+                            <p className="text-right max-w-sm">
+                                {d.value || 'None'}
+                            </p>
+                        </div>
+                    ))}
                 </div>
-                <div className="app-container flex flex-col gap-1 !p-4 !text-sm">
+                <div className="app-container flex flex-col gap-3 !p-4 !text-sm">
                     <p className="font-bold mb-2 text-base">
                         Additional Details
                     </p>
                     {detail?.services?.map((service) => (
-                        <p>
-                            {service?.serviceName} service
-                            {service.isActive
-                                ? ` will expiry at ${service.expiryAt}`
-                                : ' Expired'}
-                        </p>
+                        <div className="flex gap-2 items-center justify-between">
+                            <p className="text-gray-500">{`${service?.serviceName} service ${service.isActive ? 'expired' : 'will expiry'} at`}</p>
+                            <p className="text-right max-w-sm">
+                                {service.expiryAt}
+                            </p>
+                        </div>
                     ))}
                 </div>
             </div>
@@ -326,7 +389,8 @@ export default () => {
                             setData={setData}
                         />
                         <button
-                            className="app-button-fill gap-2"
+                            className={`app-button-fill gap-2 ${verified ? '' : '!bg-gray-400 !border-gray-400'}`}
+                            disabled={!verified}
                             onClick={() =>
                                 navigate(routes.createMortgage, {
                                     state: {

@@ -165,15 +165,19 @@ CREATE TABLE
 CREATE TABLE
     `messages` (
         `id` INT AUTO_INCREMENT PRIMARY KEY,
-        `chatId` CHAR(40) NOT NULL,
-        `userId` CHAR(40) NOT NULL,
-        `content` TEXT DEFAULT NULL,
-        `fileURL` TEXT DEFAULT NULL,
-        `isReaded` TINYINT (1) NOT NULL DEFAULT 0,
+        `conversationId` CHAR(40) NOT NULL,
+        `senderId` CHAR(40) NOT NULL,
+        `receiverId` CHAR(40) NOT NULL,
+        `encryptedData` TEXT DEFAULT NULL,
+        `iv` TEXT DEFAULT NULL,
+        `senderSymmetricKey` TEXT DEFAULT NULL,
+        `receiverSymmetricKey` TEXT DEFAULT NULL,
+        `isRead` TINYINT (1) NOT NULL DEFAULT 0,
         `isDeleted` TINYINT (1) NOT NULL DEFAULT 0,
         `createdAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         `updatedAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-        FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
+        FOREIGN KEY (`senderId`) REFERENCES `users` (`userId`) ON DELETE CASCADE,
+        FOREIGN KEY (`receiverId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
     );
 
 -- Mortgages

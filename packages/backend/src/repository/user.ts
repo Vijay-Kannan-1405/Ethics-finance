@@ -67,6 +67,14 @@ export const updateVerificationOTPRepo = async (
     return queryResponse.affectedRows;
 };
 
+export const verifySourceOTPRepo = async (source: string, otp?: string) => {
+    const query = `SELECT COUNT(*) AS count FROM verifications WHERE source=? AND code=?`;
+
+    const queryResponse = await executeQuery(query, [source, otp]);
+
+    return queryResponse[0]?.count;
+};
+
 export const updateVerificationRepo = async (
     source: string,
     type: 'email' | 'phone',
@@ -78,20 +86,13 @@ export const updateVerificationRepo = async (
     //     const queryResponse = await executeQuery(query, [source]);
 
     //     return queryResponse.affectedRows;
+    // } else if (type === 'phone') {
+    const query = `UPDATE verifications SET verified=1, code='' WHERE source=? AND code=?`;
+
+    const queryResponse = await executeQuery(query, [source, otp]);
+
+    return queryResponse.affectedRows;
     // }
-    if (type === 'email') {
-        const query = `UPDATE verifications SET verified=1, code='' WHERE source=? AND code=?`;
-
-        const queryResponse = await executeQuery(query, [source, otp]);
-
-        return queryResponse.affectedRows;
-    } else if (type === 'phone') {
-        const query = `UPDATE verifications SET verified=1, code='' WHERE source=? AND code=?`;
-
-        const queryResponse = await executeQuery(query, [source, otp]);
-
-        return queryResponse.affectedRows;
-    }
 };
 
 export const getUserBySourceRepo = async ({
@@ -313,6 +314,56 @@ export const updateDocumentRepo = async (
         docType,
         url,
         userId,
+    ]);
+
+    return queryResponse;
+};
+
+// Messages
+export const addMessageRepo = async ({
+    conversationId,
+    senderId,
+    receiverId,
+    encryptedData,
+    iv,
+    senderSymmetricKey,
+    receiverSymmetricKey,
+}: {
+    conversationId: string;
+    senderId: string;
+    receiverId: string;
+    encryptedData: string;
+    iv: string;
+    senderSymmetricKey: string;
+    receiverSymmetricKey: string;
+}) => {
+    const query = `INSERT INTO messages (conversationId, senderId, receiverId, encryptedData, iv, senderSymmetricKey, receiverSymmetricKey) VALUES (?, ?, ?, ?, ?, ?, ?)`;
+
+    const queryResponse = await executeQuery(query, [
+        conversationId,
+        senderId,
+        receiverId,
+        encryptedData,
+        iv,
+        senderSymmetricKey,
+        receiverSymmetricKey,
+    ]);
+
+    return queryResponse;
+};
+
+export const updateConversationReadRepo = async ({
+    conversationId,
+    receiverId,
+}: {
+    conversationId: string;
+    receiverId: string;
+}) => {
+    const query = `UPDATE messages SET isRead=1 WHERE conversationId=? AND receiverId=?`;
+
+    const queryResponse = await executeQuery(query, [
+        conversationId,
+        receiverId,
     ]);
 
     return queryResponse;

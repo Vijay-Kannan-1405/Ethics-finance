@@ -168,7 +168,7 @@ export const FormBuilder = ({
     useEffect(() => {
         setData({ ...form });
         setInitialData({ ...form });
-    }, [JSON.stringify(form)]);
+    }, [form]);
 
     return (
         <form

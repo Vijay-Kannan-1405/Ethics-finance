@@ -34,7 +34,9 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
     };
 
     return (
-        <UserContext.Provider value={{ ...user, loading, updateUser }}>
+        <UserContext.Provider
+            value={{ ...user, loading, currency: '$', updateUser }}
+        >
             {children}
         </UserContext.Provider>
     );

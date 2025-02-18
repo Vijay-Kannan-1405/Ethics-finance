@@ -31,6 +31,15 @@ export const checkSource = (payload: {
         payload
     ).then((res) => (res?.error ? res?.message : ''));
 
+export const verifySourceOTP = (payload: { source: string; otp: string }) =>
+    Request(
+        {
+            method: 'post',
+            url: `v1/user/verify-otp`,
+        },
+        payload
+    ).then((res) => (res?.error ? res?.message : ''));
+
 export const register = (payload: {
     firstName: string;
     lastName: string;

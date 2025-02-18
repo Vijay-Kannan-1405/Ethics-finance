@@ -28,7 +28,9 @@ const Private = ({
         return <>{children}</>;
     }
 
-    return <Navigate to={import.meta.env.BASE_URL} />;
+    return (
+        <Navigate to={user?.signedIn ? routes.app : import.meta.env.BASE_URL} />
+    );
 };
 
 //

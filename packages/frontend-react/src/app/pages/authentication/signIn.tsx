@@ -45,7 +45,9 @@ export default () => {
         const res = await login(payload);
         if (!res.error) {
             user?.updateUser?.();
-            navigate(routes.root);
+            setTimeout(() => {
+                navigate(routes.app);
+            }, 500);
         }
         return !res.error;
     };

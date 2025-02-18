@@ -28,8 +28,10 @@ export default {
         mailSent: 'Email has been sent successfully!',
         otpSent: 'OTP has been sent successfully!',
         otpFailed: 'Failed to send OTP. Please try again.',
+        incorrectOTP: 'Incorrect OTP',
         otpVerificationFailed: 'OTP verification failed. Please try again.',
         keyExpired: 'KEY_EXPIRED',
+        keyNotFound: 'Key not found',
         invalidRequest: 'The request is invalid.',
         accountSuspended: (time: number) =>
             `Your account has been suspended due to multiple invalid login attempts. Access will be restored in ${time} minutes.`,

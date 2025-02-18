@@ -43,3 +43,35 @@ export const generatePassword = (
 
     return password;
 };
+
+export const decryptData = async (
+    privateKey: CryptoKey,
+    encryptedSymmetricKey: string,
+    encryptedData: string,
+    iv: string
+) => {
+    const symmetricKeyRaw = await crypto.subtle.decrypt(
+        { name: 'RSA-OAEP' },
+        privateKey,
+        Uint8Array.from(Buffer.from(encryptedSymmetricKey, 'base64'))
+    );
+
+    const symmetricKey = await crypto.subtle.importKey(
+        'raw',
+        symmetricKeyRaw,
+        { name: 'AES-GCM' },
+        false,
+        ['decrypt']
+    );
+
+    const decryptedData = await crypto.subtle.decrypt(
+        {
+            name: 'AES-GCM',
+            iv: Uint8Array.from(Buffer.from(iv, 'base64')),
+        },
+        symmetricKey,
+        Uint8Array.from(Buffer.from(encryptedData, 'base64'))
+    );
+
+    return JSON.parse(new TextDecoder().decode(decryptedData));
+};

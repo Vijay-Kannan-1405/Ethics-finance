@@ -17,6 +17,7 @@ import {
     deleteAddressController,
     updateDocumentController,
     checkSourceController,
+    verifyOTPController,
 } from '../../src/controller/user';
 import {
     headerTokenChecker,
@@ -32,6 +33,7 @@ import {
     documentValidation,
     emailValidation,
     loginValidation,
+    OTPVerifyValidation,
     passwordValidation,
     phoneVerificationValidation,
     requestVerificationValidation,
@@ -69,6 +71,10 @@ router
     .post(validator(requestVerificationValidation), requestVerifyController);
 
 // Email and Phone verification API
+router
+    .route('/verify-otp')
+    .post(validator(OTPVerifyValidation), verifyOTPController);
+
 router.route('/verify-email').get(headerTokenChecker, verifyEmailController);
 
 router

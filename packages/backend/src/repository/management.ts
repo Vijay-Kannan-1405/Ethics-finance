@@ -25,7 +25,7 @@ export const getUserListRepo = async ({
 
     let query = `
 SELECT userId, 
-       CONCAT('CUS', LPAD(id, GREATEST(3, LENGTH(id)), '0')) AS userIdVisible, 
+       CONCAT('${{ user: 'CUS', caseWorker: 'CWR', introducer: 'IND' }[role]}', LPAD(id, GREATEST(3, LENGTH(id)), '0')) AS userIdVisible, 
        name, email, phoneNumber, 
        DATE_FORMAT(dob, "%Y-%m-%d") AS dob, 
        profileURL, status, role, createdBy, createdAt, updatedAt,
@@ -142,7 +142,38 @@ export const getUserDetailRepo = async (userId: string) => {
                 OR (ud.docType = 'videoID' AND ud.status = 'approved'))
         ) = 2 THEN 'verified'
         ELSE 'pending'
-    END AS idVerified
+    END AS idVerified,
+    CASE 
+            -- If at least 3 of the required documents are approved -> VERIFIED
+            WHEN (
+                SELECT COUNT(*) 
+                FROM users_document AS ud 
+                WHERE ud.userId = u.userId 
+                    AND ud.isDeleted = 0 
+                    AND ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') 
+                    AND ud.status = 'approved'
+            ) >= 3 THEN 'verified'
+
+            -- If ANY document is rejected -> REJECTED
+            WHEN EXISTS (
+                SELECT 1 FROM users_document AS ud 
+                WHERE ud.userId = u.userId 
+                    AND ud.isDeleted = 0 
+                    AND ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') 
+                    AND ud.status = 'rejected'
+            ) THEN 'rejected'
+            
+            -- If at least ONE is approved but others are pending -> UNDER REVIEW
+            WHEN EXISTS (
+                SELECT 1 FROM users_document AS ud 
+                WHERE ud.userId = u.userId 
+                    AND ud.isDeleted = 0 
+                    AND ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') 
+                    AND ud.status = 'approved'
+            ) THEN 'underReview'
+            
+            ELSE 'pending'
+        END AS docStatus
 FROM 
     users AS u 
 LEFT JOIN 
@@ -294,7 +325,7 @@ export const createMortgageRepo = async ({
 };
 
 export const getMortgageListRepo = async ({ userId }: { userId: string }) => {
-    const query = `SELECT m.mortgageId, m.userId, m.type, m.propertyType, m.commercialType, m.bedRooms, m.propertyValue, m.amount, m.interest, m.provider, m.years, m.months, m.renewalDate, a.doorNo, a.street, a.city, a.state, a.country, a.zipCode FROM mortgages AS m LEFT JOIN addresses AS a ON a.addressId=m.addressId WHERE m.isDeleted=0 AND m.userId=?`;
+    const query = `SELECT m.mortgageId, CONCAT('M', LPAD(m.id, GREATEST(3, LENGTH(m.id)), '0')) AS mortgageIdVisible, m.userId, m.type, m.propertyType, m.commercialType, m.bedRooms, m.propertyValue, m.amount, m.interest, m.provider, m.years, m.months, m.renewalDate, a.doorNo, a.street, a.city, a.state, a.country, a.zipCode FROM mortgages AS m LEFT JOIN addresses AS a ON a.addressId=m.addressId WHERE m.isDeleted=0 AND m.userId=?`;
 
     const queryResponse = await executeQuery(query, [userId]);
 

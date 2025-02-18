@@ -12,6 +12,7 @@ import {
     checkSource,
     register,
     requestVerification,
+    verifySourceOTP,
 } from 'services/repository/authentication';
 import {
     IAddress,
@@ -130,6 +131,16 @@ export default () => {
                             required: true,
                             value: data?.emailOTP || '',
                             requiredLabel: 'Please enter your email OTP',
+                            validations: [
+                                {
+                                    type: 'function',
+                                    validate: (payload) =>
+                                        verifySourceOTP({
+                                            source: data.email,
+                                            otp: payload.emailOTP,
+                                        }),
+                                },
+                            ],
                         },
                         phoneOTP: {
                             label: 'Phone number verification code',
@@ -138,6 +149,16 @@ export default () => {
                             required: true,
                             value: data?.phoneOTP || '',
                             requiredLabel: 'Please enter your phone OTP',
+                            validations: [
+                                {
+                                    type: 'function',
+                                    validate: (payload) =>
+                                        verifySourceOTP({
+                                            source: data.phoneNumber,
+                                            otp: payload.phoneOTP,
+                                        }),
+                                },
+                            ],
                         },
                     },
                     3: {

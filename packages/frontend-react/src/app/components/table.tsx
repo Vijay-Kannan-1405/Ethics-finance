@@ -12,7 +12,7 @@ export const Table = ({ data, columns }: ITable) => {
                             <th
                                 key={`headcol-${generateKey()}`}
                                 scope="col"
-                                className="px-2 py-4 truncate"
+                                className="px-4 py-4 truncate"
                             >
                                 {c.headerCell ? c.headerCell : c.header}
                             </th>
@@ -33,7 +33,7 @@ export const Table = ({ data, columns }: ITable) => {
                                 {columns.map((c) => (
                                     <td
                                         key={`tablecell-${generateKey()}`}
-                                        className={`px-2 py-4 overflow-hidden w-fit ${c.cellClass ? c.cellClass : ''}`}
+                                        className={`px-4 py-4 overflow-hidden w-fit ${c.cellClass ? c.cellClass : ''}`}
                                     >
                                         {c.cell
                                             ? c.cell({

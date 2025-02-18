@@ -6,6 +6,8 @@ import dotenv from 'dotenv';
 import bodyParser from 'body-parser';
 import cookieParser from 'cookie-parser';
 import swaggerUI from 'swagger-ui-express';
+import http from 'http';
+import { Server } from 'socket.io';
 
 dotenv.config();
 
@@ -21,15 +23,18 @@ import managementRoutes from '../src/routes/management';
 import {
     clientHandler,
     decryptPayload,
-    inputValidationMiddleware,
+    // inputValidationMiddleware,
 } from '../src/handler/security';
+import { listener } from './libraries/socket.io';
 
 //
 const app = express();
+const server = http.createServer(app);
+const io = new Server(server);
 const port = process.env.PORT;
 
 const limiter = rateLimit({
-    windowMs: 15 * 60 * 1000, // 15 minutes
+    windowMs: 5 * 60 * 1000, // 15 minutes
     limit: 100, // Limit each IP to 100 requests per `window` (here, per 15 minutes).
     standardHeaders: 'draft-8', // draft-6: `RateLimit-*` headers; draft-7 & draft-8: combined `RateLimit` header
     legacyHeaders: false, // Disable the `X-RateLimit-*` headers.
@@ -60,7 +65,7 @@ app.use('/api-docs', swaggerUI.serve, swaggerUI.setup(swaggerSpec));
 
 app.use(decryptPayload);
 app.use(logAccess);
-app.use(inputValidationMiddleware);
+// app.use(inputValidationMiddleware);
 
 app.use('/v1/user', userRoutes);
 app.use('/v1/security', securityRoutes);
@@ -70,8 +75,10 @@ app.use('/v1/management', managementRoutes);
 
 app.use(errorHandler);
 
+io.on('connection', (client) => listener(client, io));
+
 if (process.env.NODE_ENV !== 'test')
-    app.listen(port, () => {
+    server.listen(port, () => {
         console.log(`Server running on http://localhost:${port}`);
     });
 

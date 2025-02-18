@@ -106,6 +106,11 @@ export const phoneVerificationValidation = yup
     })
     .concat(phoneValidation);
 
+export const OTPVerifyValidation = yup.object().shape({
+    source: yup.string().required('Source is required'),
+    otp: yup.string().required('OTP is required'),
+});
+
 export const verificationRequestValidation =
     emailValidation.concat(phoneValidation);
 

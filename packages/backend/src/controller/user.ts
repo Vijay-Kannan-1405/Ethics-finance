@@ -17,6 +17,7 @@ import {
     updateUserService,
     verificationEmailService,
     verificationPhoneService,
+    verifyOTPService,
 } from '../../src/services/user';
 
 //
@@ -94,6 +95,20 @@ export const requestVerifyController: IMiddleWare = async (req, res, next) => {
     try {
         const data = req.body;
         const result = await requestVerificationService(data);
+
+        res.status(200).json({
+            message: messages.responses.success,
+            data: result,
+        });
+    } catch (e) {
+        next(e as IError);
+    }
+};
+
+export const verifyOTPController: IMiddleWare = async (req, res, next) => {
+    try {
+        const data = req.body;
+        const result = await verifyOTPService(data);
 
         res.status(200).json({
             message: messages.responses.success,

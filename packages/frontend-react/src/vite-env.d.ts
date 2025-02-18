@@ -55,6 +55,7 @@ interface IUser {
     role: string;
     signedIn: boolean;
     loading: boolean;
+    currency: string;
     updateUser: () => void;
 }
 

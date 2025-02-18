@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useContext, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 //
@@ -10,8 +10,10 @@ import {
 } from 'services/repository/address';
 import { createMortgage } from 'services/repository/management';
 import { generateKey } from 'services/repository/utils';
+import { FlowStepper } from 'src/app/components/flowStepper';
 import { IFormField } from 'src/app/components/form/form.types';
 import { FormBuilder } from 'src/app/components/form/main';
+import { UserContext } from 'src/providers/context';
 
 //
 const mortgageTypes = [
@@ -45,6 +47,7 @@ const mortgageTypes = [
     },
 ];
 export default () => {
+    const user = useContext(UserContext);
     const [mortgageType, setMortgageType] = useState(mortgageTypes[0].key);
     const [data, setData] = useState<Record<string, string>>({});
     const [step, setStep] = useState(0);
@@ -181,6 +184,11 @@ export default () => {
                                       required: true,
                                       requiredLabel:
                                           'Please enter property value',
+                                      startIcon: (
+                                          <p className="ml-4">
+                                              {user?.currency}
+                                          </p>
+                                      ),
                                   },
                               }
                             : mortgageType === 'commercial'
@@ -210,6 +218,11 @@ export default () => {
                                         required: true,
                                         requiredLabel:
                                             'Please enter property value',
+                                        startIcon: (
+                                            <p className="ml-4">
+                                                {user?.currency}
+                                            </p>
+                                        ),
                                     },
                                 }
                               : {}),
@@ -221,6 +234,7 @@ export default () => {
                             value: data?.amount || '',
                             required: true,
                             requiredLabel: 'Please enter mortgage amount',
+                            startIcon: <p className="ml-4">{user?.currency}</p>,
                         },
                         interest: {
                             label: 'Interest Rate',
@@ -228,6 +242,7 @@ export default () => {
                             value: data?.interest || '',
                             required: true,
                             requiredLabel: 'Please enter interest rate',
+                            endIcon: <p className="mr-4">%</p>,
                         },
                         provider: {
                             label: 'Mortgage Provider',
@@ -279,6 +294,7 @@ export default () => {
                             value: data?.renewalDate || '',
                             required: true,
                             requiredLabel: 'Please select renewal date',
+                            min: new Date().toISOString().slice(0, 10),
                         },
                     },
                 }) as Record<string, Record<string, IFormField>>
@@ -407,13 +423,24 @@ export default () => {
 
     return (
         <div className="flex flex-col gap-5 items-center justify-center h-full w-full">
-            <p className="text-3xl font-bold">Create Mortgage</p>
-            <div className="max-w-2xl w-full bg-gray-200 rounded-full h-2.5 dark:bg-gray-700">
-                <div
-                    className="bg-blue-600 h-2.5 rounded-full"
-                    style={{ width: `${step * 25}%` }}
-                ></div>
-            </div>
+            <FlowStepper
+                step={step}
+                steps={[
+                    { label: 'Type', icon: '/icons/svg/app/home.svg' },
+                    {
+                        label: 'Property',
+                        icon: '/icons/svg/app/location.svg',
+                    },
+                    {
+                        label: 'Mortgage',
+                        icon: '/icons/svg/app/bank.svg',
+                    },
+                    {
+                        label: 'Review',
+                        icon: '/icons/svg/app/note.svg',
+                    },
+                ]}
+            />
             <div className="w-full flex flex-col gap-2 app-container">
                 <p className="text-xl font-bold">
                     {
@@ -440,7 +467,7 @@ export default () => {
                         {mortgageTypes.map((type) => (
                             <div
                                 key={`mortgage-${generateKey()}`}
-                                className={`app-container border-2 flex flex-col md:flex-row items-center gap-3 !p-4 hover:bg-blue-50 cursor-pointer ${type.key === mortgageType ? 'border-primary-500' : ''}`}
+                                className={`app-container border-2 flex flex-col md:flex-row items-center gap-3 !p-4 !py-8 hover:bg-blue-50 cursor-pointer ${type.key === mortgageType ? 'border-primary-500' : ''}`}
                                 onClick={() => setMortgageType(type.key)}
                             >
                                 <div className="bg-gray-200 rounded-full w-12 h-12 flex justify-center items-center">

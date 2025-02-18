@@ -17,5 +17,23 @@
     >
         <div id="root"></div>
         <script type="module" src="/src/main.tsx"></script>
+        <script nonce="override">
+            const originalToLocaleString = Number.prototype.toLocaleString;
+
+            Number.prototype.toLocaleString = function (
+                locale = 'en-US',
+                options
+            ) {
+                const defaultOptions = {
+                    maximumFractionDigits: 2,
+                };
+
+                const mergedOptions = options
+                    ? { ...defaultOptions, ...options }
+                    : defaultOptions;
+
+                return originalToLocaleString.call(this, locale, mergedOptions);
+            };
+        </script>
     </body>
 </html>

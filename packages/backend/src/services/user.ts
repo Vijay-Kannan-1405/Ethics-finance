@@ -28,6 +28,7 @@ import {
     updateUserRepo,
     updateVerificationOTPRepo,
     updateVerificationRepo,
+    verifySourceOTPRepo,
 } from '../../src/repository/user';
 import {
     generateSecretKey,
@@ -290,23 +291,23 @@ export const requestVerificationService: IService<string> = async (data) => {
         const otp =
             codeResult?.code || Math.random().toString().substring(2, 8);
 
-        if (process.env.MODE !== 'development') {
-            const res = await sendOTP(data.phoneNumber, otp);
+        // if (process.env.MODE !== 'development') {
+        //     const res = await sendOTP(data.phoneNumber, otp);
 
-            if (!res) throw createError(400, messages.responses.otpFailed);
-        } else {
-            await sendMail(
-                `${process.env.MAIN_PATH}/templates/verification.ejs`,
-                {
-                    title: 'Mobile OTP verification',
-                    otp,
-                },
-                {
-                    to: data.email,
-                    subject: `Mobile OTP`,
-                }
-            );
-        }
+        //     if (!res) throw createError(400, messages.responses.otpFailed);
+        // } else {
+        await sendMail(
+            `${process.env.MAIN_PATH}/templates/verification.ejs`,
+            {
+                title: 'Mobile OTP verification',
+                otp,
+            },
+            {
+                to: data.email,
+                subject: `Mobile OTP`,
+            }
+        );
+        // }
 
         const result = await updateVerificationOTPRepo(data.phoneNumber, otp);
 
@@ -321,19 +322,21 @@ export const requestVerificationService: IService<string> = async (data) => {
     return Object.values(response).join(' ').trim();
 };
 
-export const verificationEmailService = async (payload: {
-    userId: string;
-    email: string;
-}) => {
+export const verifyOTPService: IService<boolean> = async (payload) => {
+    const result = await verifySourceOTPRepo(payload.source, payload.otp);
+
+    if (!result) throw createError(400, messages.responses.incorrectOTP);
+
+    return !!result;
+};
+
+export const verificationEmailService: IService<string> = async (payload) => {
     await updateVerificationRepo(payload.email, 'email');
 
     return messages.responses.verified;
 };
 
-export const verificationPhoneService = async (payload: {
-    phoneNumber: string;
-    otp: string;
-}) => {
+export const verificationPhoneService: IService<string> = async (payload) => {
     await updateVerificationRepo(payload.phoneNumber, 'phone', payload.otp);
 
     return messages.responses.verified;

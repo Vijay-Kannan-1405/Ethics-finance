@@ -1104,7 +1104,7 @@ module.exports = {
                         {},
                 },
                 '.app-menu': {
-                    '@apply origin-top-right absolute right-1 rounded-md shadow-xl bg-white dark:bg-black border overflow-hidden z-10':
+                    '@apply origin-top-right absolute right-1 rounded-md shadow-xl bg-white dark:bg-black border overflow-hidden !z-50':
                         {},
                 },
                 '.app-menu-item': {
