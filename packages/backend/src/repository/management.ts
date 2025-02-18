@@ -283,6 +283,20 @@ export const updateHandlerRepo = async ({
     return queryResponse.affectedRows;
 };
 
+export const updateRoleRepo = async ({
+    clientIDs,
+    role,
+}: {
+    clientIDs: string[];
+    role: string;
+}) => {
+    const query = `UPDATE users SET role = ? WHERE userId IN (?)`;
+
+    const queryResponse = await executeQuery(query, [role, clientIDs]);
+
+    return queryResponse.affectedRows;
+};
+
 // Mortgages
 export const createMortgageRepo = async ({
     mortgageId,

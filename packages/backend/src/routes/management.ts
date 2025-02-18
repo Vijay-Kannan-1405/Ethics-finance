@@ -15,6 +15,7 @@ import {
     updateDocStatusController,
     updateDocumentController,
     updateHandlerController,
+    updateRoleController,
     updateUserController,
 } from '../../src/controller/management';
 import {
@@ -26,6 +27,7 @@ import {
     mortgageIdValidation,
     handlerValidation,
     createMortgageValidation,
+    roleValidation,
 } from '../../src/validations/management';
 
 //
@@ -90,6 +92,15 @@ router
         adminChecker,
         validator(handlerValidation),
         updateHandlerController
+    );
+
+router
+    .route('/update-role')
+    .post(
+        tokenChecker,
+        adminChecker,
+        validator(roleValidation),
+        updateRoleController
     );
 
 // Mortgage

@@ -43,7 +43,7 @@ export const listener = (
             receiverId: data.receiverId,
         });
 
-        io.to(data.conversationId).emit('message_status', data.conversationId);
+        io.to([data.receiverId, data.senderId]).emit('message_status', data);
     });
 
     client.on('send_message', async (data: any) => {

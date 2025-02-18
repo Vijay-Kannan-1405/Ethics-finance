@@ -18,6 +18,7 @@ import {
     updateDocumentController,
     checkSourceController,
     verifyOTPController,
+    getMessagesController,
 } from '../../src/controller/user';
 import {
     headerTokenChecker,
@@ -147,5 +148,7 @@ router
         validator(documentValidation),
         updateDocumentController
     );
+
+router.route('/get-messages').get(tokenChecker, getMessagesController);
 
 export default router;

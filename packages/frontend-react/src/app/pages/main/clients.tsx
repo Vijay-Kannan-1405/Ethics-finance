@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { routes } from 'services/constants/routes';
 import {
     assignCaseWorker,
+    changeRole,
     getUsersList,
     IUserDetail,
 } from 'services/repository/management';
@@ -52,6 +53,7 @@ export default () => {
     const navigate = useNavigate();
     const [selectedIDs, selectIDs] = useState<string[]>([]);
     const [caseWorkerID, setCaseWorkerID] = useState('');
+    const [role, setRole] = useState('');
     const [data, setData] = useState<IUserDetail[]>([]);
     const [caseWorkers, setCaseWorkers] = useState<IUserDetail[]>([]);
     const [tab, setTab] = useState('all');
@@ -192,11 +194,36 @@ export default () => {
                 type: 'error',
                 message: 'Please select users to assign case worker',
             });
-        else
+        else {
             await assignCaseWorker({
                 handlerId: caseWorkerID,
                 clientIDs: selectedIDs,
             });
+            getUsersList(``).then(setData);
+        }
+    };
+
+    const assignRole = async () => {
+        if (!role)
+            window.showToast({
+                type: 'error',
+                message: 'Please select role to change',
+            });
+        else if (!selectedIDs.length)
+            window.showToast({
+                type: 'error',
+                message: 'Please select users to change role',
+            });
+        else {
+            await changeRole({
+                role,
+                clientIDs: selectedIDs,
+            });
+            getUsersList(``).then(setData);
+            if (role === 'caseWorker') {
+                getUsersList(`role=caseWorker`).then(setCaseWorkers);
+            }
+        }
     };
 
     useEffect(() => {
@@ -205,10 +232,79 @@ export default () => {
 
     return (
         <>
-            <p className="text-2xl font-bold">Clients</p>
-            <p className="text-gray-500 my-2">
-                Manage and view all mortgage client details
-            </p>
+            <div className="flex gap-2 w-full flex-col md:flex-row items-center">
+                <div className="flex flex-col gap-2">
+                    <p className="text-2xl font-bold">Clients</p>
+                    <p className="text-gray-500 my-2">
+                        Manage and view all mortgage client details
+                    </p>
+                </div>
+                {user?.role === 'admin' ? (
+                    <div className="flex gap-2 mb-4 max-sm:flex-col items-center ml-auto">
+                        <TextField
+                            name="caseWorker"
+                            type="autocomplete"
+                            options={caseWorkers.map((c) => ({
+                                id: c.userId,
+                                label: c.name,
+                            }))}
+                            onChange={(field) => {
+                                setCaseWorkerID(field.value);
+                            }}
+                            value={caseWorkerID}
+                            size="p-2"
+                            layoutClass="max-w-40"
+                            className="!w-fit ml-auto"
+                            noError={true}
+                        />
+                        <button
+                            className="app-button-fill gap-2"
+                            onClick={assignWorker}
+                        >
+                            <SvgIcon
+                                path="/icons/svg/app/user.svg"
+                                className="w-4 h-4"
+                            />
+                            Assign Caseworker
+                        </button>
+                        <TextField
+                            name="role"
+                            type="autocomplete"
+                            options={[
+                                // { id: 'admin', label: 'Admin' },
+                                {
+                                    id: 'introducer',
+                                    label: 'Introducer',
+                                },
+                                {
+                                    id: 'caseWorker',
+                                    label: 'Case Worker',
+                                },
+                                {
+                                    id: 'user',
+                                    label: 'User',
+                                },
+                            ]}
+                            onChange={(field) => {
+                                setRole(field.value);
+                            }}
+                            value={role}
+                            size="p-2"
+                            layoutClass="max-w-40"
+                            className="!w-fit"
+                            noError={true}
+                        />
+                        <button
+                            className="app-button-fill gap-2"
+                            onClick={assignRole}
+                        >
+                            Change Role
+                        </button>
+                    </div>
+                ) : (
+                    <></>
+                )}
+            </div>
             <div className="flex gap-2 border-b border-gray-400 mb-5">
                 {tabs.map((_tab) => (
                     <p
@@ -238,38 +334,6 @@ export default () => {
                     />
                     Add New Client
                 </button>
-                {user?.role === 'admin' ? (
-                    <>
-                        <TextField
-                            name="caseWorker"
-                            type="autocomplete"
-                            options={caseWorkers.map((c) => ({
-                                id: c.userId,
-                                label: c.name,
-                            }))}
-                            onChange={(field) => {
-                                setCaseWorkerID(field.value);
-                            }}
-                            value={caseWorkerID}
-                            size="p-2"
-                            layoutClass="max-w-42"
-                            className="!w-fit ml-auto"
-                            noError={true}
-                        />
-                        <button
-                            className="app-button-fill gap-2"
-                            onClick={assignWorker}
-                        >
-                            <SvgIcon
-                                path="/icons/svg/app/user.svg"
-                                className="w-4 h-4"
-                            />
-                            Assign Caseworker
-                        </button>
-                    </>
-                ) : (
-                    <></>
-                )}
             </div>
             <Table columns={columns} data={data} />
         </>

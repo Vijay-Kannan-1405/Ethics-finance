@@ -13,6 +13,7 @@ import {
     createUserRepo,
     deleteAddressRepo,
     getLocalUserByIdRepo,
+    getMessagesRepo,
     getOTPRepo,
     getUserByIdRepo,
     getUserBySourceRepo,
@@ -531,6 +532,35 @@ export const updateDocumentService: IService<string> = async (data) => {
     if (!result) throw createError(400, messages.responses.userDocUpdateFailed);
 
     return messages.responses.userDocUpdated;
+};
+
+export const getMessagesService: IService<any> = async (data) => {
+    const result = await getMessagesRepo(data.userId);
+
+    const groupedMessages: Record<string, any[]> = {};
+
+    result.forEach((message: any) => {
+        const otherUserId =
+            message.senderId === data.userId
+                ? message.receiverId
+                : message.senderId;
+
+        if (!groupedMessages[otherUserId]) {
+            groupedMessages[otherUserId] = [];
+        }
+
+        groupedMessages[otherUserId].push({
+            conversationId: message.conversationId,
+            encryptedData: message.encryptedData,
+            iv: message.iv,
+            receiverSymmetricKey: message.receiverSymmetricKey,
+            senderSymmetricKey: message.senderSymmetricKey,
+            isRead: message.isRead,
+            createdAt: message.createdAt,
+        });
+    });
+
+    return groupedMessages;
 };
 
 // Utils

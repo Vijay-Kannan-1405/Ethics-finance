@@ -59,6 +59,19 @@ export const handlerValidation = yup
     })
     .concat(handlerIdValidation);
 
+export const roleValidation = yup.object().shape({
+    clientIDs: yup
+        .array()
+        .of(yup.string().required('Client ID is required'))
+        .min(1, 'Minimum one client ID is required'),
+    role: yup
+        .string()
+        .oneOf(
+            ['admin', 'user', 'caseWorker', 'introducer'],
+            'role should be one of "admin" or "user" or "caseWorker" or "introducer"'
+        ),
+});
+
 export const mortgageIdValidation = yup.object().shape({
     mortgageId: yup.string().required('Mortgage ID is required'),
 });

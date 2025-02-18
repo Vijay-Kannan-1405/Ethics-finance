@@ -82,6 +82,18 @@ export const assignCaseWorker = (payload: {
         return res;
     });
 
+export const changeRole = (payload: { role: string; clientIDs: string[] }) =>
+    Request(
+        { method: 'POST', url: '/v1/management/update-role' },
+        payload
+    ).then((res) => {
+        window.showToast({
+            type: res.error ? 'error' : 'success',
+            message: res.message,
+        });
+        return res;
+    });
+
 // Mortgages
 export const createMortgage = (payload: Record<string, string>) =>
     Request(

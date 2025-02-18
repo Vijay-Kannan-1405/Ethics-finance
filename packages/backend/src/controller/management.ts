@@ -9,6 +9,7 @@ import {
     updateDocStatusService,
     updateDocumentService,
     updateHandlerService,
+    updateRoleService,
     updateUserService,
 } from '../../src/services/management';
 import type { IError, IMiddleWare } from '../handler/middleware';
@@ -118,8 +119,20 @@ export const updateHandlerController: IMiddleWare = async (req, res, next) => {
         const result = await updateHandlerService(data);
 
         res.status(200).json({
-            message: messages.responses.success,
-            data: result,
+            message: result,
+        });
+    } catch (e) {
+        next(e as IError);
+    }
+};
+
+export const updateRoleController: IMiddleWare = async (req, res, next) => {
+    try {
+        const data = req.body;
+        const result = await updateRoleService(data);
+
+        res.status(200).json({
+            message: result,
         });
     } catch (e) {
         next(e as IError);

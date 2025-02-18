@@ -7,6 +7,7 @@ import {
     createUserService,
     deleteAddressService,
     forgotPasswordService,
+    getMessagesService,
     getUserService,
     loginService,
     logoutService,
@@ -268,6 +269,20 @@ export const updateDocumentController: IMiddleWare = async (req, res, next) => {
 
         res.status(200).json({
             message: result,
+        });
+    } catch (e) {
+        next(e as IError);
+    }
+};
+
+export const getMessagesController: IMiddleWare = async (req, res, next) => {
+    try {
+        const data = req.body;
+        const result = await getMessagesService(data);
+
+        res.status(200).json({
+            message: messages.responses.success,
+            data: result,
         });
     } catch (e) {
         next(e as IError);

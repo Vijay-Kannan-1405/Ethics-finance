@@ -11,6 +11,7 @@ import {
     updateDocStatusRepo,
     updateDocumentRepo,
     updateHandlerRepo,
+    updateRoleRepo,
     updateUserRepo,
 } from '../repository/management';
 import { createAddressRepo } from '../../src/repository/user';
@@ -94,6 +95,17 @@ export const updateHandlerService: IService<string> = async (data) => {
     const result = await updateHandlerRepo({
         clientIDs: data.clientIDs,
         handlerId: data.handlerId,
+    });
+
+    if (!result) throw createError(400, messages.responses.handlerUpdateFailed);
+
+    return messages.responses.handlerUpdated;
+};
+
+export const updateRoleService: IService<string> = async (data) => {
+    const result = await updateRoleRepo({
+        clientIDs: data.clientIDs,
+        role: data.role,
     });
 
     if (!result) throw createError(400, messages.responses.handlerUpdateFailed);

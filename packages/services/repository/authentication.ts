@@ -215,3 +215,9 @@ export const uploadFile = async (file: File) => {
         return res.data || '';
     });
 };
+
+export const getMessages = (): Promise<Record<string, ILargeRecord[]>> =>
+    Request({
+        method: 'get',
+        url: `v1/user/get-messages`,
+    }).then((res) => res?.data || []);

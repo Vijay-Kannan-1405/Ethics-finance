@@ -369,6 +369,14 @@ export const updateConversationReadRepo = async ({
     return queryResponse;
 };
 
+export const getMessagesRepo = async (userId: string) => {
+    const query = `SELECT conversationId, senderId, receiverId, encryptedData, iv, senderSymmetricKey, receiverSymmetricKey, isRead, createdAt FROM messages WHERE senderId = ? OR receiverId = ?`;
+
+    const queryResponse = await executeQuery(query, [userId, userId]);
+
+    return queryResponse;
+};
+
 //
 export interface IUser {
     userId: string;

@@ -63,6 +63,8 @@ export default {
 
         handlerUpdateFailed: 'User handler update failed',
         handlerUpdated: 'User handler updated',
+        roleUpdateFailed: 'User role update failed',
+        roleUpdated: 'User role updated',
 
         mortgageNotFound: 'Mortgage not found',
         mortgageCreated: 'Mortgage created successfully',
