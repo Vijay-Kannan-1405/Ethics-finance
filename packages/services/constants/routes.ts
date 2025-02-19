@@ -13,4 +13,6 @@ export const routes = {
     commercial: `${baseURL}commercial`,
     protections: `${baseURL}protections`,
     contact: `${baseURL}contact`,
+    privacypolicy: `${baseURL}privacypolicy`,
+    termsandconditions: `${baseURL}termsandconditions`
 };

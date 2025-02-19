@@ -49,6 +49,8 @@ const ProductTransferPage = lazy(() => import('src/app/pages/landing/producttran
 const CommercialPage = lazy(() => import('src/app/pages/landing/commercial'));
 const ProtectionPage = lazy(() => import('src/app/pages/landing/protection'));
 const ContactPage = lazy(() => import('src/app/pages/landing/contact'));
+const PrivacyPolicyPage = lazy(() => import('src/app/pages/landing/privacypolicy'));
+const TermsAndConditions = lazy (() => import('src/app/pages/landing/termsandconditions'));
 
 const Router = () =>
     useRoutes([
@@ -124,6 +126,14 @@ const Router = () =>
                     path: routes.contact,
                     element: <ContactPage />,
                 },
+                {
+                    path: routes.privacypolicy,
+                    element: <PrivacyPolicyPage/>
+                },
+                {
+                    path:routes.termsandconditions,
+                    element: <TermsAndConditions/>
+                }
             ],
         },
         {

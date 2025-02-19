@@ -163,14 +163,29 @@ const Home = () => {
 
     const nextSlide = () => {
         if (startIndex + visibleItems < services[selectedCategory].length) {
-            setStartIndex(startIndex + 1);
+            if(window.innerWidth >= 1024){
+            setStartIndex(startIndex + 4);
+            }
+            else if (window.innerWidth >= 768){
+                setStartIndex(startIndex + 2)
+            }
+            else {
+                setStartIndex(startIndex + 1)
+            }
         }
-    };
+            
+        }
 
     const prevSlide = () => {
-        if (startIndex > 0) {
-            setStartIndex(startIndex - 1);
-        }
+        if(window.innerWidth >= 1024){
+            setStartIndex(startIndex - 4);
+            }
+            else if (window.innerWidth >= 768){
+                setStartIndex(startIndex - 2)
+            }
+            else {
+                setStartIndex(startIndex - 1)
+            }
     };
 
     return (
@@ -296,7 +311,7 @@ const Home = () => {
                                         service & <br /> much more
                                     </h1>
                                     <button
-                                        className="app-secondary-button-fill h-12 w-fit !bg-white mt-12"
+                                        className="app-secondary-button-fill h-12 w-fit !bg-white hover:!bg-black mt-12"
                                         // className="mt-4 px-6 py-2 bg-white text-green-700 font-semibold rounded-lg shadow-lg hover:bg-gray-200"
                                     >
                                         Discover More

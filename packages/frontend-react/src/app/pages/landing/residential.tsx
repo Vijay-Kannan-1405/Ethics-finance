@@ -32,6 +32,13 @@ const Residential = () => {
         }
     },[location])
 
+    const tabs = [
+        { id: "mortgages", label: "Mortgages" },
+        { id: "reMortgages", label: "Re-Mortgages" },
+        { id: "firstTimeBuyers", label: "First Time Buyers" },
+        { id: "buyToLetMortgages", label: "Buy-to-let Mortgages" }
+    ];
+
     const residentialType: Record<string, MortgageCategory> = {
         mortgages: {
             name: 'Mortgages',
@@ -195,33 +202,19 @@ const Residential = () => {
             <div className="px-4 md:px-10 lg:px-20">
             <div className="w-full bg-[#F5F5F7]">
                 {/* Tabs */}
-                <div className="flex items-center p-2 mb-6 w-full overflow-auto mt-10 ">
-                    <button 
-                        className={`text-gray-500 hover:text-primary-400 px-2 md:px-6 py-2  rounded font-semibold  text-xs md:text-xl ${activeTab === 'mortgages' ? 'text-primary-400 bg-white  ' : ''}`}
-                        onClick={() => setActiveTab('mortgages')}
-                    >
-                        Mortgages
-                    </button>
-                    <button
-                        className={`text-gray-500 hover:text-primary-400 px-2 md:px-6 py-2  rounded font-semibold text-xs md:text-xl ${activeTab === 'reMortgages' ? 'text-primary-400  bg-white ' : ''}`}
-                        onClick={() => setActiveTab('reMortgages')}
-                    >
-                        Re-Mortgages
-                    </button>
-                    <button
-                        className={`text-gray-500 hover:text-primary-400 px-2 md:px-6 py-2  rounded font-semibold text-xs md:text-xl ${activeTab === 'firstTimeBuyers' ? 'text-primary-400  bg-white ' : ''}`}
-                        onClick={() => setActiveTab('firstTimeBuyers')}
-                    >
-                        First Time Buyers
-                    </button>
-                    <button
-                        className={`text-gray-500 hover:text-primary-400 px-2 md:px-6 py-2  rounded font-semibold text-xs md:text-xl ${activeTab === 'buyToLetMortgages' ? 'text-primary-400  bg-white ' : ''}`}
-                        onClick={() => setActiveTab('buyToLetMortgages')}
-                    >
-                        Buy-to-let Mortgages
-                    </button>
+                <div className="flex items-center p-2  w-full lg:w-3/4 overflow-auto mt-10">
+                    {tabs.map((tab) => (
+                        <button
+                            key={tab.id}
+                            className={`text-gray-500 hover:text-primary-400 px-2 md:px-6 py-2 rounded font-semibold text-xs md:text-xl ${
+                                activeTab === tab.id ? "text-primary-400 bg-white" : ""
+                            }`}
+                            onClick={() => setActiveTab(tab.id)}
+                        >
+                            {tab.label}
+                        </button>
+                    ))}
                 </div>
-
             </div>
             </div>
             <div className='w-full  px-4 md:px-10 lg:px-20'>
@@ -319,7 +312,7 @@ const Residential = () => {
                             {/* Right Section */}
                             <div className="lg:w-[50%] flex items-center justify-center">
                                 <button
-                                    className="app-secondary-button-fill h-12 w-fit !bg-white mt-12"
+                                    className="app-secondary-button-fill h-12 w-fit !bg-white hover:!bg-black mt-12"
                                     // className="mt-4 px-6 py-2 bg-white text-green-700 font-semibold  rounded font-semibold-lg shadow-lg hover:bg-gray-200"
                                 >
                                     Contact us

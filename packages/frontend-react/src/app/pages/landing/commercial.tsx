@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
@@ -24,14 +23,20 @@ const Commercial = () => {
     const [activeTab, setActiveTab] = useState<any>('mortgages');
     const [activeIndex, setActiveIndex] = useState(null);
 
-    useEffect(()=>{
+    useEffect(() => {
         const params = new URLSearchParams(location.search);
-        const tabFromURL = params.get("tab");
+        const tabFromURL = params.get('tab');
 
-        if(tabFromURL) {
-            setActiveTab(tabFromURL)
+        if (tabFromURL) {
+            setActiveTab(tabFromURL);
         }
-    }, [location])
+    }, [location]);
+
+    const tabs = [
+        { id: 'mortgages', label: 'Mortgages' },
+        { id: 'reMortgages', label: 'Re-Mortgages' },
+        { id: 'businessLoans', label: 'Business Loans' },
+    ];
 
     const commercialType: Record<string, MortgageCategory> = {
         mortgages: {
@@ -94,14 +99,12 @@ const Commercial = () => {
             image1: 'images/commercial_1.svg',
             image2: 'images/commercial_2.svg',
         },
-        
     };
 
     const faqs = [
         {
-            question:
-                'What is a commercial mortgage?',
-            answer: "A commercial mortgage is a loan specifically designed for businesses to purchase, refinance, or invest in commercial property. These properties can include office buildings, retail spaces, industrial units, and more. Unlike residential mortgages, commercial mortgages are tailored to the needs of businesses and typically involve more complex application processes and higher deposits.",
+            question: 'What is a commercial mortgage?',
+            answer: 'A commercial mortgage is a loan specifically designed for businesses to purchase, refinance, or invest in commercial property. These properties can include office buildings, retail spaces, industrial units, and more. Unlike residential mortgages, commercial mortgages are tailored to the needs of businesses and typically involve more complex application processes and higher deposits.',
         },
         {
             question: 'How much deposit is required for a commercial mortgage?',
@@ -116,7 +119,8 @@ const Commercial = () => {
             answer: 'Answer for AIP question.',
         },
         {
-            question: 'What documents are required to apply for a commercial mortgage?',
+            question:
+                'What documents are required to apply for a commercial mortgage?',
             answer: 'Answer for mortgage process time question.',
         },
     ];
@@ -156,7 +160,7 @@ const Commercial = () => {
                                 |
                             </p>
                             <p className="text-base md:text-xl text-white font-medium">
-                            {commercialType?.[activeTab]?.name}
+                                {commercialType?.[activeTab]?.name}
                             </p>
                         </div>
                         <motion.p
@@ -168,37 +172,39 @@ const Commercial = () => {
                             Commercial {commercialType?.[activeTab]?.name}
                         </motion.p>
 
-                        <a href='/contact' className="app-secondary-button-fill h-12 w-fit">
+                        <a
+                            href="/contact"
+                            className="app-secondary-button-fill h-12 w-fit"
+                        >
                             Contact Us
                         </a>
                     </div>
                 </div>
             </div>
-            <div className="px-4 md:px-10 lg:px-20 pt-10 lg:pt-20">
-                {/* Tabs */}
-                <div className="flex flex-row md:flex-row justify-around border-b border-[#9E9E9E] mb-6 w-full overflow-auto lg:pe-96">
-                    <button
-                        className={`text-gray-500 hover:text-primary-400 p-2 text-xs md:text-2xl ${activeTab === 'mortgages' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
-                        onClick={() => setActiveTab('mortgages')}
-                    >
-                        Mortgages
-                    </button>
-                    <button
-                        className={`text-gray-500 hover:text-primary-400 p-2 text-xs md:text-2xl ${activeTab === 'reMortgages' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
-                        onClick={() => setActiveTab('reMortgages')}
-                    >
-                        Re-Mortgages
-                    </button>
-                    <button
-                        className={`text-gray-500 hover:text-primary-400 p-2 text-xs md:text-2xl ${activeTab === 'businessLoans' ? 'text-primary-400 border-primary-400 border-b-2' : ''}`}
-                        onClick={() => setActiveTab('businessLoans')}
-                    >
-                        Business Loans
-                    </button>
+            {/* Tabs */}
+            <div className="px-4 md:px-10 lg:px-20">
+                <div className="w-full bg-[#F5F5F7]">
+                    {/* Tabs */}
+                    <div className="flex flex-row justify-between w-full lg:w-2/4 overflow-auto mt-10 p-2">
+                        {tabs.map((tab) => (
+                            <button
+                                key={tab.id}
+                                className={`text-gray-500 hover:text-primary-400 px-2 md:px-6 py-2 rounded font-semibold text-xs md:text-xl ${
+                                    activeTab === tab.id
+                                        ? 'text-primary-400 bg-white'
+                                        : ''
+                                }`}
+                                onClick={() => setActiveTab(tab.id)}
+                            >
+                                {tab.label}
+                            </button>
+                        ))}
+                    </div>
                 </div>
-
+            </div>
+            <div className="px-4 md:px-10 lg:px-20 pt-10 lg:pt-10">
                 {/* Content Section */}
-                <div className="container py-12 grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div className="container  grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <div className="pr-12">
                         <h2 className="text-4xl font-medium mb-4">
                             Commercial {commercialType?.[activeTab]?.name}
@@ -287,7 +293,7 @@ const Commercial = () => {
                             {/* Right Section */}
                             <div className="lg:w-[50%] flex items-center justify-center">
                                 <button
-                                    className="app-secondary-button-fill h-12 w-fit !bg-white mt-12"
+                                    className="app-secondary-button-fill h-12 w-fit !bg-white hover:!bg-black mt-12"
                                     // className="mt-4 px-6 py-2 bg-white text-green-700 font-semibold rounded-lg shadow-lg hover:bg-gray-200"
                                 >
                                     Contact us
@@ -346,18 +352,22 @@ const Commercial = () => {
                     ))}
                 </div>
             </div>
-            <div className='w-full bg-[#DDFA88] py-5 px-3 md:px-10 lg:px-20 h-auto md:h-40 md:flex justify-between items-center mb-20'>
-                <h1 className='text-3xl lg:text-5xl text-[#202124]'>Contact with us for <br /> 
-                any advice</h1>
-                <div className='lg:pe-10 mt-5 md:mt-0'>
-                    <h1 className='text-2xl lg:text-5xl md:mb-2 text-[#00482F]'>0190 8046 306</h1>
-                    <p className='text-lg lg:text-2xl text-[#202124]'>Need help? Call us now</p>
+            <div className="w-full bg-[#DDFA88] py-5 px-3 md:px-10 lg:px-20 h-auto md:h-40 md:flex justify-between items-center mb-20">
+                <h1 className="text-3xl lg:text-5xl text-[#202124]">
+                    Contact with us for <br />
+                    any advice
+                </h1>
+                <div className="lg:pe-10 mt-5 md:mt-0">
+                    <h1 className="text-2xl lg:text-5xl md:mb-2 text-[#00482F]">
+                        0190 8046 306
+                    </h1>
+                    <p className="text-lg lg:text-2xl text-[#202124]">
+                        Need help? Call us now
+                    </p>
                 </div>
             </div>
         </div>
     );
 };
 
-
 export default Commercial;
-

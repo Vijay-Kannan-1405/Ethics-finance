@@ -8,7 +8,6 @@ const Header = () => {
     const [openDropdown, setOpenDropdown] = useState<string | null>(null);
     const location = useLocation();
 
-    
 
     const modules = [
         { name: 'Home', id: 'home', path: '/home' },
@@ -93,22 +92,22 @@ const Header = () => {
                 },
                 {
                     name: 'Income & Accident Protection',
-                    path: `/protections?tab=contentsInsurance`,
+                    path: `/protections?tab=incomeandaccidentprotection`,
                     image: 'images/residential_dropdown1.svg',
                 },
                 {
                     name: 'LandLord Insurance',
-                    path: `/protections?tab=contentsInsurance`,
+                    path: `/protections?tab=landlordinsurance`,
                     image: 'images/residential_dropdown2.svg',
                 },
                 {
                     name: 'Commercial Insurance',
-                    path: `/protections?tab=contentsInsurance`,
+                    path: `/protections?tab=commercialinsurance`,
                     image: 'images/residential_dropdown4.svg',
                 },
                 {
                     name: 'Private Medical Insurance',
-                    path: `/protections?tab=contentsInsurance`,
+                    path: `/protections?tab=privatemedicalinsurance`,
                     image: 'images/residential_dropdown3.svg',
                 },
             ],

@@ -326,7 +326,7 @@ const ProductTransfer = () => {
                             {/* Right Section */}
                             <div className="lg:w-[50%] flex items-center justify-center">
                                 <button
-                                    className="app-secondary-button-fill h-12 w-fit !bg-white mt-12"
+                                    className="app-secondary-button-fill h-12 w-fit !bg-white hover:!bg-black mt-12"
                                     // className="mt-4 px-6 py-2 bg-white text-green-700 font-semibold rounded-lg shadow-lg hover:bg-gray-200"
                                 >
                                     Contact us
