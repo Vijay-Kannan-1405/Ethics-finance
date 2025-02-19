@@ -225,12 +225,12 @@ const Commercial = () => {
                     </div>
                 </div>
             </div>
-            <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-8 bg-primary-300">
+            <div className="ccontainer min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+                <div className="p-8 bg-primary-300 lg:h-64 ">
                     <img
                         src={commercialType?.[activeTab]?.card1Image}
                         alt="House in hands"
-                        className="mt-6 mb-12"
+                        className="mt-2 mb-8"
                     />
                     <p className="text-2xl font-medium">
                         <span className="text-primary-400">
@@ -240,11 +240,11 @@ const Commercial = () => {
                     </p>
                 </div>
 
-                <div className="p-8 bg-primary-300">
+                <div className="p-8 bg-primary-300 lg:h-64 ">
                     <img
                         src={commercialType?.[activeTab]?.card2Image}
                         alt="House in hands"
-                        className="mt-6 mb-12"
+                        className="mt-2 mb-8"
                     />
                     <p className="text-2xl font-medium">
                         <span className="text-primary-400">
@@ -292,12 +292,12 @@ const Commercial = () => {
 
                             {/* Right Section */}
                             <div className="lg:w-[50%] flex items-center justify-center">
-                                <button
+                                <a href='/contact'
                                     className="app-secondary-button-fill h-12 w-fit !bg-white hover:!bg-black mt-12"
                                     // className="mt-4 px-6 py-2 bg-white text-green-700 font-semibold rounded-lg shadow-lg hover:bg-gray-200"
                                 >
                                     Contact us
-                                </button>
+                                </a>
                             </div>
                         </div>
                     </div>

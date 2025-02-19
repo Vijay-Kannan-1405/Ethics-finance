@@ -8,7 +8,6 @@ const Header = () => {
     const [openDropdown, setOpenDropdown] = useState<string | null>(null);
     const location = useLocation();
 
-
     const modules = [
         { name: 'Home', id: 'home', path: '/home' },
         {

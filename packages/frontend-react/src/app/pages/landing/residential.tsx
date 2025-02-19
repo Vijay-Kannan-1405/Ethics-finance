@@ -242,7 +242,7 @@ const Residential = () => {
             </div>
 
             <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
-                <div className="p-8 bg-primary-300 lg:h-60 ">
+                <div className="p-8 bg-primary-300 lg:h-64 ">
                     <img
                         src={residentialType?.[activeTab]?.card1Image}
                         alt="House in hands"
@@ -256,7 +256,7 @@ const Residential = () => {
                     </p>
                 </div>
 
-                <div className="p-8 bg-primary-300 lg:h-60">
+                <div className="p-8 bg-primary-300 lg:h-64">
                     <img
                         src={residentialType?.[activeTab]?.card2Image}
                         alt="House in hands"
@@ -311,12 +311,12 @@ const Residential = () => {
 
                             {/* Right Section */}
                             <div className="lg:w-[50%] flex items-center justify-center">
-                                <button
+                                <a href='/contact'
                                     className="app-secondary-button-fill h-12 w-fit !bg-white hover:!bg-black mt-12"
                                     // className="mt-4 px-6 py-2 bg-white text-green-700 font-semibold  rounded font-semibold-lg shadow-lg hover:bg-gray-200"
                                 >
                                     Contact us
-                                </button>
+                                </a>
                             </div>
                         </div>
                     </div>

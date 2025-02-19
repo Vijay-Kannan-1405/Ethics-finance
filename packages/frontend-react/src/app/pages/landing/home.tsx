@@ -20,28 +20,28 @@ const Home = () => {
             {
                 title: 'Mortgage',
                 description:
-                    'Embark on your journey to homeownership with our tailored mortgage solutions.',
+                    'Embark on your journey to homeownership with our tailored mortgage solutions. Our expert advisors guide you through the process, ensuring competitive rates and a seamless experience. Trust us to make your dream home a reality.',
                 image: '/images/mortgage_home.svg',
                 path: 'residential',
             },
             {
                 title: 'Re-mortgage',
                 description:
-                    'Unlock the potential of your property with our re-mortgage expertise.',
+                    'Unlock the potential of your property with our re-mortgage expertise. Our dedicated team tailors solutions to suit your changing needs, offering competitive rates and flexible terms. Trust us to navigate your re-mortgage journey with ease.',
                 image: '/images/re_mortgage_home.svg',
                 path: 'residential',
             },
             {
                 title: 'First-time buyers',
                 description:
-                    'Our first-time buyer service offers expert guidance and competitive rates to make your dream...',
+                    'Our first-time buyer service offers expert guidance and competitive rates to make your dream home a reality. Trust us to navigate the process smoothly and support you every step of the way.',
                 image: '/images/first_time_buyers_home.svg',
                 path: 'residential',
             },
             {
                 title: 'Buy-to-let mortgage',
                 description:
-                    'EthicsFinance Ltd offers specialized buy-to-let mortgage services tailored for property investors.',
+                    'EthicsFinance Ltd offers specialised buy-to-let mortgage services tailored for property investors. Our service includes competitive interest rates, flexible repayment options, and expert advice to help you maximise rental income.',
                 image: '/images/buy_to_let_home.svg',
                 path: 'residential',
             },
@@ -73,7 +73,7 @@ const Home = () => {
             {
                 title: 'Life Insurance',
                 description:
-                    'EthicsFinance Ltd offers specialized buy-to-let mortgage services tailored for property investors.',
+                    'We offer comprehensive life insurance services designed to provide financial security and peace of mind. Our policies ensure your loved ones are protected with flexible coverage options tailored to meet your individual needs. We help you safeguard your future and secure the financial well-being of those who matter most.',
                 image: '/images/mortgage_home.svg',
                 path: 'protections',
             },
@@ -100,36 +100,36 @@ const Home = () => {
                 path: 'protections',
             },
             {
-                title: 'Contents Insurance',
+                title: 'Income & Accident Protection',
                 description:
-                    "Protect your home’s interior with EthicsFinance Ltd's comprehensive Building Contents Insurance. Our service covers loss or damage to your belongings caused by theft, fire, water damage, and natural disasters. With flexible coverage options and personalized plans, we ensure that your valuables are safeguarded against unexpected events. Trust EthicsFinance Ltd to provide peace of mind and financial security for your home’s contents.",
+                    "Secure your financial future with EthicsFinance Ltd's Income & Accident Protection service. Our comprehensive coverage ensures peace of mind by providing financial stability in the event of unexpected accidents or income loss. Enjoy benefits such as income replacement, medical expense coverage, and support for rehabilitation. With EthicsFinance Ltd, you can focus on recovery while we handle the rest. Trust us to protect your most valuable asset—your livelihood.",
                 image: '/images/buy_to_let_home.svg',
                 path: 'protections',
             },
             {
-                title: 'Residential Building Insurance',
+                title: 'Landlord Insurance',
                 description:
-                    'Protect your home with comprehensive Residential Building Insurance from EthicsFinance Ltd. Our service offers robust coverage against a variety of risks including fire, theft, natural disasters, and accidental damage. Benefit from quick claims processing, expert support, and peace of mind knowing your home is safeguarded by a trusted provider. Secure your investment with EthicsFinance Ltd’s Residential Building Insurance today.',
+                    "Protect your rental property investment with EthicsFinance Ltd's comprehensive Landlord Insurance. Our service covers property damage, liability protection, loss of rental income, and more. With tailored policies to suit your needs, rest assured that your property is safeguarded against unforeseen events. Trust EthicsFinance Ltd to provide you with reliable, top-tier insurance solutions for your peace of mind.",
                 image: '/images/first_time_buyers_home.svg',
                 path: 'protections',
             },
             {
-                title: 'Critical Illness Cover',
+                title: 'Commercial Insurance',
                 description:
-                'We offer comprehensive Critical Illness Cover designed to provide financial security during challenging times. Our service covers a wide range of serious illnesses, ensuring that policyholders receive a lump sum payment to help with medical expenses, recovery costs, and maintaining their lifestyle. With a focus on ethical principles and customer care.',
+                    "At EthicsFinance Ltd, we offer comprehensive commercial insurance solutions tailored to protect your business against a wide range of risks. Our services include property insurance, liability coverage, workers' compensation, and specialized industry-specific policies. With a commitment to ethical practices and client-focused service, we ensure that your business has the protection it needs to thrive.",
                 image: '/images/re_mortgage_home.svg',
                 path: 'protections',
             },
             {
-                title: 'Life Insurance',
+                title: 'Private Medical Insurance',
                 description:
-                    'EthicsFinance Ltd offers specialized buy-to-let mortgage services tailored for property investors.',
+                    'We offers comprehensive Private Medical Insurance designed to provide you with the best healthcare services when you need them most. Our insurance plans ensure quick access to high-quality medical care, specialist consultations, and private hospitals. Tailored to meet your unique needs, our coverage includes a wide range of treatments and services, from routine check-ups to advanced surgical procedures.',
                 image: '/images/mortgage_home.svg',
                 path: 'protections',
             },
         ],
     };
-    
+
     const textVariants = {
         hidden: { opacity: 0, x: -2000 },
         visible: (i: any) => ({
@@ -163,29 +163,24 @@ const Home = () => {
 
     const nextSlide = () => {
         if (startIndex + visibleItems < services[selectedCategory].length) {
-            if(window.innerWidth >= 1024){
-            setStartIndex(startIndex + 4);
-            }
-            else if (window.innerWidth >= 768){
-                setStartIndex(startIndex + 2)
-            }
-            else {
-                setStartIndex(startIndex + 1)
+            if (window.innerWidth >= 1024) {
+                setStartIndex(startIndex + 4);
+            } else if (window.innerWidth >= 768) {
+                setStartIndex(startIndex + 2);
+            } else {
+                setStartIndex(startIndex + 1);
             }
         }
-            
-        }
+    };
 
     const prevSlide = () => {
-        if(window.innerWidth >= 1024){
+        if (window.innerWidth >= 1024) {
             setStartIndex(startIndex - 4);
-            }
-            else if (window.innerWidth >= 768){
-                setStartIndex(startIndex - 2)
-            }
-            else {
-                setStartIndex(startIndex - 1)
-            }
+        } else if (window.innerWidth >= 768) {
+            setStartIndex(startIndex - 2);
+        } else {
+            setStartIndex(startIndex - 1);
+        }
     };
 
     return (
@@ -368,7 +363,7 @@ const Home = () => {
                 <h1 className="text-[48px] font-medium mb-6">Our Service</h1>
 
                 {/* Tabs */}
-                <div className="flex flex-row md:flex-row md:gap-10 bg-[#F5F5F7] rounded mb-6 w-full p-2 md:w-[600px] md:me-10 md:overflow-auto">
+                <div className="flex flex-row md:flex-row md:gap-10 bg-primary-300 rounded mb-6 w-full p-1 md:w-[600px] md:me-10 md:overflow-auto">
                     {(
                         [
                             'Residential',
@@ -381,7 +376,7 @@ const Home = () => {
                             onClick={() => setSelectedCategory(category)}
                             className={`px-4 py-2 text-sm md:text-2xl rounded ${
                                 selectedCategory === category
-                                    ? 'text-primary-400 bg-white'
+                                    ? 'text-black bg-white'
                                     : 'text-gray-500 hover:text-primary-400'
                             }`}
                         >
@@ -400,7 +395,10 @@ const Home = () => {
                             visibility: startIndex === 0 ? 'hidden' : 'visible',
                         }}
                     >
-                        <TiMediaPlayReverse size={28} className='text-primary-400'  />
+                        <TiMediaPlayReverse
+                            size={28}
+                            className="text-primary-400"
+                        />
                     </button>
                     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-12 mb-10 justify-around w-full">
                         {services[selectedCategory]
@@ -449,7 +447,7 @@ const Home = () => {
                                     : 'visible',
                         }}
                     >
-                        <TiMediaPlay size={28} className='text-primary-400' />
+                        <TiMediaPlay size={28} className="text-primary-400" />
                     </button>
                 </div>
             </div>
