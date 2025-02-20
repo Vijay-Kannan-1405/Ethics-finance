@@ -104,6 +104,7 @@ CREATE TABLE
         `isDeleted` TINYINT (1) NOT NULL DEFAULT 0,
         `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
         `updatedAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        UNIQUE (`userId`, `serviceName`),
         FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
     );
 
@@ -167,7 +168,7 @@ CREATE TABLE
 CREATE TABLE
     `messages` (
         `id` INT AUTO_INCREMENT PRIMARY KEY,
-        `conversationId` CHAR(40) NOT NULL,
+        `conversationId` CHAR(100) NOT NULL,
         `senderId` CHAR(40) NOT NULL,
         `receiverId` CHAR(40) NOT NULL,
         `encryptedData` TEXT DEFAULT NULL,
@@ -213,6 +214,7 @@ CREATE TABLE
         `years` INT(11) NOT NULL,
         `months` TINYINT NOT NULL,
         `renewalDate` DATE NOT NULL,
+        `issuedDate` DATE DEFAULT NULL,
         `isDeleted` TINYINT (1) NOT NULL DEFAULT 0,
         `createdAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         `updatedAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,

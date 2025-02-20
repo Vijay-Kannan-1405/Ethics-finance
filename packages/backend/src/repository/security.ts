@@ -21,8 +21,8 @@ export const addKeyPairRepo = async ({
 };
 
 export const getKeysRepo = async (clientId: string) => {
-    const query = `SELECT * FROM keyPair WHERE clientId = ?`;
-    const queryResponse = await executeKeysQuery(query, [clientId]);
+    const query = `SELECT * FROM keyPair WHERE clientId = ? OR userId = ?`;
+    const queryResponse = await executeKeysQuery(query, [clientId, clientId]);
 
     return queryResponse[0];
 };

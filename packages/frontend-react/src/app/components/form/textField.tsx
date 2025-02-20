@@ -5,6 +5,8 @@ import {
     FormEvent,
     useMemo,
     useState,
+    useRef,
+    useEffect,
 } from 'react';
 
 //
@@ -71,6 +73,7 @@ export const TextField = ({
     );
     const [showMenu, setShowMenu] = useState(false);
     const [otp, setOTP] = useState<string[]>([]);
+    const menuRef = useRef<HTMLUListElement>(null);
 
     //
     const filterOptions = useMemo(
@@ -239,6 +242,24 @@ export const TextField = ({
         if (['date', 'datetime-local', 'time'].includes(type)) setShow(true);
     };
 
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (
+                showMenu &&
+                menuRef.current &&
+                event.target &&
+                !menuRef.current?.contains(event.target as Node)
+            )
+                setShowMenu(false);
+        };
+
+        if (showMenu)
+            document.addEventListener('mousedown', handleClickOutside);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, [showMenu]);
+
     return (
         <div className={`w-full ${className}`}>
             {label && (
@@ -387,6 +408,7 @@ export const TextField = ({
                     {endIcon}
                     {['autocomplete', 'select'].includes(type) && showMenu && (
                         <ul
+                            ref={menuRef}
                             data-testid={`${name}-menu`}
                             className="absolute bg-white dark:bg-black border shadow-[0_0_5px_#00000050] dark:shadow-[#ffffff50] rounded-lg w-full max-h-32 h-fit overflow-auto z-10 top-[100%] max-md:fixed max-md:left-[50%] max-md:top-[50%] max-md:-translate-x-[50%] max-md:-translate-y-[50%] max-md:max-w-sm max-sm:w-[90%]"
                         >

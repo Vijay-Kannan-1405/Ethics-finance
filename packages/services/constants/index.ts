@@ -22,3 +22,5 @@ export const docTypes = {
     offerIssue: `Offer Issue Certificate`,
     other: `Other Document`,
 };
+
+export const countryCode = '+44';

@@ -22,6 +22,7 @@ import {
 } from 'services/repository/address';
 import { IFormField } from 'src/app/components/form/form.types';
 import { FormBuilder } from 'src/app/components/form/main';
+import { countryCode } from 'services/constants';
 
 //
 export default () => {
@@ -107,6 +108,9 @@ export default () => {
                             required: true,
                             value: data?.phoneNumber || '',
                             requiredLabel: 'Please enter your phone number',
+                            startIcon: (
+                                <p className="pl-4 whitespace-nowrap">🇬🇧 +44</p>
+                            ),
                             validations: [
                                 {
                                     type: 'regex',
@@ -117,7 +121,7 @@ export default () => {
                                     type: 'function',
                                     validate: (payload) =>
                                         checkSource({
-                                            phoneNumber: payload.phoneNumber,
+                                            phoneNumber: `${countryCode}${payload.phoneNumber}`,
                                         }),
                                 },
                             ],
@@ -154,7 +158,7 @@ export default () => {
                                     type: 'function',
                                     validate: (payload) =>
                                         verifySourceOTP({
-                                            source: data.phoneNumber,
+                                            source: `${countryCode}${data.phoneNumber}`,
                                             otp: payload.phoneOTP,
                                         }),
                                 },
@@ -282,7 +286,7 @@ export default () => {
                 lastName: data.lastName,
                 dob: data.dob,
                 email: data.email,
-                phoneNumber: data.phoneNumber,
+                phoneNumber: `${countryCode}${data.phoneNumber}`,
                 emailOTP: data.emailOTP,
                 phoneOTP: data.phoneOTP,
                 doorNo: data.doorNo,
@@ -306,7 +310,7 @@ export default () => {
             if (!otpSent) {
                 await requestOTP({
                     email: payload.email,
-                    phoneNumber: payload.phoneNumber,
+                    phoneNumber: `${countryCode}${payload.phoneNumber}`,
                 });
                 setOTPSent(true);
             }

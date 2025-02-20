@@ -32,12 +32,35 @@ export const updateUserDetail = (
         payload
     );
 
+export const updateServices = (payload: {
+    clientId: string;
+    gasExp: string;
+    buildingInsuranceExp: string;
+    eCertificateExp: string;
+    epcExp: string;
+}) =>
+    Request(
+        {
+            method: 'put',
+            url: 'v1/management/service-update',
+        },
+        payload
+    ).then((res) => {
+        window.showToast({
+            type: res.error ? 'error' : 'success',
+            message: res.message,
+        });
+        return res;
+    });
+
 export const updateUserDocument = (payload: {
     clientId: string;
     docId?: string;
     docType: string;
     url: string;
     mortgageId?: string;
+    renewalDate?: string;
+    issuedDate?: string;
 }) =>
     Request(
         {
@@ -118,7 +141,7 @@ export const getMortgageList = (
     Request(
         {
             method: 'post',
-            url: `/v1/management/mortgages?filter=${filter}`,
+            url: `/v1/management/mortgages?${filter}`,
         },
         { clientId }
     ).then((res) => res.data);
@@ -141,6 +164,7 @@ export const getMortgageDetail = (mortgageId: string): Promise<ILargeRecord> =>
 //
 export interface IUserDetail {
     userId: string;
+    addressId: string;
     userIdVisible: string;
     name: string;
     email: string;
@@ -155,8 +179,11 @@ export interface IUserDetail {
     state: string;
     country: string;
     zipCode: string;
+    latitude: number;
+    longitude: number;
     idVerified: string;
     docStatus: string;
+    publicKey: string;
     services: Iservice[];
     documents: IUserDoc[];
 }

@@ -41,6 +41,7 @@ import { sendOTP } from '../../src/libraries/otp';
 
 //
 import messages from '../utils/messages';
+import { getKeyPairService } from './security';
 
 //
 export const checkSourceService: IService<string> = async (data) => {
@@ -157,6 +158,8 @@ export const createUserService: IService<string> = async (data) => {
             subject: `Welcome to ${process.env.APP_NAME}`,
         }
     );
+
+    await getKeyPairService({ userId });
 
     return messages.responses.userCreated;
 };
@@ -504,6 +507,8 @@ export const updateAddressService: IService<string> = async (data) => {
         state: data.state,
         country: data.country,
         zipCode: data.zipCode,
+        latitude: data.latitude,
+        longitude: data.longitude,
     });
 
     if (!result) throw createError(400, messages.responses.addressUpdateFailed);
@@ -537,30 +542,18 @@ export const updateDocumentService: IService<string> = async (data) => {
 export const getMessagesService: IService<any> = async (data) => {
     const result = await getMessagesRepo(data.userId);
 
-    const groupedMessages: Record<string, any[]> = {};
-
-    result.forEach((message: any) => {
-        const otherUserId =
-            message.senderId === data.userId
-                ? message.receiverId
-                : message.senderId;
-
-        if (!groupedMessages[otherUserId]) {
-            groupedMessages[otherUserId] = [];
+    const formatMessages: any = {};
+    for (const user of result) {
+        if (user.messages) {
+            user.messages =
+                typeof user.messages == 'string'
+                    ? JSON.parse(user.messages)
+                    : user.messages;
         }
+        formatMessages[user.receiverId] = user;
+    }
 
-        groupedMessages[otherUserId].push({
-            conversationId: message.conversationId,
-            encryptedData: message.encryptedData,
-            iv: message.iv,
-            receiverSymmetricKey: message.receiverSymmetricKey,
-            senderSymmetricKey: message.senderSymmetricKey,
-            isRead: message.isRead,
-            createdAt: message.createdAt,
-        });
-    });
-
-    return groupedMessages;
+    return formatMessages;
 };
 
 // Utils

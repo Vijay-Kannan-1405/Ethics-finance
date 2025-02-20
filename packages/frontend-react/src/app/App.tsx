@@ -7,7 +7,7 @@ import { ErrorBoundaryProvider } from 'src/providers/errorBoundary';
 import { UserProvider } from 'src/providers/userContext';
 import { ToastProvider } from 'src/providers/toast';
 import RouteMain from 'src/app/router';
-import { SocketProvider } from 'src/providers/socketProvider';
+import { SocketProvider } from 'src/providers/socketContext';
 
 //
 function App() {

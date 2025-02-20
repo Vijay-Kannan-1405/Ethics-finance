@@ -1,5 +1,11 @@
 import { faker } from '@faker-js/faker';
 
+const generateUKPhoneNumber = (): string => {
+    const prefix = '07'; // UK mobile numbers start with 07
+    const randomDigits = Math.floor(100000000 + Math.random() * 900000000); // Generate 9 random digits
+    return prefix + randomDigits.toString(); // Combine prefix with random 9 digits
+};
+
 export const generateUserDetails = () => {
     const firstName = faker.person.firstName();
     const lastName = faker.person.lastName();
@@ -8,7 +14,7 @@ export const generateUserDetails = () => {
         .toISOString()
         .split('T')[0]; // Format as YYYY-MM-DD
     const email = faker.internet.email({ firstName, lastName });
-    const phoneNumber = faker.phone.number({ style: 'international' });
+    const phoneNumber = generateUKPhoneNumber();
 
     const postCode = 'mk109fa';
     const doorNo = faker.location.buildingNumber();

@@ -48,9 +48,11 @@ export const getUserListRepo = async ({
                 WHEN COUNT(CASE WHEN ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') AND ud.status = 'approved' THEN 1 END) > 0
                 THEN 'underReview'
                 ELSE 'pending'
-            END AS docStatus
+            END AS docStatus,
+            k.publicKey
         FROM users AS u
         LEFT JOIN users_document AS ud ON u.userId = ud.userId AND ud.isDeleted = 0
+        LEFT JOIN ${process.env.KEY_DATABASE_NAME}.keyPair AS k ON k.userId = u.userId
         WHERE u.role = ?`;
 
     const queryParams = [role];
@@ -113,12 +115,15 @@ export const getUserDetailRepo = async (userId: string) => {
     u.createdBy, 
     u.createdAt, 
     u.updatedAt, 
+    a.addressId,
     a.doorNo, 
     a.street, 
     a.city, 
     a.state, 
     a.country, 
     a.zipCode,
+    a.latitude,
+    a.longitude,
 
     -- Service Expiry JSON
     COALESCE((
@@ -259,7 +264,7 @@ export const updateDocumentRepo = async (
         mortgageId?: string;
     }
 ) => {
-    const query = `INSERT INTO users_document (docId, userId, uploadedBy, docType, url, mortgageId) VALUES (?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE url = VALUES(url)`;
+    const query = `INSERT INTO users_document (docId, userId, uploadedBy, docType, url, mortgageId) VALUES (?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE url = VALUES(url), status='pending'`;
 
     const queryResponse = await executeQuery(query, [
         docId,
@@ -358,11 +363,67 @@ export const createMortgageRepo = async ({
     return queryResponse;
 };
 
-export const getMortgageListRepo = async ({ userId }: { userId: string }) => {
-    const query = `SELECT m.mortgageId, CONCAT('M', LPAD(m.id, GREATEST(3, LENGTH(m.id)), '0')) AS mortgageIdVisible, m.userId, m.type, m.propertyType, m.commercialType, m.bedRooms, m.propertyValue, m.amount, m.interest, m.provider, m.years, m.months, m.renewalDate, a.doorNo, a.street, a.city, a.state, a.country, a.zipCode FROM mortgages AS m LEFT JOIN addresses AS a ON a.addressId=m.addressId WHERE m.isDeleted=0 AND m.userId=?`;
+export const getMortgageListRepo = async ({
+    userId,
+    filter,
+}: {
+    userId: string;
+    filter?: string; // Optional filter parameter
+}) => {
+    // Base query
+    let query = `
+        SELECT 
+            m.mortgageId, 
+            CONCAT('M', LPAD(m.id, GREATEST(3, LENGTH(m.id)), '0')) AS mortgageIdVisible, 
+            m.userId, 
+            m.type, 
+            m.propertyType, 
+            m.commercialType, 
+            m.bedRooms, 
+            m.propertyValue, 
+            m.amount, 
+            m.interest, 
+            m.provider, 
+            m.years, 
+            m.months, 
+            m.renewalDate, 
+            m.issuedDate,
+            a.doorNo, 
+            a.street, 
+            a.city, 
+            a.state, 
+            a.country, 
+            a.zipCode 
+        FROM mortgages AS m 
+        LEFT JOIN addresses AS a ON a.addressId = m.addressId 
+        WHERE m.isDeleted = 0 AND m.userId = ?`;
 
-    const queryResponse = await executeQuery(query, [userId]);
+    const queryParams = [userId];
 
+    if (filter) {
+        query += ` AND (
+            CONCAT('M', LPAD(m.id, GREATEST(3, LENGTH(m.id)), '0')) LIKE ? OR 
+            m.type LIKE ? OR 
+            m.propertyType LIKE ? OR 
+            m.commercialType LIKE ? OR 
+            m.propertyValue LIKE ? OR 
+            m.amount LIKE ? OR 
+            m.provider LIKE ?
+        )`;
+        const filterPattern = `%${filter}%`;
+        queryParams.push(
+            filterPattern,
+            filterPattern,
+            filterPattern,
+            filterPattern,
+            filterPattern,
+            filterPattern,
+            filterPattern
+        );
+    }
+
+    // Execute the query
+    const queryResponse = await executeQuery(query, queryParams);
     return queryResponse;
 };
 
@@ -376,4 +437,24 @@ export const getMortgageDetailRepo = async ({
     const queryResponse = await executeQuery(query, [mortgageId]);
 
     return queryResponse[0];
+};
+
+export const updateMortgageRepo = async ({
+    renewalDate,
+    issuedDate,
+    mortgageId,
+}: {
+    renewalDate: string;
+    issuedDate: string;
+    mortgageId: string;
+}) => {
+    const query = `UPDATE mortgages SET renewalDate=?, issuedDate=? WHERE mortgageId = ?`;
+
+    const queryResponse = await executeQuery(query, [
+        renewalDate,
+        issuedDate,
+        mortgageId,
+    ]);
+
+    return queryResponse?.affectedRows;
 };

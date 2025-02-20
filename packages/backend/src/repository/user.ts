@@ -284,11 +284,11 @@ export const hardDeleteAddressRepo = async (addressId: string) => {
 
 /** ADDRESS CRUD **/
 export const createUserBulkServiceRepo = async (data: string[][]) => {
-    const query = `INSERT INTO service_expiry (userId, serviceName, expiryAt) VALUES ?`;
+    const query = `INSERT INTO service_expiry (userId, serviceName, expiryAt) VALUES ? ON DUPLICATE KEY UPDATE expiryAt = VALUES(expiryAt)`;
 
     const queryResponse = await executeQuery(query, [data]);
 
-    return queryResponse;
+    return queryResponse?.affectedRows;
 };
 
 export const updateDocumentRepo = async (
@@ -370,11 +370,102 @@ export const updateConversationReadRepo = async ({
 };
 
 export const getMessagesRepo = async (userId: string) => {
-    const query = `SELECT conversationId, senderId, receiverId, encryptedData, iv, senderSymmetricKey, receiverSymmetricKey, isRead, createdAt FROM messages WHERE senderId = ? OR receiverId = ?`;
+    // Fetch the role of the current user
+    const roleQuery = `SELECT role FROM users WHERE userId = ?`;
+    const roleResponse = await executeQuery(roleQuery, [userId]);
+    const userRole = roleResponse.length > 0 ? roleResponse[0].role : '';
 
-    const queryResponse = await executeQuery(query, [userId, userId]);
+    let query = `
+        SELECT 
+            m.conversationId AS conversationId,
+            sender.userId AS senderId,
+            sender.name AS senderName,
+            sender.email AS senderEmail,
+            receiver.userId AS receiverId,
+            receiver.name AS receiverName,
+            receiver.email AS receiverEmail,
+            k.publicKey,
+            CASE 
+                WHEN COUNT(m.conversationId) = 0 THEN JSON_ARRAY()
+                ELSE JSON_ARRAYAGG(
+                    JSON_OBJECT(
+                        'encryptedData', m.encryptedData,
+                        'iv', m.iv,
+                        'symmetricKey', 
+                            CASE 
+                                WHEN m.senderId = ? THEN m.senderSymmetricKey
+                                ELSE m.receiverSymmetricKey 
+                            END,
+                        'isRead', m.isRead,
+                        'createdAt', m.createdAt
+                    )
+                )
+            END AS messages
+        FROM messages AS m
+        LEFT JOIN users AS sender ON sender.userId = m.senderId
+        LEFT JOIN users AS receiver ON receiver.userId = m.receiverId
+        LEFT JOIN ${process.env.KEY_DATABASE_NAME}.keyPair AS k ON k.userId = m.receiverId`;
 
-    return queryResponse;
+    const queryParams: any[] = [userId]; // For symmetricKey CASE
+
+    // Exclude current user from appearing as a standalone user entry, but include their messages
+    query += ` WHERE (m.senderId = ? OR m.receiverId = ?)`;
+    queryParams.push(userId, userId);
+
+    if (userRole !== 'admin') {
+        // For non-admins, additional restrictions based on role
+        query += ` AND (
+            sender.userId != ? AND (
+                receiver.createdBy = ? OR receiver.handlerId = ?
+            )
+            OR
+            receiver.userId != ? AND (
+                sender.createdBy = ? OR sender.handlerId = ?
+            )
+        )`;
+        queryParams.push(userId, userId, userId, userId, userId, userId);
+    }
+
+    query += `
+        GROUP BY m.conversationId, sender.userId, sender.name, sender.email, receiver.userId, receiver.name, receiver.email, k.publicKey
+        ORDER BY MAX(m.createdAt) DESC`;
+
+    const queryResponse = await executeQuery(query, queryParams);
+
+    // Fetch users with no messages (for non-admins, filter by createdBy or handlerId)
+    let noMessagesQuery = `
+        SELECT 
+            CONCAT(u.userId, '-', ?) AS conversationId,
+            u.userId AS senderId,
+            u.name AS senderName,
+            u.email AS senderEmail,
+            u.userId AS receiverId,
+            u.name AS receiverName,
+            u.email AS receiverEmail,
+            k.publicKey,
+            JSON_ARRAY() AS messages
+        FROM users AS u
+        LEFT JOIN ${process.env.KEY_DATABASE_NAME}.keyPair AS k ON k.userId = u.userId
+        WHERE u.userId != ?
+        AND NOT EXISTS (
+            SELECT 1 FROM messages AS m 
+            WHERE m.senderId = u.userId OR m.receiverId = u.userId
+        )`;
+
+    const noMessagesParams: any[] = [userId, userId];
+
+    if (userRole !== 'admin') {
+        noMessagesQuery += ` AND (u.createdBy = ? OR u.handlerId = ?)`;
+        noMessagesParams.push(userId, userId);
+    }
+
+    const noMessagesResponse = await executeQuery(
+        noMessagesQuery,
+        noMessagesParams
+    );
+
+    // Combine results (users with messages + users with no messages)
+    return [...queryResponse, ...noMessagesResponse];
 };
 
 //

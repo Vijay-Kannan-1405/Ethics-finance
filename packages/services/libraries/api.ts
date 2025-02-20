@@ -12,7 +12,10 @@ export const updatePublicKey = async () => {
         method: 'get',
         url: `v1/security/keyPair`,
     }).then((data) => {
-        if (data.publicKey) localStorage.setItem('publicKey', data.publicKey);
+        if (data.publicKey) {
+            localStorage.setItem('publicKey', data.publicKey);
+            localStorage.setItem('privateKey', data.privateKey);
+        }
         return data;
     });
 };

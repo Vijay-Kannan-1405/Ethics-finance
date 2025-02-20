@@ -159,6 +159,31 @@ export const updateUser = (payload: {
         return res;
     });
 
+export const updateAddress = (payload: {
+    addressId: string;
+    doorNo: string;
+    street: string;
+    city: string;
+    state: string;
+    zipCode: string;
+    country: string;
+    latitude: number;
+    longitude: number;
+}) =>
+    Request(
+        {
+            method: 'put',
+            url: 'v1/user/address/update',
+        },
+        payload
+    ).then((res) => {
+        window.showToast({
+            type: res.error ? 'error' : 'success',
+            message: res.message,
+        });
+        return res;
+    });
+
 export const updatePassword = (payload: {
     currentPassword: string;
     password: string;
@@ -216,8 +241,33 @@ export const uploadFile = async (file: File) => {
     });
 };
 
-export const getMessages = (): Promise<Record<string, ILargeRecord[]>> =>
+export const getMessages = (): Promise<Record<string, IAllMessages>> =>
     Request({
         method: 'get',
         url: `v1/user/get-messages`,
     }).then((res) => res?.data || []);
+
+export interface IAllMessages {
+    conversationId: string;
+    senderId: string;
+    senderName: string;
+    senderEmail: string;
+    receiverId: string;
+    receiverName: string;
+    receiverEmail: string;
+    publicKey: string;
+    messages: IMessage[];
+}
+
+export interface IMessage {
+    conversationId: string;
+    encryptedData: string;
+    iv: string;
+    symmetricKey: string;
+    isRead: number;
+    createdAt: string;
+    senderId: string;
+    receiverId: string;
+    message?: string;
+    files?: string[];
+}

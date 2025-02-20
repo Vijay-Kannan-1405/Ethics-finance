@@ -1,4 +1,5 @@
 import * as yup from 'yup';
+import { serviceValidation } from './user';
 
 //
 export const clientIdValidation = yup.object().shape({
@@ -32,6 +33,9 @@ export const updateUserValidation = yup
             ),
     })
     .concat(clientIdValidation);
+
+export const updateServiceValidation =
+    serviceValidation.concat(clientIdValidation);
 
 export const documentValidation = yup
     .object()

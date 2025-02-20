@@ -1,4 +1,4 @@
-import { useContext, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 //
@@ -12,6 +12,7 @@ export const Profile = () => {
     const user = useContext(UserContext);
     const [open, setOpen] = useState(false);
     const navigate = useNavigate();
+    const menuRef = useRef<HTMLDivElement>(null);
 
     const handleOpen = () => setOpen((prev) => !prev);
 
@@ -20,11 +21,28 @@ export const Profile = () => {
         user?.updateUser?.();
     };
 
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (
+                open &&
+                menuRef.current &&
+                event.target &&
+                !menuRef.current?.contains(event.target as Node)
+            )
+                setOpen(false);
+        };
+
+        if (open) document.addEventListener('mousedown', handleClickOutside);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, [open]);
+
     return (
         <div className="relative cursor-pointer">
             <Avatar name={user!.name!} onClick={handleOpen} />
             {open && (
-                <div className="app-menu mt-2 w-44" role="menu">
+                <div ref={menuRef} className="app-menu mt-2 w-44" role="menu">
                     <div
                         className="app-menu-item"
                         role="menuitem"
@@ -53,7 +71,7 @@ export const Profile = () => {
                     >
                         Change password
                     </div>
-                    <div
+                    {/* <div
                         className="app-menu-item"
                         role="menuitem"
                         onClick={() => {
@@ -66,7 +84,7 @@ export const Profile = () => {
                         }}
                     >
                         Settings
-                    </div>
+                    </div> */}
                     <div
                         className="app-menu-item !text-red-500"
                         role="menuitem"

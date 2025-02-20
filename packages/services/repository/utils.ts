@@ -1,5 +1,5 @@
-export const encrypt = async (data: ILargeRecord) => {
-    const publicKeyBase64 = localStorage.getItem('publicKey');
+export const encrypt = async (data: ILargeRecord, key?: string) => {
+    const publicKeyBase64 = key || localStorage.getItem('publicKey');
     if (publicKeyBase64) {
         const binaryString = atob(publicKeyBase64);
         const binaryData = Uint8Array.from(binaryString, (char) =>
@@ -98,4 +98,182 @@ export const byteFormat = (bytes: number, decimals: number) => {
 
 export const generateKey = () => {
     return Math.random().toString(36).substring(2, 12);
+};
+
+export const conversationIdGenerator = (ids: string[]) => {
+    return btoa(
+        ids
+            .join('')
+            .replaceAll('-', '')
+            .split('')
+            .sort((a, b) => a.localeCompare(b))
+            .join('')
+    );
+};
+
+export const encryptForBoth = async (
+    data: ILargeRecord,
+    senderPublicKeyBase64: string,
+    receiverPublicKeyBase64: string
+) => {
+    const senderPublicKey = await window.crypto.subtle.importKey(
+        'spki',
+        Uint8Array.from(atob(senderPublicKeyBase64), (char) =>
+            char.charCodeAt(0)
+        ),
+        { name: 'RSA-OAEP', hash: 'SHA-256' },
+        false,
+        ['encrypt']
+    );
+
+    const receiverPublicKey = await window.crypto.subtle.importKey(
+        'spki',
+        Uint8Array.from(atob(receiverPublicKeyBase64), (char) =>
+            char.charCodeAt(0)
+        ),
+        { name: 'RSA-OAEP', hash: 'SHA-256' },
+        false,
+        ['encrypt']
+    );
+
+    const symmetricKey = await window.crypto.subtle.generateKey(
+        { name: 'AES-GCM', length: 256 },
+        true,
+        ['encrypt', 'decrypt']
+    );
+
+    const symmetricKeyRaw = await window.crypto.subtle.exportKey(
+        'raw',
+        symmetricKey
+    );
+
+    const encryptedSenderSymmetricKey = await window.crypto.subtle.encrypt(
+        { name: 'RSA-OAEP' },
+        senderPublicKey,
+        symmetricKeyRaw
+    );
+
+    const encryptedReceiverSymmetricKey = await window.crypto.subtle.encrypt(
+        { name: 'RSA-OAEP' },
+        receiverPublicKey,
+        symmetricKeyRaw
+    );
+
+    const encoder = new TextEncoder();
+    const encodedData = encoder.encode(JSON.stringify(data));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const encryptedData = await window.crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv },
+        symmetricKey,
+        encodedData
+    );
+
+    const senderSymmetricKeyBase64 = btoa(
+        String.fromCharCode(...new Uint8Array(encryptedSenderSymmetricKey))
+    );
+    const receiverSymmetricKeyBase64 = btoa(
+        String.fromCharCode(...new Uint8Array(encryptedReceiverSymmetricKey))
+    );
+    const encryptedDataBase64 = btoa(
+        String.fromCharCode(...new Uint8Array(encryptedData))
+    );
+    const ivBase64 = btoa(String.fromCharCode(...iv));
+
+    return {
+        senderSymmetricKey: senderSymmetricKeyBase64,
+        receiverSymmetricKey: receiverSymmetricKeyBase64,
+        encryptedData: encryptedDataBase64,
+        iv: ivBase64,
+    };
+};
+
+export const encryptMessage = async (
+    key: string,
+    {
+        senderId,
+        receiverId,
+        message,
+        files,
+    }: {
+        senderId: string;
+        receiverId: string;
+        message: string;
+        files: string[];
+    }
+) => {
+    const conversationId = conversationIdGenerator([senderId, receiverId]);
+    const _message = {
+        message,
+        files,
+    };
+    const securedMessage = await encryptForBoth(
+        _message,
+        localStorage.getItem('publicKey')!,
+        key
+    );
+
+    const payload = {
+        conversationId,
+        senderId,
+        receiverId,
+        createdAt: Date.now().toString(),
+        isRead: 0,
+        symmetricKey: securedMessage.senderSymmetricKey,
+        ...securedMessage,
+        ..._message,
+    };
+
+    const encryptedData = await encrypt(payload, key);
+    const encryptedPayload = {
+        ...encryptedData,
+        receiverId,
+    };
+
+    return { payload, encryptedPayload };
+};
+
+export const decryptData = async (
+    encryptedSymmetricKey: string,
+    encryptedData: string,
+    iv: string
+) => {
+    const privateKeyBase64 = localStorage.getItem('privateKey')!;
+    if (privateKeyBase64) {
+        const binaryString = atob(privateKeyBase64);
+        const binaryData = Uint8Array.from(binaryString, (char) =>
+            char.charCodeAt(0)
+        );
+        const privateKey = await window.crypto.subtle.importKey(
+            'pkcs8',
+            binaryData,
+            { name: 'RSA-OAEP', hash: 'SHA-256' },
+            false,
+            ['decrypt']
+        );
+        const symmetricKeyRaw = await crypto.subtle.decrypt(
+            { name: 'RSA-OAEP' },
+            privateKey,
+            Uint8Array.from(atob(encryptedSymmetricKey), (c) => c.charCodeAt(0))
+        );
+
+        const symmetricKey = await crypto.subtle.importKey(
+            'raw',
+            symmetricKeyRaw,
+            { name: 'AES-GCM' },
+            false,
+            ['decrypt']
+        );
+
+        const decryptedData = await crypto.subtle.decrypt(
+            {
+                name: 'AES-GCM',
+                iv: Uint8Array.from(atob(iv), (c) => c.charCodeAt(0)),
+            },
+            symmetricKey,
+            Uint8Array.from(atob(encryptedData), (c) => c.charCodeAt(0))
+        );
+
+        return JSON.parse(new TextDecoder().decode(decryptedData));
+    }
+    return {};
 };

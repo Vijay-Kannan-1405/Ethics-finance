@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 //
@@ -11,6 +11,7 @@ import {
 } from 'services/repository/management';
 import { generateKey } from 'services/repository/utils';
 import { Avatar } from 'src/app/components/avatar';
+import { DialogView } from 'src/app/components/dialog';
 import { Filter } from 'src/app/components/filter';
 import { IFormField } from 'src/app/components/form/form.types';
 import { TextField } from 'src/app/components/form/textField';
@@ -20,34 +21,6 @@ import { ITable, Table } from 'src/app/components/table';
 import { UserContext } from 'src/providers/context';
 
 //
-const filterForm = {
-    filter: {
-        type: 'text',
-        className: 'max-w-[250px]',
-        size: 'p-2 px-3',
-        placeHolder: 'Search...',
-        startIcon: (
-            <SvgIcon
-                path="/icons/svg/app/search.svg"
-                className="w-5 h-5 ml-3 -mr-1"
-            />
-        ),
-        noError: true,
-    },
-    status: {
-        type: 'select',
-        className: 'max-w-[250px]',
-        size: 'p-2 px-3',
-        placeHolder: 'Status',
-        options: [
-            { id: '', label: 'All' },
-            { id: 'verified', label: 'Verified' },
-            { id: 'pending', label: 'Pending' },
-        ],
-        noError: true,
-    },
-} as Record<string, IFormField>;
-
 export default () => {
     const user = useContext(UserContext);
     const navigate = useNavigate();
@@ -57,131 +30,203 @@ export default () => {
     const [data, setData] = useState<IUserDetail[]>([]);
     const [caseWorkers, setCaseWorkers] = useState<IUserDetail[]>([]);
     const [tab, setTab] = useState('all');
+    const [confirmation, setConfirmation] = useState('');
 
     const tabs = [
         { label: 'All clients', key: 'all' },
-        { label: 'Applications in progress', key: 'inprogress' },
-        { label: 'Completed Mortgages', key: 'completed' },
+        { label: 'Applications in progress', key: 'pending' },
+        { label: 'Completed Mortgages', key: 'verified' },
     ];
 
-    const columns: ITable['columns'] = [
-        {
-            field: '',
-            headerCell: (
-                <button className="ml-2 flex items-center justify-center">
-                    <input
-                        type="checkbox"
-                        className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
-                        checked={selectedIDs.length === data.length}
-                        onClick={() => {
-                            if (selectedIDs.length === data.length)
-                                selectIDs([]);
-                            else selectIDs(data.map((u) => u.userId));
-                        }}
-                    />
-                </button>
-            ),
-            cell: (params) => (
-                <button className="ml-2 flex items-center justify-center">
-                    <input
-                        type="checkbox"
-                        className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
-                        checked={selectedIDs.includes(params.row.userId)}
-                        onClick={() =>
-                            selectIDs((prev) => {
-                                let data = [...prev];
-                                if (prev.includes(params.row.userId))
-                                    data = data.filter(
-                                        (v) => v !== params.row.userId
-                                    );
-                                else data.push(params.row.userId);
-                                return data;
-                            })
-                        }
-                    />
-                </button>
-            ),
-        },
-        {
-            field: 'name',
-            header: 'Client Name',
-            cell: (params) => (
-                <div className="flex gap-1 items-center w-fit">
-                    <Avatar name={params.row.name} />
-                    <div className="flex flex-col gap-1">
-                        <p className="whitespace-nowrap truncate">
-                            {params.row.name}
-                            <br />
-                            {params.row.email}
-                        </p>
+    const columns: ITable['columns'] = useMemo(
+        () => [
+            ...(user?.role && ['admin', 'caseWorker'].includes(user.role)
+                ? [
+                      {
+                          field: '',
+                          headerCell: (
+                              <button className="ml-2 flex items-center justify-center">
+                                  <input
+                                      type="checkbox"
+                                      className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+                                      checked={
+                                          data.length !== 0 &&
+                                          selectedIDs.length === data.length
+                                      }
+                                      onClick={() => {
+                                          if (
+                                              selectedIDs.length === data.length
+                                          )
+                                              selectIDs([]);
+                                          else
+                                              selectIDs(
+                                                  data.map((u) => u.userId)
+                                              );
+                                      }}
+                                  />
+                              </button>
+                          ),
+                          cell: (params: { row: { userId: string } }) => (
+                              <button className="ml-2 flex items-center justify-center">
+                                  <input
+                                      type="checkbox"
+                                      className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+                                      checked={selectedIDs.includes(
+                                          params.row.userId
+                                      )}
+                                      onClick={() =>
+                                          selectIDs((prev) => {
+                                              let data = [...prev];
+                                              if (
+                                                  prev.includes(
+                                                      params.row.userId
+                                                  )
+                                              )
+                                                  data = data.filter(
+                                                      (v) =>
+                                                          v !==
+                                                          params.row.userId
+                                                  );
+                                              else data.push(params.row.userId);
+                                              return data;
+                                          })
+                                      }
+                                  />
+                              </button>
+                          ),
+                      },
+                  ]
+                : []),
+            {
+                field: 'name',
+                header: 'Client Name',
+                cell: (params) => (
+                    <div className="flex gap-1 items-center w-fit">
+                        <Avatar name={params.row.name} />
+                        <div className="flex flex-col gap-1">
+                            <p className="whitespace-nowrap truncate">
+                                {params.row.name}
+                                <br />
+                                {params.row.email}
+                            </p>
+                        </div>
                     </div>
-                </div>
-            ),
-        },
-        {
-            field: 'userIdVisible',
-            header: 'Client ID',
-            cellClass: 'max-w-16 truncate',
-        },
-        {
-            field: 'phoneNumber',
-            header: 'Phone number',
-        },
-        {
-            field: 'idVerified',
-            header: 'ID Check Status',
-            cell: (params) => (
-                <div
-                    className="cursor-pointer"
-                    onClick={() =>
-                        navigate(routes.userVerification, {
-                            state: {
-                                userId: params.row.userId,
-                            },
-                        })
-                    }
-                >
-                    <StatusTag status={params.value} />
-                </div>
-            ),
-        },
-        {
-            field: 'docStatus',
-            header: 'Documents',
-            cell: (params) => (
-                <div
-                    className="cursor-pointer"
-                    onClick={() =>
-                        navigate(routes.userVerification, {
-                            state: {
-                                userId: params.row.userId,
-                            },
-                        })
-                    }
-                >
-                    <StatusTag status={params.value} />
-                </div>
-            ),
-        },
-        {
-            field: '',
-            header: '',
-            cell: (params) => (
-                <button
-                    className="app-button !rounded-full !text-xs !py-1.5"
-                    onClick={() =>
-                        navigate(routes.userDetail, {
-                            state: {
-                                userId: params.row.userId,
-                            },
-                        })
-                    }
-                >
-                    View
-                </button>
-            ),
-        },
-    ];
+                ),
+            },
+            {
+                field: 'userIdVisible',
+                header: 'Client ID',
+                cellClass: 'max-w-16 truncate',
+            },
+            {
+                field: 'phoneNumber',
+                header: 'Phone number',
+            },
+            {
+                field: 'idVerified',
+                header: 'ID Check Status',
+                cell: (params) => (
+                    <div
+                        className="cursor-pointer"
+                        onClick={() => {
+                            if (
+                                user?.role &&
+                                ['admin', 'caseWorker'].includes(user.role)
+                            ) {
+                                navigate(routes.userVerification, {
+                                    state: {
+                                        userId: params.row.userId,
+                                    },
+                                });
+                            }
+                        }}
+                    >
+                        <StatusTag status={params.value} />
+                    </div>
+                ),
+            },
+            {
+                field: 'docStatus',
+                header: 'Documents',
+                cell: (params) => (
+                    <div
+                        className="cursor-pointer"
+                        onClick={() => {
+                            if (
+                                user?.role &&
+                                ['admin', 'caseWorker'].includes(user.role)
+                            ) {
+                                navigate(routes.userVerification, {
+                                    state: {
+                                        userId: params.row.userId,
+                                    },
+                                });
+                            }
+                        }}
+                    >
+                        <StatusTag status={params.value} />
+                    </div>
+                ),
+            },
+            {
+                field: '',
+                header: '',
+                cell: (params) => (
+                    <button
+                        className="app-button !rounded-full !text-xs !py-1.5"
+                        onClick={() => {
+                            navigate(routes.userDetail, {
+                                state: {
+                                    userId: params.row.userId,
+                                },
+                            });
+                        }}
+                    >
+                        View
+                    </button>
+                ),
+            },
+        ],
+        [user?.role, selectedIDs, data.length]
+    );
+
+    const filterForm = useMemo(
+        () =>
+            ({
+                filter: {
+                    type: 'text',
+                    className: 'max-w-[250px]',
+                    size: 'p-2 px-3',
+                    placeHolder: 'Search...',
+                    startIcon: (
+                        <SvgIcon
+                            path="/icons/svg/app/search.svg"
+                            className="w-5 h-5 ml-3 -mr-1"
+                        />
+                    ),
+                    noError: true,
+                },
+                ...(tab === 'all'
+                    ? {
+                          status: {
+                              type: 'select',
+                              className: 'max-w-[250px]',
+                              size: 'p-2 px-3',
+                              placeHolder: 'Status',
+                              options: [
+                                  { id: '', label: 'All' },
+                                  { id: 'verified', label: 'Verified' },
+                                  { id: 'pending', label: 'Pending' },
+                              ],
+                              noError: true,
+                          },
+                      }
+                    : {}),
+            }) as Record<string, IFormField>,
+        [tab]
+    );
+
+    const handleConfirmation = (type = '') => setConfirmation(type);
 
     const assignWorker = async () => {
         if (!caseWorkerID)
@@ -195,11 +240,7 @@ export default () => {
                 message: 'Please select users to assign case worker',
             });
         else {
-            await assignCaseWorker({
-                handlerId: caseWorkerID,
-                clientIDs: selectedIDs,
-            });
-            getUsersList(``).then(setData);
+            setConfirmation('assignee');
         }
     };
 
@@ -215,6 +256,18 @@ export default () => {
                 message: 'Please select users to change role',
             });
         else {
+            setConfirmation('role');
+        }
+    };
+
+    const confirmCall = async () => {
+        if (confirmation === 'assignee') {
+            await assignCaseWorker({
+                handlerId: caseWorkerID,
+                clientIDs: selectedIDs,
+            });
+            getUsersList(``).then(setData);
+        } else if (confirmation === 'role') {
             await changeRole({
                 role,
                 clientIDs: selectedIDs,
@@ -224,6 +277,8 @@ export default () => {
                 getUsersList(`role=caseWorker`).then(setCaseWorkers);
             }
         }
+        selectIDs([]);
+        handleConfirmation();
     };
 
     useEffect(() => {
@@ -321,7 +376,13 @@ export default () => {
             <div className="flex gap-2 mb-4 max-sm:flex-col items-center">
                 <Filter
                     form={filterForm}
-                    call={getUsersList}
+                    call={(filter) =>
+                        getUsersList(
+                            tab !== 'all'
+                                ? `status=${tab}&${filter}`
+                                : `${filter}`
+                        )
+                    }
                     setData={setData}
                 />
                 <button
@@ -336,6 +397,31 @@ export default () => {
                 </button>
             </div>
             <Table columns={columns} data={data} />
+            <DialogView open={!!confirmation} close={handleConfirmation}>
+                <div className="flex flex-col gap-2 p-5 max-w-sm w-[400px] items-center">
+                    <p className="text-xl text-center font-bold mb-3">
+                        Confirmation
+                    </p>
+                    <p className="text-center mb-2">
+                        Are you sure. Do you want to change customer{' '}
+                        {confirmation}?
+                    </p>
+                    <div className="flex gap-2 items-center">
+                        <button
+                            className="app-button-fill"
+                            onClick={confirmCall}
+                        >
+                            Yes
+                        </button>
+                        <button
+                            className="app-button-fill"
+                            onClick={() => handleConfirmation()}
+                        >
+                            No
+                        </button>
+                    </div>
+                </div>
+            </DialogView>
         </>
     );
 };

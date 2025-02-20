@@ -27,14 +27,14 @@ export const listener = (
     client: SocketClient,
     io: Server<DefaultEventsMap, DefaultEventsMap, DefaultEventsMap, any>
 ) => {
-    console.log(`${client.id} connected`);
+    console.info(`client ${client.id} connected`);
 
     client.on('disconnect', (data) => {
-        console.log('user disconnected', data, 'socket id', client.id);
+        console.info('user disconnected', data, 'socket id', client.id);
     });
 
     client.on('ping', (count) => {
-        console.log(count);
+        console.info(count);
     });
 
     client.on('update_message_status', async (data: any) => {

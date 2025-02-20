@@ -24,6 +24,7 @@ import { UserContext } from 'src/providers/context';
 export default () => {
     const user = useContext(UserContext);
     const [docType, setDocType] = useState<IDocType>();
+    const [formDocType, setFormDocType] = useState<IDocType>();
     const [detail, setDetail] = useState<IUserDetail>();
     const [viewFile, setViewFile] = useState<string>('');
     // const [tab, setTab] = useState<'requirements' | 'items'>('requirements');
@@ -39,12 +40,16 @@ export default () => {
                               label: 'Document Type',
                               placeHolder: 'Select document type',
                               type: 'select',
+                              value: formDocType || '',
                               options: Object.entries(docTypes)
                                   .filter(
                                       ([key]) =>
-                                          !['mortgage', 'offerIssue'].includes(
-                                              key
-                                          )
+                                          ![
+                                              'photoID',
+                                              'videoID',
+                                              'mortgage',
+                                              'offerIssue',
+                                          ].includes(key)
                                   )
                                   .map(([key, value]) => ({
                                       id: key,
@@ -52,6 +57,19 @@ export default () => {
                                   })),
                               required: true,
                               requiredLabel: 'Please select document type',
+                              onChange: (field) => {
+                                  setFormDocType(field.value);
+                              },
+                          },
+                      }
+                    : {}),
+                ...(formDocType === 'other'
+                    ? {
+                          docName: {
+                              type: 'text',
+                              label: 'Document Name',
+                              required: true,
+                              requiredLabel: 'Please enter document name',
                           },
                       }
                     : {}),
@@ -72,7 +90,7 @@ export default () => {
                     // ),
                 },
             }) as Record<string, IFormField>,
-        [docType]
+        [docType, formDocType]
     );
 
     const openDocument = (type: IDocType) => {
@@ -80,6 +98,7 @@ export default () => {
     };
 
     const closeDocument = () => {
+        setFormDocType(undefined);
         setDocType(undefined);
     };
 
@@ -88,12 +107,18 @@ export default () => {
     const call = async (payload: ILargeRecord) => {
         const fileURL = await uploadFile(payload.file[0]);
         const docId = detail?.documents?.find(
-            (d) => d.docType === docType || d.docType === payload.docType
+            (d) =>
+                d.docType === docType ||
+                d.docType === payload?.docName?.toLowerCase() ||
+                d.docType === payload.docType
         )?.docId;
         const result = await updateUserDocument({
             clientId: detail!.userId!,
             docId,
-            docType: payload.docType || docType!,
+            docType:
+                payload.docType === 'other'
+                    ? payload?.docName?.toLowerCase()
+                    : payload.docType || docType!,
             url: fileURL,
         });
         if (!result.error) {
@@ -135,6 +160,17 @@ export default () => {
 
     return (
         <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-2">
+                <p className="text-2xl font-bold text-primary-500">
+                    {detail?.name}{' '}
+                    {/* <span className="text-sm text-gray-500 capitalize">
+                            ({detail?.role})
+                        </span> */}
+                </p>
+                <p className="text-gray-400">
+                    Customer ID : {detail?.userIdVisible}
+                </p>
+            </div>
             <div className="flex flex-col gap-2">
                 <p className="text-2xl font-bold text-primary-500">
                     ID Verification
@@ -328,7 +364,7 @@ export default () => {
                 </div>
             </div>
             <DialogView open={!!docType} close={closeDocument}>
-                <div className="flex flex-col gap-2 p-5 max-w-sm w-[400px]">
+                <div className="flex flex-col gap-2 p-5 w-[300px] sm:w-[600px]">
                     <p className="text-xl font-bold mb-4">
                         Upload {docTypes[docType as IDocType]}
                     </p>

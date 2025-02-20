@@ -11,10 +11,14 @@ import {
     updateDocStatusRepo,
     updateDocumentRepo,
     updateHandlerRepo,
+    updateMortgageRepo,
     updateRoleRepo,
     updateUserRepo,
 } from '../repository/management';
-import { createAddressRepo } from '../../src/repository/user';
+import {
+    createAddressRepo,
+    createUserBulkServiceRepo,
+} from '../../src/repository/user';
 import { generateId } from '../../src/utils';
 
 //
@@ -53,6 +57,26 @@ export const updateUserService: IService<string> = async (data) => {
     return messages.responses.userUpdated;
 };
 
+export const updateServicesService: IService<string> = async (data) => {
+    const services: string[][] = [];
+    if (data.gasExp) services.push([data.clientId, 'Gas', data.gasExp]);
+    if (data.buildingInsuranceExp)
+        services.push([
+            data.clientId,
+            'Building Insurance',
+            data.buildingInsuranceExp,
+        ]);
+    if (data.eCertificateExp)
+        services.push([data.clientId, 'E certificate', data.eCertificateExp]);
+    if (data.epcExp) services.push([data.clientId, 'EPC', data.epcExp]);
+
+    const result = await createUserBulkServiceRepo(services);
+
+    if (!result) throw createError(400, messages.responses.serviceUpdateFailed);
+
+    return messages.responses.serviceUpdated;
+};
+
 export const deleteUserService: IService<string> = async (data) => {
     const result = await deleteUserRepo(data.clientId);
 
@@ -71,6 +95,14 @@ export const updateDocumentService: IService<string> = async (data) => {
         url: data.url,
         mortgageId: data.mortgageId,
     });
+
+    if (data.mortgageId) {
+        await updateMortgageRepo({
+            mortgageId: data.mortgageId,
+            renewalDate: data.renewalDate,
+            issuedDate: data.issuedDate,
+        });
+    }
 
     if (!result) throw createError(400, messages.responses.userDocUpdateFailed);
 
@@ -141,7 +173,10 @@ export const createMortgageService: IService<string> = async (data) => {
 };
 
 export const getMortgageListService: IService<string> = async (data) => {
-    const result = await getMortgageListRepo({ userId: data.clientId });
+    const result = await getMortgageListRepo({
+        userId: data.clientId,
+        filter: data.filter,
+    });
 
     return result;
 };

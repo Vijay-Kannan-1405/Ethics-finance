@@ -1,4 +1,4 @@
-const requestParams = `key=${process.env.GOOGLE_MAP_APY_KEY}`;
+const requestParams = `components=country:GB&region=UK&key=${process.env.GOOGLE_MAP_APY_KEY}`;
 
 export const findPlaces = (input: string) =>
     fetch(

@@ -3,7 +3,13 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { docTypes } from 'services/constants';
 import { fullNameRegex } from 'services/constants/regex';
 import { routes } from 'services/constants/routes';
-import { uploadFile } from 'services/repository/authentication';
+import {
+    findPlaces,
+    getPlaceDetail,
+    IAddress,
+    IPlace,
+} from 'services/repository/address';
+import { updateAddress, uploadFile } from 'services/repository/authentication';
 
 //
 import {
@@ -13,6 +19,7 @@ import {
     updateUserDetail,
     getUsersList,
     updateUserDocument,
+    updateServices,
 } from 'services/repository/management';
 import { Avatar } from 'src/app/components/avatar';
 import { DialogView } from 'src/app/components/dialog';
@@ -37,18 +44,6 @@ const filterForm = {
                 className="w-5 h-5 ml-3 -mr-1"
             />
         ),
-        noError: true,
-    },
-    status: {
-        type: 'select',
-        className: 'max-w-[250px]',
-        size: 'p-2 px-3',
-        placeHolder: 'Status',
-        options: [
-            { id: '', label: 'all' },
-            { id: 'active', label: 'Active' },
-            { id: 'inactive', label: 'Inactive' },
-        ],
         noError: true,
     },
 } as Record<string, IFormField>;
@@ -83,11 +78,17 @@ const userFilterForm = {
 
 export default () => {
     const user = useContext(UserContext);
-    const [editOpen, setEditOpen] = useState(false);
+    const [editOpen, setEditOpen] = useState('');
     const [data, setData] = useState<ILargeRecord>([]);
     const [users, setUsers] = useState<IUserDetail[]>([]);
     const [detail, setDetail] = useState<IUserDetail>();
     const [mortgage, setMortgage] = useState<ILargeRecord>();
+    const [formDocType, setFormDocType] = useState<IDocType>();
+    const [inputText, setInputText] = useState('');
+    const [places, setPlaces] = useState<IPlace[]>([]);
+    const [placeId, setPlaceId] = useState('');
+    const [localAddress, setLocalAddress] =
+        useState<Omit<IAddress, 'addressId'>>();
     const { state } = useLocation();
     const navigate = useNavigate();
 
@@ -105,6 +106,7 @@ export default () => {
                     label: 'Document Type',
                     placeHolder: 'Select document type',
                     type: 'select',
+                    value: formDocType || '',
                     options: Object.entries(docTypes)
                         .slice(6, -1)
                         .map(([key, value]) => ({
@@ -113,7 +115,30 @@ export default () => {
                         })),
                     required: true,
                     requiredLabel: 'Please select document type',
+                    onChange: (field) => {
+                        setFormDocType(field.value);
+                    },
                 },
+                ...(formDocType === 'offerIssue'
+                    ? {
+                          renewalDate: {
+                              label: 'Product Renewal Date',
+                              type: 'date',
+                              value: data?.renewalDate || '',
+                              required: true,
+                              requiredLabel: 'Please select renewal date',
+                              min: new Date().toISOString().slice(0, 10),
+                          },
+                          issuedDate: {
+                              label: 'Offer Issued Date',
+                              type: 'date',
+                              value: data?.issuedDate || '',
+                              required: true,
+                              requiredLabel: 'Please select offer issued date',
+                              min: new Date().toISOString().slice(0, 10),
+                          },
+                      }
+                    : {}),
                 file: {
                     type: 'file',
                     label: 'Upload your file here',
@@ -131,7 +156,7 @@ export default () => {
                     // ),
                 },
             }) as Record<string, IFormField>,
-        []
+        [formDocType]
     );
 
     const mortgageColumns: ITable['columns'] = [
@@ -316,101 +341,234 @@ export default () => {
     const form = useMemo(
         () =>
             ({
-                name: {
-                    label: 'Name',
-                    placeHolder: 'Enter your name',
-                    type: 'text',
-                    required: true,
-                    value: detail?.name || '',
-                    requiredLabel: 'Please enter your name',
-                    validations: [
-                        {
-                            type: 'regex',
-                            validate: fullNameRegex,
-                            message: 'Invalid name',
+                userInfo: {
+                    name: {
+                        label: 'Name',
+                        placeHolder: 'Enter your name',
+                        type: 'text',
+                        required: true,
+                        value: detail?.name || '',
+                        requiredLabel: 'Please enter your name',
+                        validations: [
+                            {
+                                type: 'regex',
+                                validate: fullNameRegex,
+                                message: 'Invalid name',
+                            },
+                        ],
+                    },
+                    dob: {
+                        label: 'Date of birth',
+                        placeHolder: 'Select your date of birth',
+                        type: 'date',
+                        required: true,
+                        value: detail?.dob
+                            ? new Date(detail?.dob)
+                                  .toLocaleDateString()
+                                  .split('/')
+                                  .reverse()
+                                  .join('-')
+                            : '',
+                        requiredLabel: 'Please select date of birth',
+                    },
+                    status: {
+                        label: 'Status',
+                        placeHolder: 'Select status',
+                        type: 'select',
+                        options: [
+                            { id: 'active', label: 'Active' },
+                            {
+                                id: 'inactive',
+                                label: 'Inactive',
+                            },
+                        ],
+                        value: detail?.status || '',
+                    },
+                    role: {
+                        label: 'Role',
+                        placeHolder: 'Select role',
+                        type: 'select',
+                        options: [
+                            // { id: 'admin', label: 'Admin' },
+                            {
+                                id: 'introducer',
+                                label: 'Introducer',
+                            },
+                            {
+                                id: 'caseWorker',
+                                label: 'Case Worker',
+                            },
+                            {
+                                id: 'user',
+                                label: 'User',
+                            },
+                        ],
+                        value: detail?.role || '',
+                    },
+                    email: {
+                        label: 'Email',
+                        placeHolder: 'Enter your email',
+                        type: 'text',
+                        required: true,
+                        value: detail?.email || '',
+                        requiredLabel: 'Please enter your email',
+                        disabled: true,
+                    },
+                    phoneNumber: {
+                        label: 'Phone number',
+                        placeHolder: 'Enter your phone number',
+                        type: 'text',
+                        required: true,
+                        value: detail?.phoneNumber || '',
+                        requiredLabel: 'Please enter your phone number',
+                        disabled: true,
+                    },
+                },
+                address: {
+                    findAddress: {
+                        label: 'Find your address',
+                        type: 'autocomplete',
+                        options: places.map((p) => ({
+                            id: p.place_id,
+                            label: p.description,
+                        })),
+                        disableFilter: true,
+                        onChange: (field: ILargeRecord) => {
+                            if (field.id) {
+                                setPlaceId(field.value);
+                            } else {
+                                setInputText(field.value);
+                            }
                         },
-                    ],
+                        value: data?.findAddress || inputText,
+                        required: true,
+                        requiredLabel: 'Please find your address here',
+                        alignClass: 'col-span-2',
+                    },
+                    doorNo: {
+                        label: 'Door No',
+                        placeHolder: 'Enter your door no',
+                        type: 'text',
+                        required: true,
+                        value: detail?.doorNo || localAddress?.doorNo || '',
+                        requiredLabel: 'Please enter door no',
+                    },
+                    street: {
+                        label: 'Address line 2',
+                        placeHolder: 'Enter your street',
+                        type: 'text',
+                        required: true,
+                        value: detail?.street || localAddress?.street || '',
+                        requiredLabel: 'Please enter street',
+                    },
+                    city: {
+                        label: 'City',
+                        placeHolder: 'Enter your city',
+                        type: 'text',
+                        required: true,
+                        value: detail?.city || localAddress?.city || '',
+                        requiredLabel: 'Please enter city',
+                    },
+                    state: {
+                        label: 'State',
+                        placeHolder: 'Enter your state',
+                        type: 'text',
+                        required: true,
+                        value: detail?.state || localAddress?.state || '',
+                        requiredLabel: 'Please enter state',
+                    },
+                    zipCode: {
+                        label: 'Zip code',
+                        placeHolder: 'Enter your zip code',
+                        type: 'text',
+                        required: true,
+                        value: detail?.zipCode || localAddress?.zipCode || '',
+                        requiredLabel: 'Please enter zip code',
+                    },
+                    country: {
+                        label: 'Country',
+                        placeHolder: 'Enter your country',
+                        type: 'text',
+                        required: true,
+                        value: detail?.country || localAddress?.country || '',
+                        requiredLabel: 'Please enter country',
+                    },
                 },
-                dob: {
-                    label: 'Date of birth',
-                    placeHolder: 'Select your date of birth',
-                    type: 'date',
-                    required: true,
-                    value: detail?.dob
-                        ? new Date(detail?.dob)
-                              .toLocaleDateString()
-                              .split('/')
-                              .reverse()
-                              .join('-')
-                        : '',
-                    requiredLabel: 'Please select date of birth',
+                service: {
+                    gasExp: {
+                        label: 'Gas expiry date',
+                        placeHolder: 'Enter gas expiry date',
+                        type: 'date',
+                        value:
+                            detail?.services?.find(
+                                (s) => s.serviceName === 'Gas'
+                            )?.expiryAt || '',
+                    },
+                    buildingInsuranceExp: {
+                        label: 'Building insurance expiry date',
+                        placeHolder: 'Enter building insurance expiry date',
+                        type: 'date',
+                        value:
+                            detail?.services?.find(
+                                (s) => s.serviceName === 'Building Insurance'
+                            )?.expiryAt || '',
+                    },
+                    eCertificateExp: {
+                        label: 'E certificate expiry date',
+                        placeHolder: 'Enter e certificate expiry date',
+                        type: 'date',
+                        value:
+                            detail?.services?.find(
+                                (s) => s.serviceName === 'E certificate'
+                            )?.expiryAt || '',
+                    },
+                    epcExp: {
+                        label: 'EPC expiry date',
+                        placeHolder: 'Enter gas expiry date',
+                        type: 'date',
+                        value:
+                            detail?.services?.find(
+                                (s) => s.serviceName === 'EPC'
+                            )?.expiryAt || '',
+                    },
                 },
-                status: {
-                    label: 'Status',
-                    placeHolder: 'Select status',
-                    type: 'select',
-                    options: [
-                        { id: 'active', label: 'Active' },
-                        {
-                            id: 'inactive',
-                            label: 'Inactive',
-                        },
-                    ],
-                    value: detail?.status || '',
-                },
-                role: {
-                    label: 'Role',
-                    placeHolder: 'Select role',
-                    type: 'select',
-                    options: [
-                        // { id: 'admin', label: 'Admin' },
-                        {
-                            id: 'introducer',
-                            label: 'Introducer',
-                        },
-                        {
-                            id: 'caseWorker',
-                            label: 'Case Worker',
-                        },
-                        {
-                            id: 'user',
-                            label: 'User',
-                        },
-                    ],
-                    value: detail?.role || '',
-                },
-                email: {
-                    label: 'Email',
-                    placeHolder: 'Enter your email',
-                    type: 'text',
-                    required: true,
-                    value: detail?.email || '',
-                    requiredLabel: 'Please enter your email',
-                    disabled: true,
-                },
-                phoneNumber: {
-                    label: 'Phone number',
-                    placeHolder: 'Enter your phone number',
-                    type: 'text',
-                    required: true,
-                    value: detail?.phoneNumber || '',
-                    requiredLabel: 'Please enter your phone number',
-                    disabled: true,
-                },
-            }) as Record<string, IFormField>,
-        [detail]
+            })[editOpen] as Record<string, Record<string, IFormField>>,
+        [detail, editOpen, places?.length, localAddress, inputText]
     );
 
-    const handleEditOpen = () => setEditOpen((prev) => !prev);
+    const handleEditOpen = (type = '') => setEditOpen(type);
 
     const updateCall = async (payload: ILargeRecord) => {
-        const result = await updateUserDetail({
-            clientId: detail!.userId,
-            name: payload.name,
-            dob: payload.dob,
-            status: payload.status,
-            role: payload.role,
-        });
+        let result = null;
+        if (editOpen === 'userInfo') {
+            result = await updateUserDetail({
+                clientId: detail!.userId,
+                name: payload.name,
+                dob: payload.dob,
+                status: payload.status,
+                role: payload.role,
+            });
+        } else if (editOpen === 'address') {
+            result = await updateAddress({
+                addressId: detail!.addressId,
+                doorNo: payload.doorNo,
+                street: payload.street,
+                city: payload.city,
+                state: payload.state,
+                zipCode: payload.zipCode,
+                country: payload.country,
+                latitude: detail?.latitude || localAddress!.latitude,
+                longitude: detail?.longitude || localAddress!.longitude,
+            });
+        } else if (editOpen === 'service') {
+            result = await updateServices({
+                clientId: detail!.userId,
+                gasExp: payload.gasExp,
+                buildingInsuranceExp: payload.buildingInsuranceExp,
+                eCertificateExp: payload.eCertificateExp,
+                epcExp: payload.epcExp,
+            });
+        }
         if (!result.error) {
             getUserDetail(state?.userId).then(setDetail);
             handleEditOpen();
@@ -431,10 +589,15 @@ export default () => {
             docType: payload.docType,
             url: fileURL,
             mortgageId: mortgage.mortgageId,
+            renewalDate: payload.renewalDate,
+            issuedDate: payload.issuedDate,
         });
         if (!result.error) {
             setMortgage(undefined);
             getUserDetail(state?.userId).then(setDetail);
+            if (payload.renewalDate) {
+                getMortgageList(detail!.userId, '').then(setData);
+            }
         }
         return !result.error;
     };
@@ -447,6 +610,82 @@ export default () => {
                 else navigate(-1);
             });
     }, [state?.userId]);
+
+    useEffect(() => {
+        if (inputText) {
+            const timer = setTimeout(() => {
+                findPlaces(inputText).then((res) => setPlaces(res));
+            }, 500);
+
+            return () => {
+                clearTimeout(timer);
+            };
+        }
+    }, [inputText]);
+
+    useEffect(() => {
+        if (placeId) {
+            getPlaceDetail(placeId).then((res) => {
+                let doorNo = '';
+                let street = '';
+                let city = '';
+                let state = '';
+                let country = '';
+                let zipCode = '';
+
+                const location = res.geometry.location;
+
+                for (const component of res.address_components) {
+                    const componentType = component.types[0];
+
+                    switch (componentType) {
+                        case 'street_number':
+                            doorNo = component.long_name;
+                            break;
+
+                        case 'route':
+                            street = component.long_name;
+                            break;
+
+                        case 'locality':
+                            city = component.long_name;
+                            break;
+
+                        case 'postal_town':
+                            city = component.long_name;
+                            break;
+
+                        case 'administrative_area_level_1':
+                            state = component.long_name;
+                            break;
+
+                        case 'country':
+                            country = component.long_name;
+                            break;
+
+                        case 'postal_code':
+                            zipCode = component.long_name;
+                            break;
+
+                        case 'postal_code_suffix':
+                            zipCode += `-${component.long_name}`;
+                            break;
+                    }
+                }
+
+                setLocalAddress({
+                    doorNo,
+                    street,
+                    city,
+                    state,
+                    country,
+                    zipCode,
+                    latitude: location.lat,
+                    longitude: location.lng,
+                });
+            });
+        }
+    }, [placeId]);
 
     return (
         <div className="flex flex-col gap-6">
@@ -464,12 +703,15 @@ export default () => {
                 </div>
                 <div className="flex gap-2 self-end">
                     <button
-                        className="app-button-fill gap-2"
-                        onClick={handleEditOpen}
+                        className="app-button flex items-center gap-2"
+                        onClick={() =>
+                            navigate(routes.messages, {
+                                state: {
+                                    userId: detail?.userId,
+                                },
+                            })
+                        }
                     >
-                        Edit
-                    </button>
-                    <button className="app-button flex items-center gap-2">
                         <SvgIcon
                             path="/icons/svg/app/chat.svg"
                             className="w-4 h-4 -ml-1"
@@ -480,9 +722,19 @@ export default () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div className="app-container flex flex-col gap-3 !p-4 !text-sm">
-                    <p className="font-bold mb-2 text-base">
-                        Personal Information
-                    </p>
+                    <div className="flex gap-2 justify-between">
+                        <p className="font-bold mb-2 text-base">
+                            Personal Information
+                        </p>
+                        {user?.role !== 'introducer' && (
+                            <button
+                                className="p-2 text-primary-500 font-bold"
+                                onClick={() => handleEditOpen('userInfo')}
+                            >
+                                Edit
+                            </button>
+                        )}
+                    </div>
                     {[
                         {
                             title: 'Status',
@@ -522,23 +774,6 @@ export default () => {
                             title: 'Email',
                             value: detail?.email,
                         },
-                        {
-                            icon: (
-                                <SvgIcon
-                                    path="/icons/svg/app/location.svg"
-                                    className="w-4 h-4 text-gray-500"
-                                />
-                            ),
-                            title: 'Address',
-                            value: [
-                                detail?.doorNo,
-                                detail?.street,
-                                detail?.city,
-                                detail?.state,
-                                detail?.country,
-                                detail?.zipCode,
-                            ].join(', '),
-                        },
                     ].map((d) => (
                         <div className="flex gap-2 items-center justify-between">
                             <p className="text-gray-500">{d.title}</p>
@@ -547,11 +782,44 @@ export default () => {
                             </p>
                         </div>
                     ))}
+                    <div className="flex gap-2 items-center justify-between">
+                        <p className="text-gray-500">Address</p>
+                        <div className="flex gap-2">
+                            <p className="text-right max-w-sm">
+                                {[
+                                    detail?.doorNo,
+                                    detail?.street,
+                                    detail?.city,
+                                    detail?.state,
+                                    detail?.country,
+                                    detail?.zipCode,
+                                ].join(', ')}
+                            </p>
+                            {user?.role !== 'introducer' && (
+                                <button
+                                    className="p-2 text-primary-500 font-bold"
+                                    onClick={() => handleEditOpen('address')}
+                                >
+                                    Edit
+                                </button>
+                            )}
+                        </div>
+                    </div>
                 </div>
                 <div className="app-container flex flex-col gap-3 !p-4 !text-sm">
-                    <p className="font-bold mb-2 text-base">
-                        Additional Details
-                    </p>
+                    <div className="flex gap-2 justify-between">
+                        <p className="font-bold mb-2 text-base">
+                            Additional Details
+                        </p>
+                        {user?.role !== 'introducer' && (
+                            <button
+                                className="p-2 text-primary-500 font-bold"
+                                onClick={() => handleEditOpen('service')}
+                            >
+                                Edit
+                            </button>
+                        )}
+                    </div>
                     {detail?.services?.map((service) => (
                         <div className="flex gap-2 items-center justify-between">
                             <p className="text-gray-500">{`${service?.serviceName} service ${service.isActive ? 'expired' : 'will expiry'} at`}</p>
@@ -562,7 +830,9 @@ export default () => {
                     ))}
                 </div>
             </div>
-            {detail?.role !== 'caseWorker' && detail?.userId ? (
+            {user?.role !== 'introducer' &&
+            detail?.role !== 'caseWorker' &&
+            detail?.userId ? (
                 <>
                     <p className="font-bold mb-2 text-base">Mortgages</p>
                     <div className="flex gap-2 max-sm:flex-col items-center justify-between">
@@ -619,7 +889,7 @@ export default () => {
             ) : (
                 <></>
             )}
-            <DialogView open={editOpen} close={handleEditOpen}>
+            <DialogView open={!!editOpen} close={() => handleEditOpen('')}>
                 <div className="flex flex-col gap-2 rounded-md max-w-screen-sm p-5">
                     <p className="text-xl font-bold mb-5">Edit Details</p>
                     <FormBuilder
@@ -631,7 +901,7 @@ export default () => {
                                 <button
                                     className="app-button"
                                     type="button"
-                                    onClick={handleEditOpen}
+                                    onClick={() => handleEditOpen('')}
                                 >
                                     Cancel
                                 </button>
@@ -646,8 +916,14 @@ export default () => {
                     />
                 </div>
             </DialogView>
-            <DialogView open={!!mortgage} close={() => setMortgage(undefined)}>
-                <div className="flex flex-col gap-2 p-5 max-w-sm w-[400px]">
+            <DialogView
+                open={!!mortgage}
+                close={() => {
+                    setFormDocType(undefined);
+                    setMortgage(undefined);
+                }}
+            >
+                <div className="flex flex-col gap-2 p-5 w-[300px] sm:w-[600px]">
                     <p className="text-xl text-center font-bold mb-4">
                         Upload document
                     </p>

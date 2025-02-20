@@ -49,6 +49,9 @@ export default {
         maxAddressReached:
             'You have reached the maximum limit of saved addresses.',
 
+        serviceUpdateFailed: 'Service update failed. Please try again.',
+        serviceUpdated: 'Service updated successfully.',
+
         userRoleUpdated: 'User role updated successfully',
         userRoleUpdateFailed: 'User role update failed',
         userDeleteFailed: 'User deletion failed. Please try again.',

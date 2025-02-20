@@ -16,6 +16,7 @@ import {
     updateDocumentController,
     updateHandlerController,
     updateRoleController,
+    updateServiceController,
     updateUserController,
 } from '../../src/controller/management';
 import {
@@ -28,6 +29,7 @@ import {
     handlerValidation,
     createMortgageValidation,
     roleValidation,
+    updateServiceValidation,
 } from '../../src/validations/management';
 
 //
@@ -51,6 +53,14 @@ router
         adminChecker,
         validator(updateUserValidation),
         updateUserController
+    );
+
+router
+    .route('/service-update')
+    .put(
+        tokenChecker,
+        validator(updateServiceValidation),
+        updateServiceController
     );
 
 router
