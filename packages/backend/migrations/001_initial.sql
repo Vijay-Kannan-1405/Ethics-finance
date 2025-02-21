@@ -10,6 +10,15 @@ CREATE TABLE
         `phoneNumber` VARCHAR(15) NOT NULL UNIQUE,
         `dob` DATE,
         `profileURL` VARCHAR(100) DEFAULT NULL,
+        `progress` ENUM (
+            'unActivated',
+            'mortgageEnquiry',
+            'mortgageCertificateSent',
+            'applicationSubmitted',
+            'valuation&Survey',
+            'offerIssued',
+            'exchangeContracts'
+        ) NOT NULL DEFAULT 'unActivated',
         `status` ENUM ('active', 'inactive') NOT NULL DEFAULT 'active',
         `role` ENUM ('admin', 'introducer', 'caseWorker', 'user') NOT NULL DEFAULT 'user',
         `createdBy` CHAR(40) DEFAULT NULL, -- UUID of admin who created the user

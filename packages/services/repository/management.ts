@@ -118,6 +118,21 @@ export const changeRole = (payload: { role: string; clientIDs: string[] }) =>
         return res;
     });
 
+export const changeProgress = (payload: {
+    progress: string;
+    clientIDs: string[];
+}) =>
+    Request(
+        { method: 'POST', url: '/v1/management/update-progress' },
+        payload
+    ).then((res) => {
+        window.showToast({
+            type: res.error ? 'error' : 'success',
+            message: res.message,
+        });
+        return res;
+    });
+
 // Mortgages
 export const createMortgage = (payload: Record<string, string>) =>
     Request(
@@ -173,6 +188,7 @@ export interface IUserDetail {
     profileURL: string;
     role: string;
     status: string;
+    progress: string;
     doorNo: string;
     street: string;
     city: string;

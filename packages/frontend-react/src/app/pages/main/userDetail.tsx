@@ -739,8 +739,8 @@ export default () => {
                         {
                             title: 'Status',
                             value: (
-                                <span className="font-bold text-white bg-black p-0.5 px-2 rounded-md capitalize">
-                                    {detail?.status}
+                                <span className="font-bold text-white text-xs bg-black p-1 px-2 rounded-md capitalize">
+                                    {detail?.progress}
                                 </span>
                             ),
                         },

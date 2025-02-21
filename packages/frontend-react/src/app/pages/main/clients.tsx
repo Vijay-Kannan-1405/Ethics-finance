@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { routes } from 'services/constants/routes';
 import {
     assignCaseWorker,
+    changeProgress,
     changeRole,
     getUsersList,
     IUserDetail,
@@ -27,6 +28,7 @@ export default () => {
     const [selectedIDs, selectIDs] = useState<string[]>([]);
     const [caseWorkerID, setCaseWorkerID] = useState('');
     const [role, setRole] = useState('');
+    const [progress, setProgress] = useState('');
     const [data, setData] = useState<IUserDetail[]>([]);
     const [caseWorkers, setCaseWorkers] = useState<IUserDetail[]>([]);
     const [tab, setTab] = useState('all');
@@ -142,6 +144,11 @@ export default () => {
                 header: 'Phone number',
             },
             {
+                field: 'progress',
+                header: 'User Status',
+                cell: (params) => <p className="capitalize">{params.value}</p>,
+            },
+            {
                 field: 'idVerified',
                 header: 'ID Check Status',
                 cell: (params) => (
@@ -225,58 +232,66 @@ export default () => {
                     ),
                     noError: true,
                 },
-                ...(tab === 'all'
-                    ? {
-                          status: {
-                              type: 'select',
-                              className: 'max-w-[250px]',
-                              size: 'p-2 px-3',
-                              placeHolder: 'Status',
-                              options: [
-                                  { id: '', label: 'All' },
-                                  { id: 'verified', label: 'Verified' },
-                                  { id: 'pending', label: 'Pending' },
-                              ],
-                              noError: true,
-                          },
-                      }
-                    : {}),
+                progress: {
+                    type: 'select',
+                    className: 'max-w-[250px]',
+                    size: 'p-2 px-3',
+                    placeHolder: 'Status',
+                    options: [
+                        { id: '', label: 'All' },
+                        {
+                            id: 'unActivated',
+                            label: 'Unactivated',
+                        },
+                        {
+                            id: 'mortgageEnquiry',
+                            label: 'Mortgage Enquiry',
+                        },
+                        {
+                            id: 'mortgageCertificateSent',
+                            label: 'Mortgage Certificate Sent',
+                        },
+                        {
+                            id: 'applicationSubmitted',
+                            label: 'Application Submitted',
+                        },
+                        {
+                            id: 'valuation&Survey',
+                            label: 'Valuation & Survey',
+                        },
+                        {
+                            id: 'offerIssued',
+                            label: 'Offer Issued',
+                        },
+                        {
+                            id: 'exchangeContracts',
+                            label: 'Exchange Contracts',
+                        },
+                    ],
+                    noError: true,
+                },
             }) as Record<string, IFormField>,
         [tab]
     );
 
     const handleConfirmation = (type = '') => setConfirmation(type);
 
-    const assignWorker = async () => {
-        if (!caseWorkerID)
+    const handleUpdate = async (type: 'assignee' | 'role' | 'progress') => {
+        if (
+            (!caseWorkerID && type === 'assignee') ||
+            (!role && type === 'role') ||
+            (!progress && type === 'progress')
+        )
             window.showToast({
                 type: 'error',
-                message: 'Please select case worker to assign',
+                message: `Please select ${{ assignee: 'case worker to assign', role: 'role to change', progress: 'status to update' }[type]}`,
             });
         else if (!selectedIDs.length)
             window.showToast({
                 type: 'error',
-                message: 'Please select users to assign case worker',
+                message: 'Please select users',
             });
-        else {
-            setConfirmation('assignee');
-        }
-    };
-
-    const assignRole = async () => {
-        if (!role)
-            window.showToast({
-                type: 'error',
-                message: 'Please select role to change',
-            });
-        else if (!selectedIDs.length)
-            window.showToast({
-                type: 'error',
-                message: 'Please select users to change role',
-            });
-        else {
-            setConfirmation('role');
-        }
+        else setConfirmation(type);
     };
 
     const confirmCall = async () => {
@@ -295,6 +310,12 @@ export default () => {
             if (role === 'caseWorker') {
                 getUsersList(`role=caseWorker`).then(setCaseWorkers);
             }
+        } else if (confirmation === 'progress') {
+            await changeProgress({
+                progress,
+                clientIDs: selectedIDs,
+            });
+            getUsersList(``).then(setData);
         }
         selectIDs([]);
         handleConfirmation();
@@ -333,7 +354,7 @@ export default () => {
                         />
                         <button
                             className="app-button-fill gap-2"
-                            onClick={assignWorker}
+                            onClick={() => handleUpdate('assignee')}
                         >
                             <SvgIcon
                                 path="/icons/svg/app/user.svg"
@@ -370,9 +391,58 @@ export default () => {
                         />
                         <button
                             className="app-button-fill gap-2"
-                            onClick={assignRole}
+                            onClick={() => handleUpdate('role')}
                         >
                             Change Role
+                        </button>
+                        <TextField
+                            name="status"
+                            type="autocomplete"
+                            options={[
+                                // { id: 'admin', label: 'Admin' },
+                                {
+                                    id: 'unActivated',
+                                    label: 'Unactivated',
+                                },
+                                {
+                                    id: 'mortgageEnquiry',
+                                    label: 'Mortgage Enquiry',
+                                },
+                                {
+                                    id: 'mortgageCertificateSent',
+                                    label: 'Mortgage Certificate Sent',
+                                },
+                                {
+                                    id: 'applicationSubmitted',
+                                    label: 'Application Submitted',
+                                },
+                                {
+                                    id: 'valuation&Survey',
+                                    label: 'Valuation & Survey',
+                                },
+                                {
+                                    id: 'offerIssued',
+                                    label: 'Offer Issued',
+                                },
+                                {
+                                    id: 'exchangeContracts',
+                                    label: 'Exchange Contracts',
+                                },
+                            ]}
+                            onChange={(field) => {
+                                setProgress(field.value);
+                            }}
+                            value={progress}
+                            size="p-2"
+                            layoutClass="max-w-40"
+                            className="!w-fit"
+                            noError={true}
+                        />
+                        <button
+                            className="app-button-fill gap-2"
+                            onClick={() => handleUpdate('progress')}
+                        >
+                            Change Status
                         </button>
                     </div>
                 ) : (

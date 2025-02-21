@@ -9,6 +9,7 @@ import {
     updateDocStatusService,
     updateDocumentService,
     updateHandlerService,
+    updateProgressService,
     updateRoleService,
     updateServicesService,
     updateUserService,
@@ -143,6 +144,19 @@ export const updateRoleController: IMiddleWare = async (req, res, next) => {
     try {
         const data = req.body;
         const result = await updateRoleService(data);
+
+        res.status(200).json({
+            message: result,
+        });
+    } catch (e) {
+        next(e as IError);
+    }
+};
+
+export const updateProgressController: IMiddleWare = async (req, res, next) => {
+    try {
+        const data = req.body;
+        const result = await updateProgressService(data);
 
         res.status(200).json({
             message: result,

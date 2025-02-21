@@ -76,6 +76,27 @@ export const roleValidation = yup.object().shape({
         ),
 });
 
+export const progressValidation = yup.object().shape({
+    clientIDs: yup
+        .array()
+        .of(yup.string().required('Client ID is required'))
+        .min(1, 'Minimum one client ID is required'),
+    progress: yup
+        .string()
+        .oneOf(
+            [
+                'unActivated',
+                'mortgageEnquiry',
+                'mortgageCertificateSent',
+                'applicationSubmitted',
+                'valuation&Survey',
+                'offerIssued',
+                'exchangeContracts',
+            ],
+            'role should be one of "unActivated" or "mortgageEnquiry" or "mortgageCertificateSent" or "applicationSubmitted" or "valuation&Survey" or "offerIssued" or "exchangeContracts"'
+        ),
+});
+
 export const mortgageIdValidation = yup.object().shape({
     mortgageId: yup.string().required('Mortgage ID is required'),
 });

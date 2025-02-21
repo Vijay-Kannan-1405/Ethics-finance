@@ -14,11 +14,13 @@ export const getUserListRepo = async ({
     filter,
     role = 'user',
     status,
+    progress,
 }: {
     userId: string;
     filter: string;
     role: string;
     status?: string;
+    progress?: string;
 }) => {
     // Fetch the role of the current user
     const roleQuery = `SELECT role FROM users WHERE userId = ?`;
@@ -33,6 +35,7 @@ export const getUserListRepo = async ({
             u.name, u.email, u.phoneNumber, 
             DATE_FORMAT(u.dob, "%Y-%m-%d") AS dob, 
             u.profileURL, u.status, u.role, u.createdBy, u.createdAt, u.updatedAt,
+            u.progress,
             CASE 
                 WHEN (
                     SELECT COUNT(*) 
@@ -97,6 +100,11 @@ export const getUserListRepo = async ({
         );
     }
 
+    if (progress) {
+        query += ` AND progress = ?`;
+        queryParams.push(progress);
+    }
+
     // Restrict access for non-admin users
     if (userRole !== 'admin') {
         query +=
@@ -137,6 +145,7 @@ export const getUserDetailRepo = async (userId: string) => {
     DATE_FORMAT(u.dob, "%Y-%m-%d") AS dob, 
     u.profileURL, 
     u.status, 
+    u.progress,
     u.role,
     u.isTempPassword,
     u.createdBy, 
@@ -365,6 +374,20 @@ export const updateRoleRepo = async ({
     const query = `UPDATE users SET role = ? WHERE userId IN (?)`;
 
     const queryResponse = await executeQuery(query, [role, clientIDs]);
+
+    return queryResponse.affectedRows;
+};
+
+export const updateProgressRepo = async ({
+    clientIDs,
+    progress,
+}: {
+    clientIDs: string[];
+    progress: string;
+}) => {
+    const query = `UPDATE users SET progress = ? WHERE userId IN (?)`;
+
+    const queryResponse = await executeQuery(query, [progress, clientIDs]);
 
     return queryResponse.affectedRows;
 };

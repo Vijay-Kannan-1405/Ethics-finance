@@ -12,6 +12,7 @@ import {
     updateDocumentRepo,
     updateHandlerRepo,
     updateMortgageRepo,
+    updateProgressRepo,
     updateRoleRepo,
     updateUserRepo,
 } from '../repository/management';
@@ -31,6 +32,7 @@ export const getUserListService: IService<string> = async (data) => {
         role: data.role,
         filter: data.filter,
         status: data.status,
+        progress: data.progress,
     });
 
     return result;
@@ -140,6 +142,17 @@ export const updateRoleService: IService<string> = async (data) => {
     const result = await updateRoleRepo({
         clientIDs: data.clientIDs,
         role: data.role,
+    });
+
+    if (!result) throw createError(400, messages.responses.handlerUpdateFailed);
+
+    return messages.responses.handlerUpdated;
+};
+
+export const updateProgressService: IService<string> = async (data) => {
+    const result = await updateProgressRepo({
+        clientIDs: data.clientIDs,
+        progress: data.progress,
     });
 
     if (!result) throw createError(400, messages.responses.handlerUpdateFailed);
