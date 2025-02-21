@@ -39,6 +39,7 @@ export const TextField = ({
     startIcon,
     endIcon,
     onChange,
+    onKeyPress,
     className,
     disableFilter = false,
     maxLength = 19,
@@ -66,6 +67,7 @@ export const TextField = ({
     | 'onChange'
     | 'disableFilter'
     | 'maxLength'
+    | 'onKeyPress'
 > &
     Required<Pick<IFormField, 'name' | 'type' | 'onChange'>>) => {
     const [show, setShow] = useState(
@@ -181,6 +183,7 @@ export const TextField = ({
     };
 
     const filterNumericInput = (event: KeyboardEvent<HTMLInputElement>) => {
+        onKeyPress?.(event);
         if (type === 'number') {
             const char = String.fromCharCode(event.charCode);
             if (

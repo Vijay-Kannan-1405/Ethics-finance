@@ -23,7 +23,6 @@ export const getUserListRepo = async ({
     // Fetch the role of the current user
     const roleQuery = `SELECT role FROM users WHERE userId = ?`;
     const roleResponse = await executeQuery(roleQuery, [userId]);
-
     const userRole = roleResponse.length > 0 ? roleResponse[0].role : '';
 
     // Optimized query using LEFT JOINs
@@ -35,9 +34,33 @@ export const getUserListRepo = async ({
             DATE_FORMAT(u.dob, "%Y-%m-%d") AS dob, 
             u.profileURL, u.status, u.role, u.createdBy, u.createdAt, u.updatedAt,
             CASE 
-                WHEN COUNT(CASE WHEN ud.docType = 'photoID' AND ud.status = 'approved' THEN 1 END) > 0
-                AND COUNT(CASE WHEN ud.docType = 'videoID' AND ud.status = 'approved' THEN 1 END) > 0
-                THEN 'verified'
+                WHEN (
+                    SELECT COUNT(*) 
+                    FROM users_document AS ud 
+                    WHERE ud.userId = u.userId 
+                        AND ud.isDeleted = 0
+                        AND ((ud.docType = 'photoID' AND ud.status = 'approved') 
+                        OR (ud.docType = 'videoID' AND ud.status = 'approved'))
+                ) = 2 THEN 'verified'
+                
+                WHEN EXISTS (
+                    SELECT 1 
+                    FROM users_document AS ud 
+                    WHERE ud.userId = u.userId 
+                        AND ud.isDeleted = 0 
+                        AND ud.docType IN ('photoID', 'videoID') 
+                        AND ud.status = 'rejected'
+                ) THEN 'rejected'
+                
+                WHEN EXISTS (
+                    SELECT 1 
+                    FROM users_document AS ud 
+                    WHERE ud.userId = u.userId 
+                        AND ud.isDeleted = 0 
+                        AND ud.docType IN ('photoID', 'videoID') 
+                        AND ud.status = 'pending'
+                ) THEN 'underReview'
+                
                 ELSE 'pending'
             END AS idVerified,
             CASE 
@@ -80,7 +103,8 @@ export const getUserListRepo = async ({
             userRole === 'introducer'
                 ? ' AND u.createdBy = ?'
                 : ' AND (u.createdBy = ? OR u.handlerId = ?)';
-        queryParams.push(userId, userId);
+        queryParams.push(userId);
+        if (userRole !== 'introducer') queryParams.push(userId);
     }
 
     // Group by user to aggregate document data properly
@@ -91,9 +115,12 @@ export const getUserListRepo = async ({
         if (status === 'verified') {
             query += ` HAVING idVerified = 'verified' AND docStatus = 'verified'`;
         } else if (status === 'pending') {
-            query += ` HAVING idVerified != 'verified' OR docStatus != 'verified'`;
+            query += ` HAVING (idVerified != 'verified' OR docStatus != 'verified')`;
         }
     }
+
+    // Order by user ID descending
+    query += ` ORDER BY u.id DESC`;
 
     // Execute query
     const queryResponse = await executeQuery(query, queryParams);
@@ -168,6 +195,25 @@ export const getUserDetailRepo = async (userId: string) => {
                 AND ((ud.docType = 'photoID' AND ud.status = 'approved') 
                 OR (ud.docType = 'videoID' AND ud.status = 'approved'))
         ) = 2 THEN 'verified'
+        
+        WHEN EXISTS (
+            SELECT 1 
+            FROM users_document AS ud 
+            WHERE ud.userId = u.userId 
+                AND ud.isDeleted = 0 
+                AND ud.docType IN ('photoID', 'videoID') 
+                AND ud.status = 'rejected'
+        ) THEN 'rejected'
+        
+        WHEN EXISTS (
+            SELECT 1 
+            FROM users_document AS ud 
+            WHERE ud.userId = u.userId 
+                AND ud.isDeleted = 0 
+                AND ud.docType IN ('photoID', 'videoID') 
+                AND ud.status = 'pending'
+        ) THEN 'underReview'
+        
         ELSE 'pending'
     END AS idVerified,
 
@@ -183,7 +229,8 @@ export const getUserDetailRepo = async (userId: string) => {
         ) >= 3 THEN 'verified'
 
         WHEN EXISTS (
-            SELECT 1 FROM users_document AS ud 
+            SELECT 1 
+            FROM users_document AS ud 
             WHERE ud.userId = u.userId 
                 AND ud.isDeleted = 0 
                 AND ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') 
@@ -191,7 +238,8 @@ export const getUserDetailRepo = async (userId: string) => {
         ) THEN 'rejected'
         
         WHEN EXISTS (
-            SELECT 1 FROM users_document AS ud 
+            SELECT 1 
+            FROM users_document AS ud 
             WHERE ud.userId = u.userId 
                 AND ud.isDeleted = 0 
                 AND ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') 
@@ -203,8 +251,7 @@ export const getUserDetailRepo = async (userId: string) => {
 
 FROM users AS u 
 LEFT JOIN addresses AS a ON a.userId = u.userId 
-WHERE u.userId = ?;
-`;
+WHERE u.userId = ?`;
 
     const queryResponse = await executeQuery(query, [userId]);
     const detail = queryResponse[0];

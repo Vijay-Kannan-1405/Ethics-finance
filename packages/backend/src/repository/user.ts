@@ -375,73 +375,123 @@ export const getMessagesRepo = async (userId: string) => {
     const roleResponse = await executeQuery(roleQuery, [userId]);
     const userRole = roleResponse.length > 0 ? roleResponse[0].role : '';
 
-    let query = `
-        SELECT 
-            m.conversationId AS conversationId,
-            sender.userId AS senderId,
-            sender.name AS senderName,
-            sender.email AS senderEmail,
-            receiver.userId AS receiverId,
-            receiver.name AS receiverName,
-            receiver.email AS receiverEmail,
-            k.publicKey,
+    const query = `
+SELECT 
+    m.conversationId,
+    CASE 
+        WHEN m.senderId = ? THEN m.receiverId
+        ELSE m.senderId
+    END AS userId,
+    CASE 
+        WHEN m.senderId = ? THEN receiver.name
+        ELSE sender.name
+    END AS name,
+    CASE 
+        WHEN m.senderId = ? THEN receiver.email
+        ELSE sender.email
+    END AS email,
+    k.publicKey,
+    COUNT(CASE WHEN m.receiverId = ? AND m.isRead = 0 THEN 1 END) AS unreadCount,
+    (
+        SELECT JSON_ARRAYAGG(
+            JSON_OBJECT(
+                'encryptedData', m2.encryptedData,
+                'iv', m2.iv,
+                'symmetricKey', 
+                    CASE 
+                        WHEN m2.senderId = ? THEN m2.senderSymmetricKey
+                        ELSE m2.receiverSymmetricKey
+                    END,
+                'senderId', m2.senderId,
+                'receiverId', m2.receiverId,
+                'isRead', m2.isRead,
+                'createdAt', m2.createdAt
+            )
+        )
+        FROM messages m2
+        WHERE m2.conversationId = m.conversationId
+        ORDER BY m2.createdAt ASC
+    ) AS messages,
+    JSON_OBJECT(
+        'encryptedData', last_msg.encryptedData,
+        'iv', last_msg.iv,
+        'symmetricKey', 
             CASE 
-                WHEN COUNT(m.conversationId) = 0 THEN JSON_ARRAY()
-                ELSE JSON_ARRAYAGG(
-                    JSON_OBJECT(
-                        'encryptedData', m.encryptedData,
-                        'iv', m.iv,
-                        'symmetricKey', 
-                            CASE 
-                                WHEN m.senderId = ? THEN m.senderSymmetricKey
-                                ELSE m.receiverSymmetricKey 
-                            END,
-                        'isRead', m.isRead,
-                        'createdAt', m.createdAt
-                    )
-                )
-            END AS messages
-        FROM messages AS m
-        LEFT JOIN users AS sender ON sender.userId = m.senderId
-        LEFT JOIN users AS receiver ON receiver.userId = m.receiverId
-        LEFT JOIN ${process.env.KEY_DATABASE_NAME}.keyPair AS k ON k.userId = m.receiverId`;
+                WHEN last_msg.senderId = ? THEN last_msg.senderSymmetricKey
+                ELSE last_msg.receiverSymmetricKey
+            END,
+        'senderId', last_msg.senderId,
+        'receiverId', last_msg.receiverId,
+        'isRead', last_msg.isRead,
+        'createdAt', last_msg.createdAt
+    ) AS lastMessage
+FROM messages AS m
+LEFT JOIN users AS sender ON sender.userId = m.senderId
+LEFT JOIN users AS receiver ON receiver.userId = m.receiverId
+LEFT JOIN ${process.env.KEY_DATABASE_NAME}.keyPair AS k ON k.userId = 
+    CASE 
+        WHEN m.senderId = ? THEN m.receiverId
+        ELSE m.senderId
+    END
+LEFT JOIN (
+    SELECT 
+        m2.conversationId,
+        m2.encryptedData,
+        m2.iv,
+        m2.senderSymmetricKey,
+        m2.receiverSymmetricKey,
+        m2.senderId,
+        m2.receiverId,
+        m2.isRead,
+        m2.createdAt
+    FROM messages AS m2
+    WHERE m2.createdAt = (
+        SELECT MAX(m3.createdAt)
+        FROM messages AS m3
+        WHERE m3.conversationId = m2.conversationId
+    )
+) AS last_msg ON last_msg.conversationId = m.conversationId
+WHERE m.senderId = ? OR m.receiverId = ?
+GROUP BY m.conversationId,
+         CASE 
+             WHEN m.senderId = ? THEN m.receiverId
+             ELSE m.senderId
+         END,
+         CASE 
+             WHEN m.senderId = ? THEN receiver.name
+             ELSE sender.name
+         END,
+         CASE 
+             WHEN m.senderId = ? THEN receiver.email
+             ELSE sender.email
+         END,
+         k.publicKey
+ORDER BY MAX(m.createdAt) DESC`;
 
-    const queryParams: any[] = [userId]; // For symmetricKey CASE
-
-    // Exclude current user from appearing as a standalone user entry, but include their messages
-    query += ` WHERE (m.senderId = ? OR m.receiverId = ?)`;
-    queryParams.push(userId, userId);
-
-    if (userRole !== 'admin') {
-        // For non-admins, additional restrictions based on role
-        query += ` AND (
-            sender.userId != ? AND (
-                receiver.createdBy = ? OR receiver.handlerId = ?
-            )
-            OR
-            receiver.userId != ? AND (
-                sender.createdBy = ? OR sender.handlerId = ?
-            )
-        )`;
-        queryParams.push(userId, userId, userId, userId, userId, userId);
-    }
-
-    query += `
-        GROUP BY m.conversationId, sender.userId, sender.name, sender.email, receiver.userId, receiver.name, receiver.email, k.publicKey
-        ORDER BY MAX(m.createdAt) DESC`;
+    const queryParams: any[] = [
+        userId, // SELECT userId CASE
+        userId, // SELECT name CASE
+        userId, // SELECT email CASE
+        userId, // unreadCount CASE (receiverId = userId)
+        userId, // messages symmetricKey CASE
+        userId, // lastMessage symmetricKey CASE
+        userId, // publicKey CASE
+        userId, // WHERE senderId
+        userId, // WHERE receiverId
+        userId, // GROUP BY userId CASE
+        userId, // GROUP BY name CASE
+        userId, // GROUP BY email CASE
+    ];
 
     const queryResponse = await executeQuery(query, queryParams);
 
-    // Fetch users with no messages (for non-admins, filter by createdBy or handlerId)
+    // Fetch users with no messages
     let noMessagesQuery = `
         SELECT 
             CONCAT(u.userId, '-', ?) AS conversationId,
-            u.userId AS senderId,
-            u.name AS senderName,
-            u.email AS senderEmail,
-            u.userId AS receiverId,
-            u.name AS receiverName,
-            u.email AS receiverEmail,
+            u.userId AS userId,
+            u.name AS name,
+            u.email AS email,
             k.publicKey,
             JSON_ARRAY() AS messages
         FROM users AS u
@@ -449,10 +499,11 @@ export const getMessagesRepo = async (userId: string) => {
         WHERE u.userId != ?
         AND NOT EXISTS (
             SELECT 1 FROM messages AS m 
-            WHERE m.senderId = u.userId OR m.receiverId = u.userId
+            WHERE (m.senderId = u.userId AND m.receiverId = ?) 
+               OR (m.receiverId = u.userId AND m.senderId = ?)
         )`;
 
-    const noMessagesParams: any[] = [userId, userId];
+    const noMessagesParams: any[] = [userId, userId, userId, userId];
 
     if (userRole !== 'admin') {
         noMessagesQuery += ` AND (u.createdBy = ? OR u.handlerId = ?)`;
@@ -464,7 +515,7 @@ export const getMessagesRepo = async (userId: string) => {
         noMessagesParams
     );
 
-    // Combine results (users with messages + users with no messages)
+    // Combine results
     return [...queryResponse, ...noMessagesResponse];
 };
 

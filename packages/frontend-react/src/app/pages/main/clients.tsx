@@ -50,23 +50,39 @@ export default () => {
                                       type="checkbox"
                                       className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
                                       checked={
-                                          data.length !== 0 &&
-                                          selectedIDs.length === data.length
+                                          selectedIDs.length !== 0 &&
+                                          selectedIDs.length ===
+                                              data.filter(
+                                                  (u) =>
+                                                      u.idVerified ===
+                                                      'verified'
+                                              ).length
                                       }
                                       onClick={() => {
                                           if (
-                                              selectedIDs.length === data.length
+                                              selectedIDs.length ===
+                                              data.filter(
+                                                  (u) =>
+                                                      u.idVerified ===
+                                                      'verified'
+                                              ).length
                                           )
                                               selectIDs([]);
                                           else
                                               selectIDs(
-                                                  data.map((u) => u.userId)
+                                                  data
+                                                      .filter(
+                                                          (u) =>
+                                                              u.idVerified ===
+                                                              'verified'
+                                                      )
+                                                      .map((u) => u.userId)
                                               );
                                       }}
                                   />
                               </button>
                           ),
-                          cell: (params: { row: { userId: string } }) => (
+                          cell: (params: ILargeRecord) => (
                               <button className="ml-2 flex items-center justify-center">
                                   <input
                                       type="checkbox"
@@ -74,6 +90,9 @@ export default () => {
                                       checked={selectedIDs.includes(
                                           params.row.userId
                                       )}
+                                      disabled={
+                                          params.row.idVerified !== 'verified'
+                                      }
                                       onClick={() =>
                                           selectIDs((prev) => {
                                               let data = [...prev];

@@ -26,6 +26,7 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
             setUser(undefined);
             window.signedIn = false;
             navigate(routes.root);
+            localStorage.clear();
         };
     }, []);
 
@@ -35,7 +36,7 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
 
     return (
         <UserContext.Provider
-            value={{ ...user, loading, currency: '$', updateUser }}
+            value={{ ...user, loading, currency: '£', updateUser }}
         >
             {children}
         </UserContext.Provider>

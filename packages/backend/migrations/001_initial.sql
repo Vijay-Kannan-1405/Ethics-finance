@@ -1,6 +1,6 @@
 USE `ethics_finance`;
 
--- Users Table
+-- Users Table (must come first as it’s referenced by many tables)
 CREATE TABLE
     `users` (
         `id` INT (11) AUTO_INCREMENT PRIMARY KEY,
@@ -13,7 +13,7 @@ CREATE TABLE
         `status` ENUM ('active', 'inactive') NOT NULL DEFAULT 'active',
         `role` ENUM ('admin', 'introducer', 'caseWorker', 'user') NOT NULL DEFAULT 'user',
         `createdBy` CHAR(40) DEFAULT NULL, -- UUID of admin who created the user
-        `handlerId` CHAR(40) DEFAULT NULL, -- UUID of handle
+        `handlerId` CHAR(40) DEFAULT NULL, -- UUID of handler
         `passwordHash` BINARY(60) NOT NULL, -- More efficient for bcrypt hashes
         `secretKey` CHAR(64) NOT NULL, -- SHA256 hash for security token
         `resetPasswordKey` CHAR(64) DEFAULT NULL,
@@ -62,16 +62,16 @@ VALUES
 
 UNLOCK TABLES;
 
--- Verifications
+-- Verifications Table (no foreign keys, can stay as is)
 CREATE TABLE
     `verifications` (
         `id` INT (11) AUTO_INCREMENT,
-        `source` VARCHAR(255) NOT NULL UNIQUE, -- The actual source (email, phoneNumber)
+        `source` VARCHAR(255) NOT NULL UNIQUE,
         `verified` INT (11) NOT NULL DEFAULT 0,
         `code` CHAR(6),
         `isDeleted` INT (11) NOT NULL DEFAULT 0,
-        `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP(),
-        `updatedAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP() ON UPDATE CURRENT_TIMESTAMP(),
+        `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        `updatedAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         PRIMARY KEY (`id`)
     );
 
@@ -94,12 +94,12 @@ UNLOCK TABLES;
 
 CREATE INDEX idx_source ON `verifications` (`source`);
 
--- User service expiry
+-- User Service Expiry Table (references users)
 CREATE TABLE
     `service_expiry` (
         `id` INT (11) AUTO_INCREMENT PRIMARY KEY,
         `userId` CHAR(40) NOT NULL,
-        `serviceName` VARCHAR(40) NOT NULL, -- gas, building insurance, e-certificate, epc
+        `serviceName` VARCHAR(40) NOT NULL,
         `expiryAt` DATE NOT NULL,
         `isDeleted` TINYINT (1) NOT NULL DEFAULT 0,
         `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -108,7 +108,7 @@ CREATE TABLE
         FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
     );
 
--- User Assignment (User-Advisor Mapping)
+-- User Handler Table (references users)
 CREATE TABLE
     `user_handler` (
         `id` INT (11) AUTO_INCREMENT PRIMARY KEY,
@@ -118,12 +118,12 @@ CREATE TABLE
         `isDeleted` TINYINT (1) NOT NULL DEFAULT 0,
         `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
         `updatedAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-        UNIQUE (`userId`, `advisorId`), -- Ensure unique user-advisor pair
+        UNIQUE (`userId`, `advisorId`),
         FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE,
         FOREIGN KEY (`advisorId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
     );
 
--- User Addresses
+-- Addresses Table (references users; no dependency on mortgages yet)
 CREATE TABLE
     `addresses` (
         `id` INT AUTO_INCREMENT PRIMARY KEY,
@@ -140,55 +140,16 @@ CREATE TABLE
         `isDeleted` TINYINT (1) NOT NULL DEFAULT 0,
         `createdAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         `updatedAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-        UNIQUE (`userId`, `addressId`)
+        UNIQUE (`userId`, `addressId`),
+        FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
     );
 
--- User Documents
-CREATE TABLE
-    `users_document` (
-        `id` INT AUTO_INCREMENT PRIMARY KEY,
-        `docId` CHAR(40) NOT NULL UNIQUE,
-        `userId` CHAR(40) NOT NULL,
-        `mortgageId` CHAR(40) DEFAULT NULL,
-        `uploadedBy` CHAR(40) DEFAULT NULL, -- UUID of admin who created the user
-        `docType` VARCHAR(40) NOT NULL,
-        `url` TEXT NOT NULL, -- Use TEXT for long URLs
-        `status` ENUM ('pending', 'approved', 'rejected') NOT NULL DEFAULT 'pending',
-        `verifiedUserId` CHAR(40) DEFAULT NULL,
-        `isDeleted` TINYINT (1) NOT NULL DEFAULT 0,
-        `createdAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        `updatedAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-        FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE,
-        FOREIGN KEY (`uploadedBy`) REFERENCES `users` (`userId`) ON DELETE SET NULL,
-        FOREIGN KEY (`verifiedUserId`) REFERENCES `users` (`userId`) ON DELETE SET NULL,
-        FOREIGN KEY (`mortgageId`) REFERENCES `mortgages` (`mortgageId`) ON DELETE SET NULL
-    );
-
--- User Documents
-CREATE TABLE
-    `messages` (
-        `id` INT AUTO_INCREMENT PRIMARY KEY,
-        `conversationId` CHAR(100) NOT NULL,
-        `senderId` CHAR(40) NOT NULL,
-        `receiverId` CHAR(40) NOT NULL,
-        `encryptedData` TEXT DEFAULT NULL,
-        `iv` TEXT DEFAULT NULL,
-        `senderSymmetricKey` TEXT DEFAULT NULL,
-        `receiverSymmetricKey` TEXT DEFAULT NULL,
-        `isRead` TINYINT (1) NOT NULL DEFAULT 0,
-        `isDeleted` TINYINT (1) NOT NULL DEFAULT 0,
-        `createdAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        `updatedAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-        FOREIGN KEY (`senderId`) REFERENCES `users` (`userId`) ON DELETE CASCADE,
-        FOREIGN KEY (`receiverId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
-    );
-
--- Mortgages
+-- Mortgages Table (references users and potentially addresses)
 CREATE TABLE
     `mortgages` (
         `id` INT AUTO_INCREMENT PRIMARY KEY,
-        `createdBy` CHAR(40) DEFAULT NULL, -- UUID of admin who created the user
-        `mortgageId` CHAR(40) NOT NULL,
+        `createdBy` CHAR(40) DEFAULT NULL,
+        `mortgageId` CHAR(40) NOT NULL UNIQUE, -- Changed to UNIQUE since it’s referenced
         `userId` CHAR(40) NOT NULL,
         `type` ENUM (
             'residential',
@@ -211,12 +172,54 @@ CREATE TABLE
         `amount` DECIMAL(10, 2) NOT NULL,
         `interest` DECIMAL(10, 2) NOT NULL,
         `provider` CHAR(40) NOT NULL,
-        `years` INT(11) NOT NULL,
+        `years` INT (11) NOT NULL,
         `months` TINYINT NOT NULL,
         `renewalDate` DATE NOT NULL,
         `issuedDate` DATE DEFAULT NULL,
         `isDeleted` TINYINT (1) NOT NULL DEFAULT 0,
         `createdAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         `updatedAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-        FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
+        FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE,
+        FOREIGN KEY (`createdBy`) REFERENCES `users` (`userId`) ON DELETE SET NULL,
+        FOREIGN KEY (`addressId`) REFERENCES `addresses` (`addressId`) ON DELETE CASCADE
+    );
+
+-- Users Document Table (references users and mortgages)
+CREATE TABLE
+    `users_document` (
+        `id` INT AUTO_INCREMENT PRIMARY KEY,
+        `docId` CHAR(40) NOT NULL UNIQUE,
+        `userId` CHAR(40) NOT NULL,
+        `mortgageId` CHAR(40) DEFAULT NULL,
+        `uploadedBy` CHAR(40) DEFAULT NULL,
+        `docType` VARCHAR(40) NOT NULL,
+        `url` TEXT NOT NULL,
+        `status` ENUM ('pending', 'approved', 'rejected') NOT NULL DEFAULT 'pending',
+        `verifiedUserId` CHAR(40) DEFAULT NULL,
+        `isDeleted` TINYINT (1) NOT NULL DEFAULT 0,
+        `createdAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        `updatedAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE,
+        FOREIGN KEY (`uploadedBy`) REFERENCES `users` (`userId`) ON DELETE SET NULL,
+        FOREIGN KEY (`verifiedUserId`) REFERENCES `users` (`userId`) ON DELETE SET NULL,
+        FOREIGN KEY (`mortgageId`) REFERENCES `mortgages` (`mortgageId`) ON DELETE SET NULL
+    );
+
+-- Messages Table (references users)
+CREATE TABLE
+    `messages` (
+        `id` INT AUTO_INCREMENT PRIMARY KEY,
+        `conversationId` CHAR(100) NOT NULL,
+        `senderId` CHAR(40) NOT NULL,
+        `receiverId` CHAR(40) NOT NULL,
+        `encryptedData` TEXT DEFAULT NULL,
+        `iv` TEXT DEFAULT NULL,
+        `senderSymmetricKey` TEXT DEFAULT NULL,
+        `receiverSymmetricKey` TEXT DEFAULT NULL,
+        `isRead` TINYINT (1) NOT NULL DEFAULT 0,
+        `isDeleted` TINYINT (1) NOT NULL DEFAULT 0,
+        `createdAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        `updatedAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        FOREIGN KEY (`senderId`) REFERENCES `users` (`userId`) ON DELETE CASCADE,
+        FOREIGN KEY (`receiverId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
     );

@@ -1,46 +1,70 @@
-import { useContext, useEffect, useMemo, useState, useRef } from 'react';
+import {
+    useContext,
+    useEffect,
+    useMemo,
+    useState,
+    useRef,
+    ChangeEvent,
+} from 'react';
 import { useLocation } from 'react-router-dom';
-import { IAllMessages } from 'services/repository/authentication';
 
 //
+import { IAllMessages } from 'services/repository/authentication';
+import { uploadFile } from 'services/repository/authentication';
 import { Avatar } from 'src/app/components/avatar';
 import { TextField } from 'src/app/components/form/textField';
 import SvgIcon from 'src/app/components/svg';
 import { SocketContext, UserContext } from 'src/providers/context';
+import { DialogView } from 'src/app/components/dialog';
+import { FileViewer } from 'src/app/components/fileViewer';
+import { updateIsRead } from 'services/libraries/socket';
+import { Message } from './components/message';
 
-//
+// Assuming this is your file upload API function
 
 export default () => {
     const [currentUser, setCurrentUser] = useState<IAllMessages | null>(null);
     const [message, setMessage] = useState('');
     const [filter, setFilter] = useState('');
-    const user = useContext(UserContext);
+    const [viewFile, setViewFile] = useState<string>('');
+    const [files, setFiles] = useState<File[]>([]); // State for selected files
+    const loggedUser = useContext(UserContext);
     const { messages, sendMessage } = useContext(SocketContext);
     const { state } = useLocation();
     const messagesEndRef = useRef<HTMLDivElement>(null);
+    const fileInputRef = useRef<HTMLInputElement>(null);
 
     const userMessages = useMemo(
-        () => messages[currentUser?.receiverId || '']?.messages || [],
+        () => messages[currentUser?.userId || '']?.messages || [],
         [messages, currentUser]
     );
-
     const users = useMemo(
         () =>
             Object.values(messages).filter((u) =>
-                u.receiverName.toLowerCase().includes(filter)
+                u.name.toLowerCase().includes(filter.toLowerCase())
             ),
         [messages, filter]
     );
 
+    const handleViewFile = (file: string) => setViewFile(file);
+
     const sendMessageCall = async () => {
-        if (!message.trim() || !currentUser) return;
+        if (!message.trim() && files.length === 0) return;
+        if (!currentUser) return;
+
+        const fileURLs = await Promise.all(
+            files.map(async (file) => await uploadFile(file))
+        );
+
         await sendMessage(currentUser.publicKey, {
-            senderId: user?.userId || '',
-            receiverId: currentUser.receiverId,
-            message,
-            files: [],
+            senderId: loggedUser?.userId || '',
+            receiverId: currentUser.userId,
+            message: message.trim(),
+            files: fileURLs,
         });
         setMessage('');
+        setFiles([]);
+        if (fileInputRef.current) fileInputRef.current.value = '';
         scrollToBottom();
     };
 
@@ -48,23 +72,34 @@ export default () => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     };
 
+    const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+        if (e.target.files) {
+            setFiles((prev) => [...prev, ...Array.from(e.target.files || [])]);
+        }
+    };
+
     useEffect(() => {
         if (messages && state?.userId) {
             const selectedUser = messages[state.userId];
             setCurrentUser(selectedUser);
-        } else if (messages.length && !currentUser) {
+        } else if (Object.keys(messages).length && !currentUser) {
             const firstKey = Object.keys(messages)[0];
             setCurrentUser(messages[firstKey]);
         }
     }, [messages, state?.userId]);
 
     useEffect(() => {
-        scrollToBottom();
-    }, [messages[currentUser?.receiverId || '']?.messages?.length]);
+        const timer = setTimeout(() => {
+            scrollToBottom();
+        }, 500);
+        return () => {
+            clearTimeout(timer);
+        };
+    }, [userMessages.length]);
 
     return (
         <div className="flex w-full h-[90dvh] divide-x min-h-full relative">
-            <div className="flex flex-col gap-3 px-2 min-w-[300px] bg-gray-50">
+            <div className="flex flex-col gap-3 px-2 w-[300px] bg-gray-50">
                 <p className="font-bold p-3">Customer Messages</p>
                 <TextField
                     name="filter"
@@ -84,21 +119,38 @@ export default () => {
                 <div className="flex flex-col divide-y max-h-[82vh] overflow-y-auto no-scrollbar">
                     {users.map((user) => (
                         <div
-                            key={user.receiverId}
-                            className={`flex gap-3 items-center p-3 hover:bg-gray-100 rounded-md cursor-pointer ${currentUser?.receiverId === user.receiverId ? 'bg-gray-200' : ''}`}
-                            onClick={() => setCurrentUser(user)}
+                            key={user.userId}
+                            className={`flex gap-3 items-center p-3 hover:bg-gray-100 rounded-md cursor-pointer relative ${
+                                currentUser?.userId === user.userId
+                                    ? 'bg-gray-200'
+                                    : ''
+                            }`}
+                            onClick={() => {
+                                setCurrentUser(user);
+                                updateIsRead({
+                                    senderId: user.userId,
+                                    receiverId: loggedUser?.userId,
+                                    conversationId: user.conversationId,
+                                });
+                            }}
                         >
-                            <Avatar name={user.receiverName} />
-                            <div className="flex flex-col gap-1 flex-1">
-                                <p className="whitespace-nowrap truncate text-sm font-medium">
-                                    {user.receiverName}
+                            <Avatar name={user.name} />
+                            <div className="flex flex-col gap-1 max-w-[150px] w-full">
+                                <p className="text-sm font-medium truncate">
+                                    {user.name}
                                 </p>
-                                <p className="whitespace-nowrap text-sm text-gray-500 truncate">
-                                    {messages[user.receiverId]?.messages?.slice(
-                                        -1
-                                    )?.[0]?.message || 'No messages yet'}
+                                <p className="text-sm text-gray-500 truncate">
+                                    {messages[user.userId]?.lastMessage
+                                        ?.message || 'No messages yet'}
                                 </p>
                             </div>
+                            {messages[user.userId]?.unreadCount ? (
+                                <span className="self-start min-w-4 min-h-4 rounded-full bg-primary-300 flex items-center justify-center text-white text-xs font-bold cursor-pointer">
+                                    {messages[user.userId].unreadCount}
+                                </span>
+                            ) : (
+                                <></>
+                            )}
                         </div>
                     ))}
                 </div>
@@ -108,17 +160,17 @@ export default () => {
                     <div className="flex flex-col h-full">
                         <div className="flex gap-2 justify-between items-center p-3 border-b bg-gray-50">
                             <div className="flex gap-3 items-center">
-                                <Avatar name={currentUser.receiverName} />
+                                <Avatar name={currentUser.name} />
                                 <div className="flex flex-col gap-1">
                                     <p className="text-sm font-medium">
-                                        {currentUser.receiverName}
+                                        {currentUser.name}
                                     </p>
                                     <p className="text-xs text-gray-500">
                                         Online
                                     </p>
                                 </div>
                             </div>
-                            <div className="flex gap-2">
+                            {/* <div className="flex gap-2">
                                 <button className="p-2 hover:bg-gray-200 rounded-md">
                                     <SvgIcon
                                         path="/icons/svg/app/call.svg"
@@ -131,36 +183,47 @@ export default () => {
                                         className="w-5 h-5"
                                     />
                                 </button>
-                            </div>
+                            </div> */}
                         </div>
                         <div className="flex-1 overflow-y-auto p-4 space-y-4 w-full no-scrollbar">
                             {userMessages.map((m, index) => (
-                                <div
-                                    key={index}
-                                    className={`flex flex-col gap-1 p-3 rounded-lg w-fit max-w-[70%] ${
-                                        m.senderId === user?.userId
-                                            ? 'bg-blue-100 ml-auto self-end'
-                                            : 'bg-gray-100 self-start'
-                                    }`}
-                                >
-                                    {m.files?.map((f, i) => (
-                                        <img
-                                            key={i}
-                                            src={f}
-                                            className="w-32 h-32 rounded-md"
-                                            alt="Attached file"
-                                        />
-                                    ))}
-                                    {m.message && (
-                                        <p className="text-sm">{m.message}</p>
+                                <>
+                                    {messages[currentUser.userId]
+                                        ?.unreadCount ===
+                                    userMessages.length - index ? (
+                                        <div
+                                            key={`${m.createdAt}_new`}
+                                            className="inline-flex items-center justify-center min-w-full relative"
+                                        >
+                                            <hr className="w-full h-px my-8 bg-gray-200 border-0 dark:bg-gray-700" />
+                                            <span
+                                                className="absolute p-0.5 px-2 font-medium text-xs text-white bg-green-500 rounded-full -translate-x-1/2 left-1/2 cursor-pointer"
+                                                onClick={() => {
+                                                    updateIsRead({
+                                                        senderId:
+                                                            currentUser.userId,
+                                                        receiverId:
+                                                            loggedUser?.userId,
+                                                        conversationId:
+                                                            currentUser.conversationId,
+                                                    });
+                                                }}
+                                            >
+                                                New
+                                            </span>
+                                        </div>
+                                    ) : (
+                                        <></>
                                     )}
-                                    <p className="text-xs text-gray-500">
-                                        {new Date(m.createdAt).toLocaleString(
-                                            'en-US',
-                                            { hour12: true }
-                                        )}
-                                    </p>
-                                </div>
+                                    <Message
+                                        key={m.createdAt}
+                                        setViewFile={setViewFile}
+                                        alter={
+                                            m.senderId === loggedUser?.userId
+                                        }
+                                        message={m}
+                                    />
+                                </>
                             ))}
                             <div
                                 ref={messagesEndRef}
@@ -168,20 +231,42 @@ export default () => {
                             />
                         </div>
                         <div className="flex gap-2 p-3 items-center border-t">
-                            <button className="p-2 hover:bg-gray-200 rounded-md">
-                                <SvgIcon
-                                    path="/icons/svg/app/pin.svg"
-                                    className="w-6 h-6"
+                            <div className="relative">
+                                <button
+                                    className="p-2 hover:bg-gray-200 rounded-md"
+                                    onClick={() =>
+                                        fileInputRef.current?.click()
+                                    }
+                                >
+                                    <SvgIcon
+                                        path="/icons/svg/app/pin.svg"
+                                        className="w-6 h-6"
+                                    />
+                                </button>
+                                <input
+                                    type="file"
+                                    ref={fileInputRef}
+                                    onChange={handleFileChange}
+                                    multiple
+                                    className="hidden"
+                                    accept="image/*,.pdf"
                                 />
-                            </button>
+                                {files.length ? (
+                                    <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primary-300 flex items-center justify-center text-white text-xs font-bold cursor-pointer">
+                                        {files.length}
+                                    </span>
+                                ) : (
+                                    <></>
+                                )}
+                            </div>
                             <TextField
                                 name="message"
                                 type="text"
                                 value={message}
                                 onChange={(field) => setMessage(field.value)}
-                                // onKeyPress={(e) =>
-                                //     e.key === 'Enter' && sendMessageCall()
-                                // }
+                                onKeyPress={(e) =>
+                                    e.key === 'Enter' && sendMessageCall()
+                                }
                                 noError={true}
                                 size="py-2 px-3 flex-1"
                                 placeHolder="Type your message..."
@@ -209,6 +294,13 @@ export default () => {
                     </div>
                 )}
             </div>
+            <DialogView
+                open={!!viewFile}
+                close={() => handleViewFile('')}
+                contentClass="!bg-black !bg-opacity-50 !border-none"
+            >
+                <FileViewer url={viewFile} />
+            </DialogView>
         </div>
     );
 };

@@ -1,4 +1,4 @@
-import { Request } from '../libraries/api';
+import { Request, updatePublicKey } from '../libraries/api';
 import { calculateFileChecksum, encrypt } from './utils';
 
 //
@@ -16,6 +16,7 @@ export const login = (payload: { email: string; password: string }) =>
                 message: res.message,
             });
         }
+        updatePublicKey();
         return res;
     });
 
@@ -249,13 +250,12 @@ export const getMessages = (): Promise<Record<string, IAllMessages>> =>
 
 export interface IAllMessages {
     conversationId: string;
-    senderId: string;
-    senderName: string;
-    senderEmail: string;
-    receiverId: string;
-    receiverName: string;
-    receiverEmail: string;
+    userId: string;
+    name: string;
+    email: string;
     publicKey: string;
+    unreadCount: number;
+    lastMessage: IMessage;
     messages: IMessage[];
 }
 

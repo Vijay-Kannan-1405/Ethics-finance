@@ -164,14 +164,12 @@ export default () => {
                                       label: 'Number of Bedrooms',
                                       placeHolder: 'Select number of bedrooms',
                                       type: 'select',
-                                      options: [
-                                          { id: '1', label: '1 Bedroom' },
-                                          { id: '2', label: '2 Bedrooms' },
-                                          { id: '3', label: '3 Bedrooms' },
-                                          { id: '4', label: '4 Bedrooms' },
-                                          { id: '5', label: '5 Bedrooms' },
-                                          { id: '6', label: '6 Bedrooms' },
-                                      ],
+                                      options: new Array(7)
+                                          .fill(undefined)
+                                          .map((_, index) => ({
+                                              id: index + 1,
+                                              label: `${index + 1} Bedroom${index + 1 === 1 ? '' : 's'}`,
+                                          })),
                                       value: data?.bedRooms || '',
                                       required: true,
                                       requiredLabel:

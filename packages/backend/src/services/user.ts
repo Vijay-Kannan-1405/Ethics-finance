@@ -550,7 +550,13 @@ export const getMessagesService: IService<any> = async (data) => {
                     ? JSON.parse(user.messages)
                     : user.messages;
         }
-        formatMessages[user.receiverId] = user;
+        if (user.lastMessage) {
+            user.lastMessage =
+                typeof user.lastMessage == 'string'
+                    ? JSON.parse(user.lastMessage)
+                    : user.lastMessage;
+        }
+        formatMessages[user.userId] = user;
     }
 
     return formatMessages;

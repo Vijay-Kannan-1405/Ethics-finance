@@ -237,43 +237,87 @@ export const decryptData = async (
     encryptedData: string,
     iv: string
 ) => {
-    const privateKeyBase64 = localStorage.getItem('privateKey')!;
-    if (privateKeyBase64) {
-        const binaryString = atob(privateKeyBase64);
-        const binaryData = Uint8Array.from(binaryString, (char) =>
-            char.charCodeAt(0)
-        );
-        const privateKey = await window.crypto.subtle.importKey(
-            'pkcs8',
-            binaryData,
-            { name: 'RSA-OAEP', hash: 'SHA-256' },
-            false,
-            ['decrypt']
-        );
-        const symmetricKeyRaw = await crypto.subtle.decrypt(
-            { name: 'RSA-OAEP' },
-            privateKey,
-            Uint8Array.from(atob(encryptedSymmetricKey), (c) => c.charCodeAt(0))
-        );
+    try {
+        const privateKeyBase64 = localStorage.getItem('privateKey')!;
+        if (privateKeyBase64) {
+            const binaryString = atob(privateKeyBase64);
+            const binaryData = Uint8Array.from(binaryString, (char) =>
+                char.charCodeAt(0)
+            );
+            const privateKey = await window.crypto.subtle.importKey(
+                'pkcs8',
+                binaryData,
+                { name: 'RSA-OAEP', hash: 'SHA-256' },
+                false,
+                ['decrypt']
+            );
+            const symmetricKeyRaw = await crypto.subtle.decrypt(
+                { name: 'RSA-OAEP' },
+                privateKey,
+                Uint8Array.from(atob(encryptedSymmetricKey), (c) =>
+                    c.charCodeAt(0)
+                )
+            );
+            const symmetricKey = await crypto.subtle.importKey(
+                'raw',
+                symmetricKeyRaw,
+                { name: 'AES-GCM' },
+                false,
+                ['decrypt']
+            );
+            const decryptedData = await crypto.subtle.decrypt(
+                {
+                    name: 'AES-GCM',
+                    iv: Uint8Array.from(atob(iv), (c) => c.charCodeAt(0)),
+                },
+                symmetricKey,
+                Uint8Array.from(atob(encryptedData), (c) => c.charCodeAt(0))
+            );
 
-        const symmetricKey = await crypto.subtle.importKey(
-            'raw',
-            symmetricKeyRaw,
-            { name: 'AES-GCM' },
-            false,
-            ['decrypt']
-        );
-
-        const decryptedData = await crypto.subtle.decrypt(
-            {
-                name: 'AES-GCM',
-                iv: Uint8Array.from(atob(iv), (c) => c.charCodeAt(0)),
-            },
-            symmetricKey,
-            Uint8Array.from(atob(encryptedData), (c) => c.charCodeAt(0))
-        );
-
-        return JSON.parse(new TextDecoder().decode(decryptedData));
+            return JSON.parse(new TextDecoder().decode(decryptedData));
+        }
+        return {};
+    } catch {
+        return {};
     }
-    return {};
+};
+
+export const getFriendlyTimestamp = (createdAt: string) => {
+    const messageDate = new Date(createdAt);
+    const now = new Date();
+    const diffMs = now.getTime() - messageDate.getTime();
+    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+    // Options for time formatting
+    const timeOptions: Intl.DateTimeFormatOptions = {
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+    };
+
+    // Today
+    if (diffDays === 0) {
+        return `Today at ${messageDate.toLocaleString('en-US', timeOptions)}`;
+    }
+
+    // Yesterday
+    if (diffDays === 1) {
+        return `Yesterday at ${messageDate.toLocaleString('en-US', timeOptions)}`;
+    }
+
+    // Within the last week (show day of the week)
+    if (diffDays < 7) {
+        const dayOptions: Intl.DateTimeFormatOptions = {
+            weekday: 'long', // e.g., "Monday"
+        };
+        return `${messageDate.toLocaleString('en-US', dayOptions)} at ${messageDate.toLocaleString('en-US', timeOptions)}`;
+    }
+
+    // Older than a week (show full date)
+    const dateOptions: Intl.DateTimeFormatOptions = {
+        month: 'short', // e.g., "Feb"
+        day: 'numeric', // e.g., "20"
+        year: 'numeric', // e.g., "2025"
+    };
+    return `${messageDate.toLocaleString('en-US', dateOptions)} at ${messageDate.toLocaleString('en-US', timeOptions)}`;
 };

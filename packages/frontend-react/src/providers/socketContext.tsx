@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useState } from 'react';
+import { ReactNode, useContext, useEffect, useState } from 'react';
 import {
     connect,
     disconnect,
@@ -8,7 +8,7 @@ import {
     sendMessage as _sendMessage,
     updateIsRead,
 } from 'services/libraries/socket';
-import { SocketContext } from './context';
+import { SocketContext, UserContext } from './context';
 import { socketURL } from 'services/constants';
 import {
     getMessages,
@@ -19,6 +19,7 @@ import { decryptData, encryptMessage } from 'services/repository/utils';
 
 //
 export const SocketProvider = ({ children }: { children: ReactNode }) => {
+    const user = useContext(UserContext);
     const [messages, setMessages] = useState<Record<string, IAllMessages>>({});
 
     const sendMessage = async (key: string, _payload: ILargeRecord) => {
@@ -46,25 +47,19 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
                 const _messages: Record<string, IAllMessages> = {};
                 for (const key in data) {
                     if (!data[key]?.messages) continue;
+                    const message = data[key].lastMessage;
+                    const decryptedMessage = message
+                        ? await decryptData(
+                              message.symmetricKey,
+                              message.encryptedData,
+                              message.iv
+                          )
+                        : {};
                     _messages[key] = {
                         ...data[key],
-                        messages: [] as IMessage[],
+                        lastMessage: { ...message, ...decryptedMessage },
+                        messages: data[key].messages,
                     };
-                    for (const message of data[key].messages) {
-                        const decryptedMessage = await decryptData(
-                            message.symmetricKey,
-                            message.encryptedData,
-                            message.iv
-                        );
-                        _messages[key].messages.push({
-                            ...message,
-                            ...decryptedMessage,
-                            senderId: data[key].senderId,
-                            receiverId: data[key].receiverId,
-                            message: decryptedMessage.message || '',
-                            files: decryptedMessage.files || [],
-                        });
-                    }
                 }
                 setMessages(_messages);
             })
@@ -74,51 +69,52 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     };
 
     useEffect(() => {
-        connect(socketURL);
+        if (user?.userId) {
+            connect(socketURL, user.userId);
 
-        let count = 0;
-        const timer = setInterval(() => {
-            ping(count);
-            count++;
-        }, 10000);
+            let count = 0;
+            const timer = setInterval(() => {
+                ping(count);
+                count++;
+            }, 10000);
 
-        listenMessages((data) => {
-            if (!messages[data.receiverId]) fetchMessages();
-            else
+            listenMessages((data) => {
+                if (!messages[data.receiverId]) fetchMessages();
+                else
+                    setMessages((prev) => {
+                        const newMessages = { ...prev };
+                        newMessages[data.receiverId].messages.push(data);
+                        return newMessages;
+                    });
+            });
+
+            listenMessageUpdates((data) => {
                 setMessages((prev) => {
                     const newMessages = { ...prev };
-                    newMessages[data.receiverId].messages.push(data);
+                    const currentUserId =
+                        data.senderId === user.userId
+                            ? data.receiverId
+                            : data.senderId;
+                    if (
+                        newMessages[currentUserId] &&
+                        newMessages[currentUserId].conversationId ===
+                            data.conversationId &&
+                        user.userId !== data.senderId
+                    ) {
+                        newMessages[currentUserId].unreadCount = 0;
+                    }
                     return newMessages;
                 });
-        });
-
-        listenMessageUpdates((data) => {
-            setMessages((prev) => {
-                const newMessages = { ...prev };
-                if (newMessages[data.senderId]) {
-                    newMessages[data.senderId].messages = newMessages[
-                        data.senderId
-                    ].messages.map((msg) => {
-                        if (
-                            msg.conversationId === data.conversationId &&
-                            msg.receiverId === data.receiverId
-                        ) {
-                            return { ...msg, isRead: 1 };
-                        }
-                        return msg;
-                    });
-                }
-                return newMessages;
             });
-        });
 
-        fetchMessages();
+            fetchMessages();
 
-        return () => {
-            disconnect();
-            clearInterval(timer);
-        };
-    }, []);
+            return () => {
+                disconnect();
+                clearInterval(timer);
+            };
+        }
+    }, [user?.userId]);
 
     return (
         <SocketContext.Provider value={{ messages, sendMessage, updateIsRead }}>
