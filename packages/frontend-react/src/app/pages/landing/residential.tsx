@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import TestimonialsCarousel from 'src/app/components/testimonals';
 
 type MortgageCategory = {
     name: string;
@@ -16,27 +16,27 @@ type MortgageCategory = {
     description: string;
     image1: string;
     image2: string;
+    faqs: { question: string; answer: string }[];
 };
 
 const Residential = () => {
-    const navigate = useNavigate();
     const [activeTab, setActiveTab] = useState<any>('mortgages');
     const [activeIndex, setActiveIndex] = useState(null);
 
-    useEffect(()=> {
+    useEffect(() => {
         const params = new URLSearchParams(location.search);
-        const tabFromURL = params.get("tab");
+        const tabFromURL = params.get('tab');
 
-        if(tabFromURL) {
-            setActiveTab(tabFromURL)
+        if (tabFromURL) {
+            setActiveTab(tabFromURL);
         }
-    },[location])
+    }, [location]);
 
     const tabs = [
-        { id: "mortgages", label: "Mortgages" },
-        { id: "reMortgages", label: "Re-Mortgages" },
-        { id: "firstTimeBuyers", label: "First Time Buyers" },
-        { id: "buyToLetMortgages", label: "Buy-to-let Mortgages" }
+        { id: 'mortgages', label: 'Mortgages' },
+        { id: 'reMortgages', label: 'Re-Mortgages' },
+        { id: 'firstTimeBuyers', label: 'First Time Buyers' },
+        { id: 'buyToLetMortgages', label: 'Buy-to-let Mortgages' },
     ];
 
     const residentialType: Record<string, MortgageCategory> = {
@@ -59,6 +59,32 @@ const Residential = () => {
                 'Navigating the mortgage application process can be complex, but with the right guidance, it can be straightforward and manageable. Mortgage brokers and lenders will assess your financial situation, including income, expenses, credit history, and deposit amount, to determine your borrowing capacity. They will also guide you through the documentation required and provide advice on improving your eligibility. With professional support, you can secure a mortgage that fits your budget and long-term financial plans.',
             image1: 'images/residential_1.svg',
             image2: 'images/residential_2.svg',
+            faqs: [
+                {
+                    question:
+                        'What is the difference between a fixed-rate and a variable-rate mortgage?',
+                    answer: 'A fixed-rate mortgage offers a constant interest rate and monthly payments for a specified period, usually 2 to 5 years. A variable-rate mortgage, on the other hand, has an interest rate that can change over time based on the Bank of England’s base rate or the lender’s standard variable rate, meaning your monthly payments could go up or down.',
+                },
+                {
+                    question:
+                        'How much deposit do I need to buy a house in the UK?',
+                    answer: 'The typical deposit required for a residential mortgage is around 5% to 20% of the property’s purchase price. However, the larger the deposit you can put down, the more likely you are to get a better interest rate and more favorable terms from the lender.',
+                },
+                {
+                    question:
+                        'Can I get a mortgage if I have a poor credit history?',
+                    answer: 'It is possible to get a mortgage with a poor credit history, but it might be more challenging. Lenders may offer you a mortgage with higher interest rates or require a larger deposit. Working with a mortgage broker who specializes in adverse credit can improve your chances of securing a mortgage.',
+                },
+                {
+                    question: 'What is an Agreement in Principle (AIP)?',
+                    answer: 'An Agreement in Principle (AIP) is a document from a lender that gives an estimate of how much you can borrow based on your current financial situation. It is not a formal mortgage offer but can be helpful when making offers on properties, as it shows sellers that you are serious and have the financial means to proceed.',
+                },
+                {
+                    question:
+                        'How long does the mortgage application process take?',
+                    answer: 'The mortgage application process can vary but typically takes between 4 to 8 weeks from application to receiving the mortgage offer. This timeframe can be influenced by factors such as the complexity of your financial situation, the efficiency of the lender, and the time it takes to complete property surveys and legal checks.',
+                },
+            ],
         },
         reMortgages: {
             name: 'Re-Mortgages',
@@ -79,6 +105,29 @@ const Residential = () => {
                 'The process of re-mortgaging typically involves assessing your current financial situation, comparing available mortgage products, and applying for the new mortgage. Lenders will review your income, expenses, credit history, and the current value of your property to determine your eligibility. With careful planning and expert guidance, re-mortgaging can be a straightforward process that provides substantial financial benefits, helping you to manage your mortgage more effectively and achieve your financial goals.',
             image1: 'images/residential_3.svg',
             image2: 'images/residential_2.svg',
+            faqs: [
+                {
+                    question: 'What is re-mortgaging?',
+                    answer: 'Re-mortgaging involves switching your existing mortgage to a new deal, either with your current lender or a different one, without moving home. It can help you save on interest, reduce monthly payments, or release equity from your property.',
+                },
+                {
+                    question: 'When should I consider re-mortgaging?',
+                    answer: 'You should consider re-mortgaging if your current mortgage deal is ending, if you want to take advantage of lower interest rates, if you need to release equity, or if you want to change the terms of your mortgage. It’s also worth considering if your financial situation has improved and you may qualify for better rates.',
+                },
+                {
+                    question: 'What costs are associated with re-mortgaging?',
+                    answer: 'Costs can include early repayment charges on your existing mortgage, arrangement fees for the new mortgage, valuation fees, and legal fees. It’s important to calculate these costs to ensure that re-mortgaging will be financially beneficial for you.',
+                },
+                {
+                    question:
+                        'Can I re-mortgage if I have a fixed-rate mortgage?',
+                    answer: 'Yes, you can re-mortgage if you have a fixed-rate mortgage, but you may incur early repayment charges if you switch before the fixed term ends. It’s crucial to weigh these charges against the potential savings of a new deal.',
+                },
+                {
+                    question: 'How long does the re-mortgaging process take?',
+                    answer: 'The re-mortgaging process typically takes between 4 to 8 weeks, depending on factors such as the complexity of your financial situation, the efficiency of the new lender, and the time required for property valuation and legal checks. Working with a mortgage advisor can help streamline the process.',
+                },
+            ],
         },
         firstTimeBuyers: {
             name: 'First Time Buyers',
@@ -99,6 +148,29 @@ const Residential = () => {
                 'The journey to homeownership begins with assessing your financial situation, including your income, expenses, and savings. It’s essential to determine how much you can afford to borrow and repay each month. Mortgage advisors can provide invaluable assistance by offering tailored advice, helping you understand the available mortgage products, and guiding you through the application process. With careful planning and professional support, first-time buyers can achieve their dream of owning a home and make a sound investment in their future.',
             image1: 'images/residential_3.svg',
             image2: 'images/residential_2.svg',
+            faqs: [
+                {
+                    question:
+                        'What is the minimum deposit required for a first-time buyer?',
+                    answer: 'First-time buyers typically need a deposit of at least 5% to 10% of the property’s purchase price. Some lenders and government schemes might offer more favorable terms with lower deposit requirements.',
+                },
+                {
+                    question: 'What is the Help to Buy scheme?',
+                    answer: 'The Help to Buy scheme is a government initiative that provides equity loans to first-time buyers and existing homeowners, helping them purchase new-build homes with a deposit as low as 5%. The government lends up to 20% of the property price (40% in London), reducing the amount you need to borrow from a mortgage lender.',
+                },
+                {
+                    question: 'Can I get a mortgage with a low credit score?',
+                    answer: 'While a low credit score can make it more challenging to secure a mortgage, it is still possible. Some lenders specialize in offering mortgages to individuals with less-than-perfect credit. You may face higher interest rates and need a larger deposit.',
+                },
+                {
+                    question: 'How do I know how much I can borrow?',
+                    answer: 'Lenders will assess your income, expenses, credit history, and other financial commitments to determine how much you can borrow. A mortgage advisor can help you get an Agreement in Principle (AIP), which provides an estimate of the amount you might be able to borrow.',
+                },
+                {
+                    question: 'What are the additional costs of buying a home?',
+                    answer: 'In addition to your deposit and mortgage repayments, you’ll need to consider other costs such as stamp duty (if applicable), solicitor fees, survey fees, and moving expenses. It’s important to budget for these additional costs to avoid any surprises during the buying process.',
+                },
+            ],
         },
         buyToLetMortgages: {
             name: 'Buy-to-let Mortgages',
@@ -119,32 +191,35 @@ const Residential = () => {
                 'Managing a buy-to-let property involves not just securing the right mortgage but also understanding the responsibilities and costs associated with being a landlord. This includes maintenance, property management, insurance, and compliance with legal requirements such as landlord licensing and safety regulations. A well-chosen buy-to-let mortgage can help optimize your investment returns by minimizing costs and maximizing rental yield. With careful planning and the right support, buy-to-let investors can build a profitable property portfolio that provides steady income and long-term financial growth.',
             image1: 'images/residential_3.svg',
             image2: 'images/residential_2.svg',
+            faqs: [
+                {
+                    question:
+                        'How is a buy-to-let mortgage different from a residential mortgage?',
+                    answer: 'A buy-to-let mortgage is specifically for purchasing properties to rent out, with criteria focused on rental income rather than personal income. It generally requires a larger deposit, higher interest rates, and considers the potential rental income to ensure it covers mortgage repayments.',
+                },
+                {
+                    question:
+                        'What deposit is required for a buy-to-let mortgage?',
+                    answer: 'The typical deposit for a buy-to-let mortgage is at least 25% of the property’s value. However, this can vary depending on the lender and your financial situation. Some lenders may require higher deposits based on the property’s location and rental market conditions.',
+                },
+                {
+                    question:
+                        'Can I get a buy-to-let mortgage if I am a first-time landlord?',
+                    answer: 'Yes, many lenders offer buy-to-let mortgages to first-time landlords. However, they may have stricter criteria and require a larger deposit or higher rental income coverage. Working with a mortgage advisor can help you find suitable options.',
+                },
+                {
+                    question:
+                        'How much rental income do I need to qualify for a buy-to-let mortgage?',
+                    answer: 'Lenders typically require that the rental income from the property be 125% to 145% of the mortgage payments. This ensures that the rental income can cover the mortgage and other associated costs, providing a buffer for potential vacancies and maintenance expenses.',
+                },
+                {
+                    question:
+                        'What are the tax implications of a buy-to-let property?',
+                    answer: 'Income from a buy-to-let property is subject to income tax. Additionally, there may be capital gains tax if you sell the property for a profit. Mortgage interest tax relief has been phased out and replaced with a tax credit based on 20% of your mortgage interest payments. It’s important to seek advice from a tax professional to understand all tax obligations and benefits.',
+                },
+            ],
         },
     };
-
-    const faqs = [
-        {
-            question:
-                'What is the difference between a fixed-rate and a variable-rate mortgage?',
-            answer: "A fixed-rate mortgage offers a constant interest rate and monthly payments for a specified period, usually 2 to 5 years. A variable-rate mortgage, on the other hand, has an interest rate that can change over time based on the Bank of England's base rate or the lender's standard variable rate, meaning your monthly payments could go up or down.",
-        },
-        {
-            question: 'How much deposit do I need to buy a house in the UK?',
-            answer: 'Answer for deposit question.',
-        },
-        {
-            question: 'Can I get a mortgage if I have a poor credit history?',
-            answer: 'Answer for poor credit history question.',
-        },
-        {
-            question: 'What is an Agreement in Principle (AIP)?',
-            answer: 'Answer for AIP question.',
-        },
-        {
-            question: 'How long does the mortgage application process take?',
-            answer: 'Answer for mortgage process time question.',
-        },
-    ];
 
     const toggleFAQ = (index: any) => {
         setActiveIndex(index === activeIndex ? null : index);
@@ -180,7 +255,7 @@ const Residential = () => {
                                 |
                             </p>
                             <p className="text-base md:text-xl text-white font-medium ">
-                            {residentialType?.[activeTab]?.name}
+                                {residentialType?.[activeTab]?.name}
                             </p>
                         </div>
                         <motion.p
@@ -192,7 +267,10 @@ const Residential = () => {
                             Residential {residentialType?.[activeTab]?.name}
                         </motion.p>
 
-                        <a href='/contact' className="app-secondary-button-fill h-12 w-fit">
+                        <a
+                            href="/contact"
+                            className="app-secondary-button-fill h-12 w-fit"
+                        >
                             Contact Us
                         </a>
                     </div>
@@ -200,36 +278,38 @@ const Residential = () => {
             </div>
 
             <div className="px-4 md:px-10 lg:px-20">
-            <div className="w-full bg-[#F5F5F7]">
-                {/* Tabs */}
-                <div className="flex items-center p-2  w-full lg:w-3/4 overflow-auto mt-10">
-                    {tabs.map((tab) => (
-                        <button
-                            key={tab.id}
-                            className={`text-gray-500 hover:text-primary-400 px-2 md:px-6 py-2 rounded font-semibold text-xs md:text-xl ${
-                                activeTab === tab.id ? "text-primary-400 bg-white" : ""
-                            }`}
-                            onClick={() => setActiveTab(tab.id)}
-                        >
-                            {tab.label}
-                        </button>
-                    ))}
+                <div className="w-full  ">
+                    {/* Tabs */}
+                    <div className="flex items-center p-1 bg-[#f1f5f9] w-full lg:w-[700px] overflow-auto mt-14">
+                        {tabs.map((tab) => (
+                            <button
+                                key={tab.id}
+                                className={`text-gray-500  px-1 md:px-6 py-2 rounded font-medium text-xs md:text-base ${
+                                    activeTab === tab.id
+                                        ? 'text-[#020817] bg-white'
+                                        : ''
+                                }`}
+                                onClick={() => setActiveTab(tab.id)}
+                            >
+                                {tab.label}
+                            </button>
+                        ))}
+                    </div>
                 </div>
             </div>
-            </div>
-            <div className='w-full  px-4 md:px-10 lg:px-20'>
-                 {/* Content Section */}
-                 <div className=" py-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    <div className="pr-12">
-                        <h2 className=" text-2xl md:text-4xl font-medium text-[#111827] mb-4">
+            <div className="w-full  px-4 md:px-10 lg:px-20">
+                {/* Content Section */}
+                <div className=" py-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div className="pr-12 items-center mt-12">
+                        <h2 className=" text-2xl md:text-4xl font-medium text-[#020817] mb-6">
                             Residential {residentialType?.[activeTab]?.name}
                         </h2>
-                        <p className="text-[#111827] text-lg mb-4 ">
+                        <p className="text-[#64748b] text-[17px] mb-6 ">
                             {residentialType?.[activeTab]?.firstPara}
                         </p>
-                        <p className="text-[#202124] text-lg">
+                        {/* <p className="text-[#64748b] text-[17px]">
                             {residentialType?.[activeTab]?.secondPara}
-                        </p>
+                        </p> */}
                     </div>
                     <div className="flex justify-center items-center">
                         <img
@@ -242,13 +322,13 @@ const Residential = () => {
             </div>
 
             <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
-                <div className="p-8 bg-primary-300 lg:h-64 ">
+                <div className="p-8 bg-primary-300 lg:h-52 ">
                     <img
                         src={residentialType?.[activeTab]?.card1Image}
                         alt="House in hands"
-                        className="mt-2 mb-8"
+                        className="mt-0 mb-2"
                     />
-                    <p className="text-2xl font-medium">
+                    <p className="text-[18px] font-normal">
                         <span className="text-primary-400">
                             {residentialType?.[activeTab]?.card1Span}
                         </span>{' '}
@@ -256,13 +336,13 @@ const Residential = () => {
                     </p>
                 </div>
 
-                <div className="p-8 bg-primary-300 lg:h-64">
+                <div className="p-8 bg-primary-300 lg:h-52">
                     <img
                         src={residentialType?.[activeTab]?.card2Image}
                         alt="House in hands"
-                        className="mt-2 mb-8"
+                        className="mt-0 mb-2"
                     />
-                    <p className="text-2xl font-medium">
+                    <p className="text-[18px] font-normal">
                         <span className="text-primary-400">
                             {residentialType?.[activeTab]?.card2Span}
                         </span>{' '}
@@ -271,7 +351,7 @@ const Residential = () => {
                 </div>
             </div>
 
-            <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20">
+            <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 text-[#64748b] text-[16px]  ">
                 <p>{residentialType?.[activeTab]?.description}</p>
             </div>
 
@@ -311,7 +391,8 @@ const Residential = () => {
 
                             {/* Right Section */}
                             <div className="lg:w-[50%] flex items-center justify-center">
-                                <a href='/contact'
+                                <a
+                                    href="/contact"
                                     className="app-secondary-button-fill h-12 w-fit !bg-white hover:!bg-black mt-12"
                                     // className="mt-4 px-6 py-2 bg-white text-green-700 font-semibold  rounded font-semibold-lg shadow-lg hover:bg-gray-200"
                                 >
@@ -324,22 +405,30 @@ const Residential = () => {
                 <div className="green-linear h-[300px] sm:h-[285px] md:h-[285px]" />
             </div>
 
-            <div className="bg-[#1C1C1C] h-auto text-white flex flex-col  py-16 px-4 md:px-20">
-                <h1 className="text-5xl font-medium mb-16">
+            <div className="bg-[#1C1C1C] text-white flex flex-col py-16 px-4 md:px-10 lg:px-20">
+                <motion.h1
+                    className="text-3xl sm:text-4xl md:text-[34px] font-medium mb-12 md:mb-14"
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5 }}
+                >
                     Frequently Asked Questions
-                </h1>
+                </motion.h1>
                 <div className="w-full space-y-4">
-                    {faqs.map((faq, index) => (
-                        <div
+                    {residentialType?.[activeTab]?.faqs.map((faq, index) => (
+                        <motion.div
                             key={index}
                             className="border-b border-gray-700 pb-4 last:border-b-0 w-full"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ duration: 0.3, delay: index * 0.1 }}
                         >
                             <div
-                                className="flex justify-between items-center cursor-pointer"
+                                className="flex justify-between items-center cursor-pointer p-3 sm:p-4"
                                 onClick={() => toggleFAQ(index)}
                             >
                                 <h2
-                                    className={`text-xl font-medium ${
+                                    className={`text-lg sm:text-xl font-medium transition-colors duration-300 ${
                                         index === activeIndex
                                             ? 'text-primary-300'
                                             : 'text-white'
@@ -347,37 +436,57 @@ const Residential = () => {
                                 >
                                     {faq.question}
                                 </h2>
-                                <button>
-                                    {index === activeIndex ? (
-                                        <img
-                                            src="icons/svg/close.svg"
-                                            alt="close"
-                                        />
-                                    ) : (
-                                        <img
-                                            src="icons/svg/add.svg"
-                                            alt="add"
-                                        />
-                                    )}
-                                </button>
+                                <motion.button
+                                    initial={{ rotate: 0 }}
+                                    animate={{
+                                        rotate: index === activeIndex ? 45 : 0,
+                                    }}
+                                    transition={{ duration: 0.3 }}
+                                >
+                                    <img
+                                        src={
+                                            index === activeIndex
+                                                ? 'icons/svg/close.svg'
+                                                : 'icons/svg/add.svg'
+                                        }
+                                        alt={
+                                            index === activeIndex
+                                                ? 'close'
+                                                : 'add'
+                                        }
+                                        className="w-5 h-5 sm:w-6 sm:h-6"
+                                    />
+                                </motion.button>
                             </div>
                             {index === activeIndex && (
-                                <p className="mt-3 text-[#FFFFFFB2] text-xl">
+                                <motion.p
+                                    className="mt-3 text-[#FFFFFFB2] text-base sm:text-lg md:text-xl px-4"
+                                    initial={{ opacity: 0, y: -10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.3 }}
+                                >
                                     {faq.answer}
-                                </p>
+                                </motion.p>
                             )}
-                        </div>
+                        </motion.div>
                     ))}
                 </div>
             </div>
-            <div className='w-full bg-[#DDFA88] py-5 px-3 md:px-10 lg:px-20 h-auto md:h-40 md:flex justify-between items-center mb-20'>
-                <h1 className='text-3xl md:text-5xl text-[#202124]'>Contact with us for <br /> 
-                any advice</h1>
-                <div className='lg:pe-10 mt-5 md:mt-0'>
-                    <h1 className='text-2xl lg:text-5xl md:mb-2 text-[#00482F]'>0190 8046 306</h1>
-                    <p className='text-lg lg:text-2xl text-[#202124]'>Need help? Call us now</p>
+            <div className="w-full bg-[#DDFA88] py-3 px-3 md:px-10 lg:px-20 h-auto md:h-36 md:flex justify-between items-center">
+                <h1 className="text-3xl md:text-4xl text-[#202124]">
+                    Contact with us for <br />
+                    any advice
+                </h1>
+                <div className="lg:pe-10 mt-5 md:mt-0">
+                    <h1 className="text-2xl lg:text-4xl md:mb-2 text-[#00482F]">
+                        0190 8046 306
+                    </h1>
+                    <p className="text-lg lg:text-2xl text-[#202124]">
+                        Need help? Call us now
+                    </p>
                 </div>
             </div>
+            <TestimonialsCarousel />
         </div>
     );
 };

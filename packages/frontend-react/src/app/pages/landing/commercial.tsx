@@ -16,6 +16,7 @@ type MortgageCategory = {
     description: string;
     image1: string;
     image2: string;
+    faqs: { question: string; answer: string }[];
 };
 
 const Commercial = () => {
@@ -58,6 +59,31 @@ const Commercial = () => {
                 'In addition to purchasing new property, commercial mortgages can also be used for refinancing existing loans, releasing equity from owned properties, or funding large-scale renovations and expansions. This flexibility makes commercial mortgages a valuable financial tool for businesses at various stages of development. By leveraging the right mortgage product, businesses can optimize their property investments, manage cash flow more effectively, and create a solid foundation for long-term growth and success.',
             image1: 'images/commercial_1.svg',
             image2: 'images/commercial_2.svg',
+            faqs: [
+                {
+                    question: 'What is a commercial mortgage?',
+                    answer: 'A commercial mortgage is a loan specifically designed for businesses to purchase, refinance, or invest in commercial property. These properties can include office buildings, retail spaces, industrial units, and more. Unlike residential mortgages, commercial mortgages are tailored to the needs of businesses and typically involve more complex application processes and higher deposits.',
+                },
+                {
+                    question:
+                        'How much deposit is required for a commercial mortgage?',
+                    answer: 'The deposit required for a commercial mortgage typically ranges from 20% to 40% of the property’s value. The exact amount depends on various factors, including the type of property, the financial health of the business, and the lender’s criteria. A larger deposit may result in more favorable interest rates and terms.',
+                },
+                {
+                    question: 'Can a new business get a commercial mortgage?',
+                    answer: 'Yes, new businesses can obtain a commercial mortgage, but the process may be more challenging compared to established businesses. Lenders will closely scrutinize the business plan, projected income, and financial stability. A strong business plan and additional security, such as personal guarantees, can improve the chances of securing a mortgage.',
+                },
+                {
+                    question:
+                        'What are the interest rates for commercial mortgages?',
+                    answer: 'Interest rates for commercial mortgages are generally higher than those for residential mortgages, reflecting the increased risk associated with commercial lending. Rates can vary widely based on the lender, the business’s creditworthiness, the property’s value, and other factors. It is advisable to compare offers from different lenders to find the most competitive rates.',
+                },
+                {
+                    question:
+                        'What documents are required to apply for a commercial mortgage?',
+                    answer: 'Applying for a commercial mortgage typically requires detailed financial documentation, including profit and loss statements, balance sheets, cash flow forecasts, business plans, and details of existing debts. Additionally, lenders may require property appraisals and personal financial statements from the business owners. Engaging with a mortgage advisor can help ensure all necessary documents are prepared and submitted correctly.',
+                },
+            ],
         },
         reMortgages: {
             name: 'Re-Mortgages',
@@ -78,6 +104,30 @@ const Commercial = () => {
                 'Another key benefit of commercial re-mortgages is the ability to release equity tied up in the property. This can be particularly beneficial for businesses looking to invest in new projects, purchase additional property, or enhance their existing facilities. The funds released through re-mortgaging can also be used to consolidate existing debts, simplifying financial management and potentially reducing overall interest payments. By carefully considering the terms and conditions of re-mortgage offers, businesses can leverage their property assets to support long-term growth and financial health.',
             image1: 'images/commercial_1.svg',
             image2: 'images/commercial_2.svg',
+            faqs: [
+                {
+                    question: 'What is a commercial re-mortgage?',
+                    answer: 'A commercial re-mortgage involves taking out a new mortgage on an existing commercial property to replace the current mortgage. This can be done to take advantage of better interest rates, release equity, or consolidate debts.',
+                },
+                {
+                    question: 'How can re-mortgaging benefit my business?',
+                    answer: 'Re-mortgaging can lower your monthly mortgage payments if you secure a better interest rate, provide access to equity tied up in your property for reinvestment in the business, or consolidate multiple debts into a single, more manageable payment.',
+                },
+                {
+                    question:
+                        'What are the costs associated with re-mortgaging a commercial property?',
+                    answer: 'Costs may include arrangement fees, valuation fees, legal fees, and potential early repayment charges on the existing mortgage. It’s important to consider these costs when evaluating the financial benefits of re-mortgaging.',
+                },
+                {
+                    question:
+                        'Can I re-mortgage if my business has variable income?',
+                    answer: 'Yes, but lenders will closely scrutinize your business’s financial stability and income history. Demonstrating strong financial health and future income projections can improve your chances of securing a favorable re-mortgage deal.',
+                },
+                {
+                    question: 'How long does the re-mortgaging process take?',
+                    answer: 'The process can take several weeks to a few months, depending on the complexity of the transaction and the responsiveness of all parties involved. It’s advisable to start the process well in advance of when you need the funds.',
+                },
+            ],
         },
         businessLoans: {
             name: 'Business Loans',
@@ -98,32 +148,34 @@ const Commercial = () => {
                 'Securing a commercial business loan typically involves a detailed application process where lenders assess the financial health of the business, including credit history, cash flow, and overall business plan. The terms and interest rates of these loans can vary widely based on factors such as the size of the loan, the duration of the repayment period, and the creditworthiness of the borrower. Businesses may benefit from consulting with financial advisors or loan specialists to navigate the loan options available and choose the best financing solution for their specific needs.',
             image1: 'images/commercial_1.svg',
             image2: 'images/commercial_2.svg',
+            faqs: [
+                {
+                    question: 'What can commercial business loans be used for?',
+                    answer: 'Commercial business loans can be used for a variety of purposes, including purchasing equipment, financing inventory, investing in property, refinancing existing debt, and covering operational expenses.',
+                },
+                {
+                    question:
+                        'What are the typical requirements for securing a commercial business loan?',
+                    answer: 'Lenders generally require a detailed application that includes financial statements, credit history, cash flow projections, and a comprehensive business plan. The specific requirements may vary depending on the lender and the type of loan.',
+                },
+                {
+                    question:
+                        'How do interest rates on commercial business loans compare to other types of financing?',
+                    answer: 'Interest rates on commercial business loans can vary widely based on the loan amount, repayment period, and the creditworthiness of the borrower. They may be higher than residential mortgage rates but can be competitive compared to other types of business financing like credit cards or merchant cash advances.',
+                },
+                {
+                    question:
+                        'Can startups qualify for commercial business loans?',
+                    answer: 'Yes, startups can qualify for commercial business loans, although they may face stricter requirements. Lenders often look for strong business plans, projected income, and may require personal guarantees or collateral to secure the loan.',
+                },
+                {
+                    question:
+                        'How long does it take to get approved for a commercial business loan?',
+                    answer: 'The approval process for a commercial business loan can take anywhere from a few weeks to several months, depending on the complexity of the application and the responsiveness of the parties involved. It’s advisable to begin the process well in advance of when the funds are needed.',
+                },
+            ],
         },
     };
-
-    const faqs = [
-        {
-            question: 'What is a commercial mortgage?',
-            answer: 'A commercial mortgage is a loan specifically designed for businesses to purchase, refinance, or invest in commercial property. These properties can include office buildings, retail spaces, industrial units, and more. Unlike residential mortgages, commercial mortgages are tailored to the needs of businesses and typically involve more complex application processes and higher deposits.',
-        },
-        {
-            question: 'How much deposit is required for a commercial mortgage?',
-            answer: 'Answer for deposit question.',
-        },
-        {
-            question: 'Can a new business get a commercial mortgage?',
-            answer: 'Answer for poor credit history question.',
-        },
-        {
-            question: 'What are the interest rates for commercial mortgages?',
-            answer: 'Answer for AIP question.',
-        },
-        {
-            question:
-                'What documents are required to apply for a commercial mortgage?',
-            answer: 'Answer for mortgage process time question.',
-        },
-    ];
 
     const toggleFAQ = (index: any) => {
         setActiveIndex(index === activeIndex ? null : index);
@@ -292,7 +344,8 @@ const Commercial = () => {
 
                             {/* Right Section */}
                             <div className="lg:w-[50%] flex items-center justify-center">
-                                <a href='/contact'
+                                <a
+                                    href="/contact"
                                     className="app-secondary-button-fill h-12 w-fit !bg-white hover:!bg-black mt-12"
                                     // className="mt-4 px-6 py-2 bg-white text-green-700 font-semibold rounded-lg shadow-lg hover:bg-gray-200"
                                 >
@@ -306,22 +359,30 @@ const Commercial = () => {
             </div>
 
             {/* FAQ Section */}
-            <div className="bg-[#1C1C1C] h-auto text-white flex flex-col  py-16 px-4 md:px-10 lg:px-20">
-                <h1 className="text-5xl font-medium mb-16">
+            <div className="bg-[#1C1C1C] text-white flex flex-col py-16 px-4 md:px-10 lg:px-20">
+                <motion.h1
+                    className="text-3xl sm:text-4xl md:text-5xl font-medium mb-12 md:mb-16"
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5 }}
+                >
                     Frequently Asked Questions
-                </h1>
+                </motion.h1>
                 <div className="w-full space-y-4">
-                    {faqs.map((faq, index) => (
-                        <div
+                    {commercialType?.[activeTab]?.faqs.map((faq, index) => (
+                        <motion.div
                             key={index}
                             className="border-b border-gray-700 pb-4 last:border-b-0 w-full"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ duration: 0.3, delay: index * 0.1 }}
                         >
                             <div
-                                className="flex justify-between items-center cursor-pointer"
+                                className="flex justify-between items-center cursor-pointer p-3 sm:p-4"
                                 onClick={() => toggleFAQ(index)}
                             >
                                 <h2
-                                    className={`text-xl font-medium ${
+                                    className={`text-lg sm:text-xl font-medium transition-colors duration-300 ${
                                         index === activeIndex
                                             ? 'text-primary-300'
                                             : 'text-white'
@@ -329,26 +390,39 @@ const Commercial = () => {
                                 >
                                     {faq.question}
                                 </h2>
-                                <button>
-                                    {index === activeIndex ? (
-                                        <img
-                                            src="icons/svg/close.svg"
-                                            alt="close"
-                                        />
-                                    ) : (
-                                        <img
-                                            src="icons/svg/add.svg"
-                                            alt="add"
-                                        />
-                                    )}
-                                </button>
+                                <motion.button
+                                    initial={{ rotate: 0 }}
+                                    animate={{
+                                        rotate: index === activeIndex ? 45 : 0,
+                                    }}
+                                    transition={{ duration: 0.3 }}
+                                >
+                                    <img
+                                        src={
+                                            index === activeIndex
+                                                ? 'icons/svg/close.svg'
+                                                : 'icons/svg/add.svg'
+                                        }
+                                        alt={
+                                            index === activeIndex
+                                                ? 'close'
+                                                : 'add'
+                                        }
+                                        className="w-5 h-5 sm:w-6 sm:h-6"
+                                    />
+                                </motion.button>
                             </div>
                             {index === activeIndex && (
-                                <p className="mt-3 text-[#FFFFFFB2] text-xl">
+                                <motion.p
+                                    className="mt-3 text-[#FFFFFFB2] text-base sm:text-lg md:text-xl px-4"
+                                    initial={{ opacity: 0, y: -10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.3 }}
+                                >
                                     {faq.answer}
-                                </p>
+                                </motion.p>
                             )}
-                        </div>
+                        </motion.div>
                     ))}
                 </div>
             </div>

@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { TiMediaPlay, TiMediaPlayReverse } from 'react-icons/ti';
 import { useNavigate } from 'react-router-dom';
+import TestimonialsCarousel from 'src/app/components/testimonals';
 const Home = () => {
     const navigate = useNavigate();
 
@@ -232,7 +233,7 @@ const Home = () => {
                 <div className="flex flex-col lg:flex-row gap-6">
                     {/* Left Section */}
                     <div className="w-full lg:w-1/2">
-                        <h1 className="font-medium text-2xl md:text-[48px] my-8">
+                        <h1 className="font-medium text-2xl md:text-4xl my-8">
                             We are here to help
                         </h1>
                         <div className="flex gap-2">
@@ -240,19 +241,19 @@ const Home = () => {
                                 <div className="bg-primary-500 h-[50px] w-2 absolute moving-bar" />
                             </div>
                             <div className="flex flex-col gap-4 pr-12">
-                                <p className="font-medium text-sm md:text-lg animated-text">
+                                <p className="font-medium text-sm md:text-base animated-text">
                                     Ethics Finance Limited, which is committed
                                     to offering ethical and reliable financial
                                     services to its clients.
                                 </p>
 
-                                <p className="font-medium text-sm md:text-lg animated-text">
+                                <p className="font-medium text-sm md:text-base animated-text">
                                     The team of experts aims to help clients
                                     achieve their financial goals through
                                     various financial services.
                                 </p>
 
-                                <p className="font-medium text-sm md:text-lg animated-text">
+                                <p className="font-medium text-sm md:text-base animated-text">
                                     The company values trust and integrity and
                                     aims to build long-term relationships with
                                     its clients based on these principles.
@@ -360,10 +361,12 @@ const Home = () => {
 
             <div className="px-4 md:px-10 lg:px-20 py-10">
                 {/* Header Section */}
-                <h1 className="text-[48px] font-medium mb-6">Our Service</h1>
+                <h1 className="text-4xl font-medium mb-6 text-[#020817]">
+                    Our Service
+                </h1>
 
                 {/* Tabs */}
-                <div className="flex flex-row md:flex-row md:gap-10 bg-primary-300 rounded mb-6 w-full p-1 md:w-[600px] md:me-10 md:overflow-auto">
+                <div className="flex flex-row md:flex-row gap-10 md:gap-0 bg-[#f1f5f9] rounded mb-6 w-full p-1 md:w-[420px] md:me-10 md:overflow-auto">
                     {(
                         [
                             'Residential',
@@ -374,10 +377,10 @@ const Home = () => {
                         <button
                             key={category}
                             onClick={() => setSelectedCategory(category)}
-                            className={`px-4 py-2 text-sm md:text-2xl rounded ${
+                            className={`px-6 py-2 text-sm md:text-base rounded font-medium  ${
                                 selectedCategory === category
-                                    ? 'text-black bg-white'
-                                    : 'text-gray-500 hover:text-primary-400'
+                                    ? 'text-[#020817] bg-white'
+                                    : 'text-gray-500 '
                             }`}
                         >
                             {category}
@@ -460,8 +463,8 @@ const Home = () => {
                     Ethics Finance Limited, which is committed to offering
                     ethical and reliable financial services to its clients.
                 </p>
-            </div> */}
-            {/* Form */}
+            </div>  */}
+
             {/* <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 px-4 md:px-10 lg:px-20 mb-10">
                 <div>
                     <h2 className="text-xl font-medium mb-4">
@@ -613,7 +616,7 @@ const Home = () => {
                         Apply Now
                     </button>
                 </div>
-            </div> */}
+            </div>  */}
 
             <div className="bg-[#1C1C1C] text-white pt-12 px-6 md:px-10 lg:px-20">
                 <div>
@@ -651,7 +654,7 @@ const Home = () => {
             </div>
 
             {/* Call-to-Action Section */}
-            <div className="bg-primary-300 py-10 px-6 md:px-10 lg:px-20 flex flex-col md:flex-row items-center justify-between text-center md:text-left">
+            <div className="bg-primary-300 py-3 px-6 md:px-10 lg:px-20 flex flex-col md:flex-row items-center justify-between text-center md:text-left">
                 <div className="text-4xl">
                     Get your <span className="text-primary-500">FREE</span>
                     <br />
@@ -664,52 +667,7 @@ const Home = () => {
             </div>
 
             {/* Testimonials Section */}
-            <div className="py-24 px-6 md:px-10 lg:px-20">
-                <div className="mb-8">
-                    <div className="bg-primary-300 p-2 md:p-4 w-fit text-sm md:text-lg font-medium mb-8">
-                        Our Testimonials
-                    </div>
-                    <h2 className="text-2xl md:text-5xl font-medium">
-                        What our customer
-                        <br />
-                        says about us
-                    </h2>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-                    {Array(3)
-                        .fill(0)
-                        .map((_, index) => (
-                            <div
-                                key={index}
-                                className="bg-[#F5F5F766] p-6 rounded-lg"
-                            >
-                                <div className="flex items-center gap-4">
-                                    <img
-                                        src="images/pandian.svg"
-                                        alt="Customer"
-                                        className="w-12 h-12 rounded-full"
-                                    />
-                                    <div>
-                                        <p className="text-lg font-medium">
-                                            Pandian S
-                                        </p>
-                                        <p className="text-sm text-gray-500">
-                                            Customer
-                                        </p>
-                                    </div>
-                                </div>
-                                <p className="mt-4 text-gray-700">
-                                    “Refinancing our mortgage with Ethics
-                                    Finance was incredibly easy. Their
-                                    knowledgeable staff found us a lower
-                                    interest rate, saving us hundreds each
-                                    month. I highly recommend their services to
-                                    anyone looking to refinance.”
-                                </p>
-                            </div>
-                        ))}
-                </div>
-            </div>
+            <TestimonialsCarousel />
         </div>
     );
 };

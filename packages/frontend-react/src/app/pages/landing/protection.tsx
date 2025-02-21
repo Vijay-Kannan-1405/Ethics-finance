@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
-import { FaChevronRight } from "react-icons/fa6";
+import { FaChevronRight } from 'react-icons/fa6';
 import { useLocation } from 'react-router-dom';
 import { FaChevronLeft } from 'react-icons/fa6';
 type InsuranceCategory = {
@@ -17,6 +17,7 @@ type InsuranceCategory = {
     description: string;
     image1: string;
     image2: string;
+    faqs: { question: string; answer: string }[];
 };
 
 const Protection = () => {
@@ -94,6 +95,30 @@ const Protection = () => {
                 'When selecting a life insurance policy, it’s essential to consider factors such as the amount of coverage needed, the length of the policy, and any additional benefits that may be required. Comparing quotes from different insurers can help you find the best policy to fit your budget and needs. It’s also advisable to review your policy periodically to ensure it remains adequate as your circumstances change, such as after significant life events like marriage, the birth of a child, or purchasing a home.',
             image1: 'images/protection1.svg',
             image2: 'images/protection2.svg',
+            faqs: [
+                {
+                    question: 'What is life insurance?',
+                    answer: 'Life insurance is a policy that pays out a lump sum to your beneficiaries in the event of your death. This payout can help cover financial obligations and support your loved ones during a difficult time.',
+                },
+                {
+                    question: 'How much life insurance coverage do I need?',
+                    answer: 'The amount of coverage depends on your personal circumstances, including your financial obligations, income, and the future needs of your dependents. A common approach is to multiply your annual income by a certain number of years or calculate the total amount of your financial commitments.',
+                },
+                {
+                    question:
+                        'What is the difference between term life insurance and whole-of-life insurance?',
+                    answer: 'Term life insurance provides coverage for a specific period, such as 10, 20, or 30 years, while whole-of-life insurance covers you for your entire life. Term policies are typically more affordable, but whole-of-life policies guarantee a payout whenever death occurs.',
+                },
+                {
+                    question:
+                        'Can I get life insurance if I have a pre-existing medical condition?',
+                    answer: 'Yes, it is possible to get life insurance with a pre-existing medical condition, but it may affect your premiums and the terms of your policy. It’s important to disclose all health information accurately during the application process to avoid issues with future claims.',
+                },
+                {
+                    question: 'What happens if I miss a premium payment?',
+                    answer: 'Missing a premium payment can risk your policy lapsing, which means you could lose your coverage. Some insurers offer a grace period during which you can make the payment to keep the policy active. It’s essential to contact your insurer promptly if you encounter payment difficulties to discuss your options.',
+                },
+            ],
         },
         criticalilllnescover: {
             name: 'Critical Illness Cover',
@@ -114,6 +139,32 @@ const Protection = () => {
                 'When choosing a critical illness policy, consider factors such as the range of conditions covered, the policy’s terms and conditions, and the amount of coverage you need. It is advisable to compare different policies and seek professional advice to ensure you select the best option for your circumstances. Regularly reviewing your policy is also important to ensure it continues to meet your needs, especially after significant life changes such as marriage, having children, or changes in your health status.',
             image1: 'images/protection1.svg',
             image2: 'images/protection2.svg',
+            faqs: [
+                {
+                    question: 'What is critical illness cover?',
+                    answer: 'Critical illness cover is an insurance policy that provides a lump sum payment if you are diagnosed with a specified critical illness. The payout can be used to cover medical expenses, household bills, mortgage payments, or any other financial obligations.',
+                },
+                {
+                    question:
+                        'What illnesses are typically covered by critical illness policies?',
+                    answer: 'Policies vary, but commonly covered illnesses include cancer, heart attack, stroke, multiple sclerosis, and major organ transplants. It is important to check the specific list of covered conditions in your policy.',
+                },
+                {
+                    question:
+                        'How is critical illness cover different from life insurance?',
+                    answer: 'Critical illness cover provides a payout upon diagnosis of a serious health condition, while life insurance provides a payout upon the policyholder’s death. Critical illness cover focuses on providing financial support during the policyholder’s life, specifically when facing severe health challenges.',
+                },
+                {
+                    question:
+                        'Can I get critical illness cover if I have a pre-existing medical condition?',
+                    answer: 'Yes, you can still obtain critical illness cover with a pre-existing medical condition, but it may affect your premiums and the terms of your policy. Some conditions might be excluded from coverage, so it is important to disclose all health information accurately during the application process.',
+                },
+                {
+                    question:
+                        'How do I determine the amount of critical illness cover I need?',
+                    answer: 'The amount of cover you need depends on your financial obligations, such as mortgage payments, household bills, and potential medical expenses. Consider your income, savings, and the financial needs of your dependents when selecting your coverage amount. Consulting with a financial advisor can also help you determine the appropriate level of cover for your situation.',
+                },
+            ],
         },
         residentialbuildinginsurance: {
             name: 'Residential Building Insurance',
@@ -134,6 +185,30 @@ const Protection = () => {
                 'Securing a commercial business loan typically involves a detailed application process where lenders assess the financial health of the business, including credit history, cash flow, and overall business plan. The terms and interest rates of these loans can vary widely based on factors such as the size of the loan, the duration of the repayment period, and the creditworthiness of the borrower. Businesses may benefit from consulting with financial advisors or loan specialists to navigate the loan options available and choose the best financing solution for their specific needs.',
             image1: 'images/protection3.svg',
             image2: 'images/protection4.svg',
+            faqs: [
+                {
+                    question: 'What does residential building insurance cover?',
+                    answer: 'Residential building insurance covers the cost of repairing or rebuilding the structure of your home if it is damaged by insured events such as fire, flood, storm, or vandalism. It typically includes the main structure, permanent fixtures, and outbuildings like garages and sheds.',
+                },
+                {
+                    question:
+                        'How do I determine the rebuild value of my home?',
+                    answer: 'The rebuild value is the cost of completely rebuilding your property from scratch, including demolition, site clearance, and professional fees. It is different from the market value of your home. You can use online calculators or seek professional advice to estimate this value accurately.',
+                },
+                {
+                    question: 'Is building insurance mandatory in the UK?',
+                    answer: 'While building insurance is not legally required, most mortgage lenders will insist on it as a condition of the loan. This ensures that their investment is protected in the event of damage to the property.',
+                },
+                {
+                    question:
+                        'Can I get building insurance if my property is at high risk of flooding?',
+                    answer: 'Yes, it is possible to get building insurance for properties at high risk of flooding, but it may come with higher premiums and excesses. Some insurers specialize in high-risk properties, and the government-backed Flood Re scheme helps make flood insurance more affordable.',
+                },
+                {
+                    question: 'What should I do if I need to make a claim?',
+                    answer: 'If you need to make a claim, contact your insurer as soon as possible to report the damage and start the claims process. Document the damage with photographs and keep receipts for any emergency repairs you undertake. Your insurer will guide you through the required steps and any documentation needed.',
+                },
+            ],
         },
         contentsinsurance: {
             name: 'Contents Insurance',
@@ -154,6 +229,29 @@ const Protection = () => {
                 'When selecting a contents insurance policy, consider the total value of your belongings to determine the amount of coverage you need. Conducting a thorough home inventory can help in estimating this accurately. Comparing quotes from different insurers is essential to find a policy that fits your budget and provides the best coverage for your needs. Regularly reviewing your policy is also important, especially after significant purchases or lifestyle changes, to ensure that your coverage remains adequate and up-to-date.',
             image1: 'images/protection3.svg',
             image2: 'images/protection4.svg',
+            faqs: [
+                {
+                    question: 'What is contents insurance?',
+                    answer: 'Contents insurance is a type of policy that covers the personal belongings within your home against risks such as theft, fire, flooding, and other types of damage. It ensures that you can repair or replace items if they are damaged or stolen.',
+                },
+                {
+                    question: 'What does contents insurance cover?',
+                    answer: 'Contents insurance typically covers items like furniture, electronics, clothing, and kitchen appliances. Policies may also cover personal items you carry outside the home and offer additional protection for high-value items, though specifics can vary between insurers.',
+                },
+                {
+                    question: 'Do I need contents insurance if I rent my home?',
+                    answer: 'Yes, renters should have contents insurance to protect their personal belongings. While your landlord is responsible for insuring the building, your possessions inside the property are your responsibility.',
+                },
+                {
+                    question: 'How do I calculate the value of my contents?',
+                    answer: 'Conducting a home inventory is the best way to calculate the value of your contents. List all your belongings and estimate their replacement cost, ensuring you include everything from furniture to smaller items like clothing and kitchenware.',
+                },
+                {
+                    question:
+                        'Can I add accidental damage cover to my contents insurance?',
+                    answer: 'Yes, many insurers offer the option to add accidental damage cover to your contents insurance policy. This additional coverage protects against unexpected accidents, such as spilling a drink on your laptop or breaking a valuable piece of furniture.',
+                },
+            ],
         },
         incomeandaccidentprotection: {
             name: 'Income and accident protection',
@@ -174,6 +272,31 @@ const Protection = () => {
                 'When selecting a life insurance policy, it’s essential to consider factors such as the amount of coverage needed, the length of the policy, and any additional benefits that may be required. Comparing quotes from different insurers can help you find the best policy to fit your budget and needs. It’s also advisable to review your policy periodically to ensure it remains adequate as your circumstances change, such as after significant life events like marriage, the birth of a child, or purchasing a home.',
             image1: 'images/protection1.svg',
             image2: 'images/protection2.svg',
+            faqs: [
+                {
+                    question: 'What is income protection insurance?',
+                    answer: 'Income protection insurance replaces a portion of your income if you are unable to work due to illness or injury. It provides financial support until you can return to work or reach retirement age.',
+                },
+                {
+                    question:
+                        'Who should consider income protection insurance?',
+                    answer: 'Anyone who relies on their income to cover living expenses should consider income protection insurance. It’s particularly valuable for self-employed individuals and those without substantial sick pay benefits from their employer.',
+                },
+                {
+                    question: 'What does accident protection insurance cover?',
+                    answer: 'Accident protection insurance provides a lump sum payment if you suffer a specified injury or accident. This can help cover medical expenses, rehabilitation costs, or other financial needs that arise as a result of the accident.',
+                },
+                {
+                    question:
+                        'Can I claim on both income protection and accident protection insurance?',
+                    answer: 'Yes, it’s possible to have both income protection and accident protection insurance policies. Each policy serves a different purpose: income protection covers lost income due to illness or injury, while accident protection provides a lump sum payout for specified injuries or accidents.',
+                },
+                {
+                    question:
+                        'Are there waiting periods before benefits are paid out?',
+                    answer: 'Yes, income protection and accident protection policies often have waiting periods before benefits are paid out. This waiting period can vary depending on the policy terms and typically ranges from a few weeks to several months. It’s important to review the waiting period carefully when selecting a policy to ensure it aligns with your financial needs and circumstances.',
+                },
+            ],
         },
         landlordinsurance: {
             name: 'Landlord Insurance',
@@ -194,6 +317,30 @@ const Protection = () => {
                 'When selecting a landlord insurance policy, consider factors such as building coverage, contents coverage, liability protection, and rent guarantee options. Comparing different policies and understanding exclusions is essential to ensure comprehensive protection. Regularly reviewing and updating your policy can help keep up with changes in property value, rental income, and legal requirements.',
             image1: 'images/protection1.svg',
             image2: 'images/protection2.svg',
+            faqs: [
+                {
+                    question: 'What does landlord insurance cover?',
+                    answer: 'Landlord insurance typically covers buildings insurance (structure), contents insurance (furnishings), and liability insurance (legal claims). Additional options may include rent guarantee insurance and emergency assistance cover.',
+                },
+                {
+                    question:
+                        'Do I need landlord insurance if I have a standard home insurance policy?',
+                    answer: 'Yes, standard home insurance policies do not provide adequate coverage for rental properties. Landlord insurance is specifically designed to cover risks associated with renting out properties and protecting rental income.',
+                },
+                {
+                    question: 'What is rent guarantee insurance?',
+                    answer: 'Rent guarantee insurance reimburses landlords for lost rental income if tenants fail to pay rent. This coverage is particularly beneficial for landlords who rely on rental income to cover mortgage payments or other financial obligations.',
+                },
+                {
+                    question: 'How much does landlord insurance cost?',
+                    answer: 'The cost of landlord insurance varies depending on factors such as the type of property, location, level of coverage, and insurer. It’s advisable to obtain quotes from multiple providers to find a competitive rate.',
+                },
+                {
+                    question:
+                        'Can I get landlord insurance with multiple properties?',
+                    answer: 'Yes, many insurers offer policies that can cover multiple properties under a single landlord insurance policy. This can streamline administration and potentially reduce costs compared to insuring each property separately.',
+                },
+            ],
         },
         commercialinsurance: {
             name: 'Commercial Insurance',
@@ -214,6 +361,30 @@ const Protection = () => {
                 'Securing a commercial business loan typically involves a detailed application process where lenders assess the financial health of the business, including credit history, cash flow, and overall business plan. The terms and interest rates of these loans can vary widely based on factors such as the size of the loan, the duration of the repayment period, and the creditworthiness of the borrower. Businesses may benefit from consulting with financial advisors or loan specialists to navigate the loan options available and choose the best financing solution for their specific needs.',
             image1: 'images/protection3.svg',
             image2: 'images/protection4.svg',
+            faqs: [
+                {
+                    question: 'What does commercial insurance cover?',
+                    answer: 'Commercial insurance can cover various aspects of business operations, including property damage, liability claims, business interruption, employee injuries, and professional indemnity.',
+                },
+                {
+                    question: 'Why do businesses need commercial insurance?',
+                    answer: 'Businesses need commercial insurance to protect themselves from financial losses caused by unexpected events, lawsuits, or natural disasters that could disrupt operations and impact profitability.',
+                },
+                {
+                    question: 'How is commercial insurance premium calculated?',
+                    answer: 'Premiums are typically based on factors such as the size and location of your business, the industry you operate in, the level of coverage required, and your claims history. Insurance providers assess these factors to determine the level of risk associated with insuring your business.',
+                },
+                {
+                    question:
+                        'Can I bundle different types of commercial insurance policies?',
+                    answer: 'Yes, many insurers offer package policies or bundles that combine various types of coverage, such as property insurance, liability insurance, and business interruption insurance. Bundling policies can often result in cost savings and simplified management.',
+                },
+                {
+                    question:
+                        'What should I do if I need to make a claim on my commercial insurance policy?',
+                    answer: 'If you need to make a claim, contact your insurance provider as soon as possible and provide all necessary documentation to support your claim. Your insurer will guide you through the claims process, including any inspections or assessments required. It’s important to act promptly to ensure your claim is processed efficiently.',
+                },
+            ],
         },
         privatemedicalinsurance: {
             name: 'Private Medical Insurance',
@@ -234,33 +405,32 @@ const Protection = () => {
                 'When selecting a contents insurance policy, consider the total value of your belongings to determine the amount of coverage you need. Conducting a thorough home inventory can help in estimating this accurately. Comparing quotes from different insurers is essential to find a policy that fits your budget and provides the best coverage for your needs. Regularly reviewing your policy is also important, especially after significant purchases or lifestyle changes, to ensure that your coverage remains adequate and up-to-date.',
             image1: 'images/protection3.svg',
             image2: 'images/protection4.svg',
+            faqs: [
+                {
+                    question: 'What is private medical insurance?',
+                    answer: 'Private medical insurance (PMI) is a type of health insurance that provides coverage for private healthcare services, allowing policyholders to access treatments more quickly and at private facilities, which often offer enhanced comfort and personalized care.',
+                },
+                {
+                    question: 'What does private medical insurance cover?',
+                    answer: 'Coverage varies by policy, but typically includes inpatient and outpatient care, consultations with specialists, diagnostic tests, surgeries, and sometimes additional services such as mental health support, physiotherapy, dental care, and optical services.',
+                },
+                {
+                    question: 'How much does private medical insurance cost?',
+                    answer: 'The cost of PMI depends on factors such as the level of coverage, the policyholder’s age, medical history, and lifestyle. Premiums can range from affordable plans with basic coverage to more expensive plans offering comprehensive benefits.',
+                },
+                {
+                    question:
+                        'Can I use private medical insurance alongside the NHS?',
+                    answer: 'Yes, PMI is designed to complement NHS services. Policyholders can choose to use private insurance for certain treatments while still accessing NHS care for others, ensuring comprehensive healthcare coverage.',
+                },
+                {
+                    question:
+                        'How do I choose the right private medical insurance plan?',
+                    answer: 'To choose the right plan, assess your healthcare needs, budget, and any specific services you may require. Comparing different policies, understanding their coverage and exclusions, and consulting with a healthcare insurance advisor can help you make an informed decision.',
+                },
+            ],
         },
     };
-
-    const faqs = [
-        {
-            question: 'What is life insurance?',
-            answer: 'Life insurance is a policy that pays out a lump sum to your beneficiaries in the event of your death. This payout can help cover financial obligations and support your loved ones during a difficult time.',
-        },
-        {
-            question: 'How much life insurance coverage do I need?',
-            answer: 'Answer for deposit question.',
-        },
-        {
-            question:
-                'What is the difference between term life insurance and whole-of-life insurance?',
-            answer: 'Answer for poor credit history question.',
-        },
-        {
-            question:
-                'Can I get life insurance if I have a pre-existing medical condition?',
-            answer: 'Answer for AIP question.',
-        },
-        {
-            question: 'What happens if I miss a premium payment?',
-            answer: 'Answer for mortgage process time question.',
-        },
-    ];
 
     const toggleFAQ = (index: any) => {
         setActiveIndex(index === activeIndex ? null : index);
@@ -457,7 +627,8 @@ const Protection = () => {
 
                             {/* Right Section */}
                             <div className="lg:w-[50%] flex items-center justify-center">
-                                <a href='/contact'
+                                <a
+                                    href="/contact"
                                     className="app-secondary-button-fill h-12 w-fit !bg-white hover:!bg-black mt-12"
                                     // className="mt-4 px-6 py-2 bg-white text-green-700 font-semibold rounded-lg shadow-lg hover:bg-gray-200"
                                 >
@@ -471,22 +642,30 @@ const Protection = () => {
             </div>
 
             {/* FAQ Section */}
-            <div className="bg-[#1C1C1C] h-auto text-white flex flex-col  py-16 px-4 md:px-10 lg:px-20">
-                <h1 className="text-5xl font-medium mb-16">
+            <div className="bg-[#1C1C1C] text-white flex flex-col py-16 px-4 md:px-10 lg:px-20">
+                <motion.h1
+                    className="text-3xl sm:text-4xl md:text-5xl font-medium mb-12 md:mb-16"
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5 }}
+                >
                     Frequently Asked Questions
-                </h1>
+                </motion.h1>
                 <div className="w-full space-y-4">
-                    {faqs.map((faq, index) => (
-                        <div
+                    {insuranceType?.[activeTab]?.faqs.map((faq, index) => (
+                        <motion.div
                             key={index}
                             className="border-b border-gray-700 pb-4 last:border-b-0 w-full"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ duration: 0.3, delay: index * 0.1 }}
                         >
                             <div
-                                className="flex justify-between items-center cursor-pointer"
+                                className="flex justify-between items-center cursor-pointer p-3 sm:p-4"
                                 onClick={() => toggleFAQ(index)}
                             >
                                 <h2
-                                    className={`text-xl font-medium ${
+                                    className={`text-lg sm:text-xl font-medium transition-colors duration-300 ${
                                         index === activeIndex
                                             ? 'text-primary-300'
                                             : 'text-white'
@@ -494,26 +673,40 @@ const Protection = () => {
                                 >
                                     {faq.question}
                                 </h2>
-                                <button>
-                                    {index === activeIndex ? (
-                                        <img
-                                            src="icons/svg/close.svg"
-                                            alt="close"
-                                        />
-                                    ) : (
-                                        <img
-                                            src="icons/svg/add.svg"
-                                            alt="add"
-                                        />
-                                    )}
-                                </button>
+                                <motion.button
+                                    initial={{ rotate: 0 }}
+                                    animate={{
+                                        rotate: index === activeIndex ? 45 : 0,
+                                    }}
+                                    transition={{ duration: 0.3 }}
+                                >
+                                    <img
+                                        src={
+                                            index === activeIndex
+                                                ? 'icons/svg/close.svg'
+                                                : 'icons/svg/add.svg'
+                                        }
+                                        alt={
+                                            index === activeIndex
+                                                ? 'close'
+                                                : 'add'
+                                        }
+                                        className="w-5 h-5 sm:w-6 sm:h-6"
+                                    />
+                                </motion.button>
                             </div>
                             {index === activeIndex && (
-                                <p className="mt-3 text-[#FFFFFFB2] text-xl">
+                                <motion.p
+                                    className="mt-3 text-[#FFFFFFB2] text-base sm:text-lg md:text-xl px-4"
+                                    initial={{ opacity: 0, height: 0 }}
+                                    animate={{ opacity: 1, height: 'auto' }}
+                                    exit={{ opacity: 0, height: 0 }}
+                                    transition={{ duration: 0.3 }}
+                                >
                                     {faq.answer}
-                                </p>
+                                </motion.p>
                             )}
-                        </div>
+                        </motion.div>
                     ))}
                 </div>
             </div>

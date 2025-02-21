@@ -18,18 +18,52 @@ const Footer = () => {
                 <div className="md:w-1/4">
                     <h4 className="font-medium text-2xl">Explore</h4>
                     <ul className="mt-2 space-y-2 text-sm">
-                        <li className="text-lg font-normal"><a className=" hover:font-bold" href="/contact">About</a></li>
-                        <li className="text-lg font-normal"><a className=" hover:font-bold" href="/contact">Contact Us</a></li>
-                        <li className="text-lg font-normal"><a className=" hover:font-bold" href="/termsandconditions">Terms of Use</a></li>
-                        <li className="text-lg font-normal"><a className=" hover:font-bold" href="/privacypolicy">Privacy Policy</a></li>
+                        <li className="text-lg font-normal">
+                            <a className=" hover:font-bold" href="/contact">
+                                About
+                            </a>
+                        </li>
+                        <li className="text-lg font-normal">
+                            <a className=" hover:font-bold" href="/contact">
+                                Contact Us
+                            </a>
+                        </li>
+                        <li className="text-lg font-normal">
+                            <a
+                                className=" hover:font-bold"
+                                href="/termsandconditions"
+                            >
+                                Terms of Use
+                            </a>
+                        </li>
+                        <li className="text-lg font-normal">
+                            <a
+                                className=" hover:font-bold"
+                                href="/privacypolicy"
+                            >
+                                Privacy Policy
+                            </a>
+                        </li>
                     </ul>
                 </div>
                 <div className="md:w-1/4">
                     <h4 className="font-medium text-2xl">About Us</h4>
                     <ul className="mt-2 space-y-2 text-sm">
-                        <li className="text-lg font-normal"><a className=" hover:font-bold" href="/contact">Company</a></li>
-                        <li className="text-lg font-normal"><a className=" hover:font-bold" href="/contact">Contact</a></li>
-                        <li className="text-lg font-normal"><a className=" hover:font-bold" href="/contact">Career</a></li>
+                        <li className="text-lg font-normal">
+                            <a className=" hover:font-bold" href="/contact">
+                                Company
+                            </a>
+                        </li>
+                        <li className="text-lg font-normal">
+                            <a className=" hover:font-bold" href="/contact">
+                                Contact
+                            </a>
+                        </li>
+                        <li className="text-lg font-normal">
+                            <a className=" hover:font-bold" href="/contact">
+                                Career
+                            </a>
+                        </li>
                     </ul>
                 </div>
                 <div className="md:w-1/4">
@@ -44,7 +78,7 @@ const Footer = () => {
             </div>
             <div className="mt-12 pt-6 text-center text-sm text-[#FFFFFF99] border-t-[1px] border-[#FFFFFF26]">
                 © Copyright 2024 Ethics Finance Ltd. All rights reserved.
-                Website by NEOROX.
+                Website by TechZyra.
             </div>
         </footer>
     );
