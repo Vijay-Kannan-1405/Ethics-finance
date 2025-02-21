@@ -51,7 +51,8 @@ const Contact = () => {
                     <div className="flex items-center space-x-4 my-5">
                         <FaPersonBreastfeeding className="text-green-700 size-8 md:size-10" />
                         <p className="text-lg md:text-xl font-semibold text-[#202124]">
-                            Empowering Your Financial Future with Integrity and Trust.
+                            Empowering Your Financial Future with Integrity and
+                            Trust.
                         </p>
                     </div>
                     <p className="text-base font-semibold text-[#202124] leading-relaxed">
@@ -68,7 +69,7 @@ const Contact = () => {
                         service provider; we are your trusted partner in
                         building a secure and prosperous future.
                     </p>
-                    
+
                     {/* Responsive Google Map */}
                     <div className="w-full h-64 md:h-80 lg:h-96 mt-5">
                         <iframe
@@ -99,10 +100,16 @@ const Contact = () => {
                     <div className="flex items-center space-x-4">
                         <GiRotaryPhone className="text-green-700 size-8 md:size-10" />
                         <div className="flex flex-col space-y-2">
-                            <a className="text-[#202124]" href="tel:01908046306">
+                            <a
+                                className="text-[#202124]"
+                                href="tel:01908046306"
+                            >
                                 0190 8046 306
                             </a>
-                            <a className="text-[#202124]" href="mailto:info@ethicsfinance.co.uk">
+                            <a
+                                className="text-[#202124]"
+                                href="mailto:info@ethicsfinance.co.uk"
+                            >
                                 info@ethicsfinance.co.uk
                             </a>
                         </div>

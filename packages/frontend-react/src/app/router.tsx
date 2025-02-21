@@ -6,7 +6,6 @@ import { routes } from 'services/constants/routes';
 import { UserContext } from 'src/providers/context';
 import { CommonPage } from 'src/app/components/page';
 
-
 //
 const Private = ({
     protect,
@@ -45,12 +44,18 @@ const VerificationPage = lazy(
 );
 const HomePage = lazy(() => import('src/app/pages/landing/home'));
 const ResdentialPage = lazy(() => import('src/app/pages/landing/residential'));
-const ProductTransferPage = lazy(() => import('src/app/pages/landing/producttransfer'));
+const ProductTransferPage = lazy(
+    () => import('src/app/pages/landing/producttransfer')
+);
 const CommercialPage = lazy(() => import('src/app/pages/landing/commercial'));
 const ProtectionPage = lazy(() => import('src/app/pages/landing/protection'));
 const ContactPage = lazy(() => import('src/app/pages/landing/contact'));
-const PrivacyPolicyPage = lazy(() => import('src/app/pages/landing/privacypolicy'));
-const TermsAndConditions = lazy (() => import('src/app/pages/landing/termsandconditions'));
+const PrivacyPolicyPage = lazy(
+    () => import('src/app/pages/landing/privacypolicy')
+);
+const TermsAndConditions = lazy(
+    () => import('src/app/pages/landing/termsandconditions')
+);
 
 const Router = () =>
     useRoutes([
@@ -112,7 +117,7 @@ const Router = () =>
                 },
                 {
                     path: routes.producttransfer,
-                    element: <ProductTransferPage/>
+                    element: <ProductTransferPage />,
                 },
                 {
                     path: routes.commercial,
@@ -128,12 +133,12 @@ const Router = () =>
                 },
                 {
                     path: routes.privacypolicy,
-                    element: <PrivacyPolicyPage/>
+                    element: <PrivacyPolicyPage />,
                 },
                 {
-                    path:routes.termsandconditions,
-                    element: <TermsAndConditions/>
-                }
+                    path: routes.termsandconditions,
+                    element: <TermsAndConditions />,
+                },
             ],
         },
         {

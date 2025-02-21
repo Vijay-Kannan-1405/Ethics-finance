@@ -134,7 +134,9 @@ const Header = () => {
                         <a
                             href={val.path}
                             className={`text-base hover:text-green-600 transition flex items-center gap-1 ${
-                                location.pathname === val.path ? 'text-green-600 font-bold' : ''
+                                location.pathname === val.path
+                                    ? 'text-green-600 font-bold'
+                                    : ''
                             }`}
                         >
                             {val.name}
@@ -195,7 +197,9 @@ const Header = () => {
                             <div key={val.id} className="w-full">
                                 <div
                                     className={`font-bold text-lg md:text-2xl lg:text-base hover:text-green-600 transition flex items-center justify-between w-full ${
-                                        location.pathname === val.path ? 'text-green-600' : ''
+                                        location.pathname === val.path
+                                            ? 'text-green-600'
+                                            : ''
                                     }`}
                                     onClick={() =>
                                         val.dropdown && toggleDropdown(val.id)

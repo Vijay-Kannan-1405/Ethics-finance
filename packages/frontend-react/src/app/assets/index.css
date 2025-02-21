@@ -23,7 +23,7 @@ button,
 input,
 select,
 textarea {
-    font-family: 'Inter' ;
+    font-family: 'Inter';
 }
 
 /* Firefox */
@@ -176,7 +176,7 @@ input[type='datetime-local']::-webkit-calendar-picker-indicator {
 * {
     padding: 0;
     margin: 0;
-    font-family: 'Inter', serif ;
+    font-family: 'Inter', serif;
     scroll-behavior: initial !important;
     touch-action: manipulation;
     outline: none;
@@ -268,11 +268,10 @@ path {
     font-weight: 300;
 }
 
-
-
 @font-face {
-  font-family: 'Geist';
-  src: url('https://geist-fonts.vercel.app/fonts/Geist-Regular.woff2') format('woff2');
-  font-weight: normal;
-  font-style: normal;
+    font-family: 'Geist';
+    src: url('https://geist-fonts.vercel.app/fonts/Geist-Regular.woff2')
+        format('woff2');
+    font-weight: normal;
+    font-style: normal;
 }
