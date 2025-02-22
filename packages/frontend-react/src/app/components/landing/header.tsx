@@ -1,7 +1,14 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { IoIosArrowDown, IoIosArrowUp } from 'react-icons/io';
 import { IoMenu, IoCloseSharp } from 'react-icons/io5';
+
+declare global {
+    interface Window {
+      google: any;
+      googleTranslateElementInit: () => void;
+    }
+  }
 
 const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -113,13 +120,40 @@ const Header = () => {
         },
         { name: 'Contact', id: 'contact', path: '/contact' },
     ];
+  
+    const googleTranslateElementInit = () => {
+        new window.google.translate.TranslateElement(
+          {
+            pageLanguage: "en",
+            autoDisplay: false,
+            includedLanguages : 'en,ta,hi'
+          },
+          "google_translate_element"
+        );
+      };
+      useEffect(() => {
+        const addScript = document.createElement("script");
+        addScript.setAttribute(
+          "src",
+          "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+        );
+        document.body.appendChild(addScript);
+        window.googleTranslateElementInit = googleTranslateElementInit;
+      }, []);
+
+      useEffect(() => {
+        const poweredByText = document.querySelector('.powered-by');
+        if (poweredByText) {
+          poweredByText.remove();
+        }
+      }, []);
 
     const toggleDropdown = (id: string) => {
         setOpenDropdown(openDropdown === id ? null : id);
     };
 
     return (
-        <header className="h-[100px] w-full flex items-center justify-between px-6 md:px-20 sticky top-0 bg-white z-50 shadow-md">
+        <header className="h-[100px] w-full flex items-center gap-12 justify-between px-6 md:px-20 sticky top-0 bg-white z-50 shadow-md">
             {/* Logo */}
             <img
                 src="images/ethics_finance_logo.svg"
@@ -133,7 +167,7 @@ const Header = () => {
                     <div key={val.id} className="relative group">
                         <a
                             href={val.path}
-                            className={`text-base hover:text-green-600 transition flex items-center gap-1 ${
+                            className={`text-base hover:text-green-600 transition flex items-center gap-1 text-nowrap  ${
                                 location.pathname === val.path
                                     ? 'text-green-600 font-bold'
                                     : ''
@@ -166,14 +200,15 @@ const Header = () => {
                 ))}
             </nav>
 
-            <div className="flex space-x-3 items-center">
+            <div className="flex items-center">
                 {/* Buttons */}
                 <div className="hidden md:flex gap-4">
-                    <button className=" px-6 py-2 bg-[#F5F5F5] flex items-center space-x-4">
+                    {/* <button className="app-button space-x-2">
                         <span>English</span> <IoIosArrowDown />
-                    </button>
-                    <button className="app-button">Login</button>
-                    <button className="app-button-fill">Register</button>
+                    </button> */}
+                    <div id="google_translate_element" ></div>
+                    <button className="app-button h-[40px] mt-[16px]">Login</button>
+                    <button className="app-button-fill h-[40px] mt-[16px]">Register</button>
                 </div>
 
                 {/* Mobile Menu Button */}

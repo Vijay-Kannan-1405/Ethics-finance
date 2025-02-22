@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import TestimonialsCarousel from 'src/app/components/testimonals';
+// import { useNavigate } from 'react-router-dom';
 
 type MortgageCategory = {
     name: string;
@@ -20,6 +21,7 @@ type MortgageCategory = {
 };
 
 const Residential = () => {
+    // const navigate = useNavigate();
     const [activeTab, setActiveTab] = useState<any>('mortgages');
     const [activeIndex, setActiveIndex] = useState(null);
 
