@@ -1,10 +1,10 @@
 const Footer = () => {
     return (
-        <footer className="bg-primary-500 text-white pt-12 pb-8 px-6 md:px-20">
+        <footer className="bg-[#2B313D] text-white pt-12 pb-8 px-6 md:px-20">
             <div className="flex flex-col md:flex-row justify-between gap-8">
                 <div className="flex flex-col gap-4 md:w-1/4">
                     <img
-                        src="images/ethics_fin_logo_white.svg"
+                        src="images/ethicslogo.svg"
                         alt="logo"
                         className="w-36"
                     />

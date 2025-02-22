@@ -66,7 +66,7 @@ const TestimonialsCarousel = () => {
     return (
         <div className="py-20 px-6 md:px-10 lg:px-20 bg-white">
             <div className="mb-8 text-center md:text-left">
-                <div className="bg-primary-300 p-2 md:p-4 w-fit text-sm md:text-lg font-medium mb-6 rounded-md shadow-md mx-auto md:mx-0">
+                <div className="bg-[#F0B72C1A] p-2 md:p-4 w-fit text-sm md:text-lg font-medium mb-6 rounded-md mx-auto md:mx-0">
                     Our Testimonials
                 </div>
                 <h2 className="text-2xl md:text-4xl font-medium text-gray-800">

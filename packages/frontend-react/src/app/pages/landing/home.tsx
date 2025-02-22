@@ -215,7 +215,7 @@ const Home = () => {
                         </motion.p>
 
                         <button
-                            className="app-secondary-button-fill h-12 w-fit"
+                            className="app-secondary-button-fill !bg-[#F0B72C] h-12 w-fit"
                             onClick={() => navigate('/contact')}
                         >
                             Discover More
@@ -226,21 +226,20 @@ const Home = () => {
 
             {/* Content Section */}
             <div className="p-6 md:px-10 lg:p-20">
-                <div className="bg-primary-300 p-2 md:p-4 w-fit text-sm md:text-lg font-medium">
+                <div className="bg-[#F0B72C1A] p-2 md:p-4 w-fit text-sm md:text-lg font-medium">
                     ETHICS FINANCE LTD
                 </div>
-
-                <div className="flex flex-col lg:flex-row gap-6">
+                <div className="flex flex-col md:flex-row gap-6">
                     {/* Left Section */}
-                    <div className="w-full lg:w-1/2">
-                        <h1 className="font-medium text-2xl md:text-4xl my-8">
+                    <div className="w-full md:w-1/2">
+                        <h1 className="font-medium text-2xl md:text-4xl my-8 text-[#020817]">
                             We are here to help
                         </h1>
                         <div className="flex gap-2">
-                            <div className="bg-[#F5F5F5] mr-2 w-2 overflow-hidden relative rounded-sm">
-                                <div className="bg-primary-500 h-[50px] w-2 absolute moving-bar" />
+                            <div className="bg-[#F5F5F5] mr-2 w-2 overflow-hidden relative rounded-sm ">
+                                <div className="bg-[#F0B72C] h-[50px] w-2 absolute moving-bar" />
                             </div>
-                            <div className="flex flex-col gap-4 pr-12">
+                            <div className="flex flex-col gap-4  text-[#4B5563]">
                                 <p className="font-medium text-sm md:text-base animated-text">
                                     Ethics Finance Limited, which is committed
                                     to offering ethical and reliable financial
@@ -265,26 +264,60 @@ const Home = () => {
                     {/* Right Section */}
                     <div className="flex justify-center gap-2 md:gap-4 w-full lg:w-1/2 px-2 md:px-0">
                         <img
-                            src="images/tailored.svg"
-                            alt="tailored"
-                            className="rounded-md w-28 md:w-44 md:h-auto"
+                            src="/images/vitiimage.svg"
+                            alt=""
+                            className="rounded-xl"
                         />
+                    </div>
+                </div>
+                <div className="grid md:grid-cols-3 gap-5 mt-10">
+                    <div className="p-5 bg-[#001C6A] rounded-md space-y-2">
                         <img
-                            src="images/expert.svg"
-                            alt="expert"
-                            className="rounded-md w-28 md:w-44 md:h-auto"
+                            src="/images/help1.svg"
+                            alt="icon"
+                            className="size-16"
                         />
+                        <h3 className="text-white font-medium text-[20px]">
+                            Tailored Solutions
+                        </h3>
+                        <p className="text-[#F0FDF4CC] ">
+                            Customized financial strategies that match your
+                            unique needs and goals.
+                        </p>
+                    </div>
+                    <div className="p-5 bg-[#001C6A] rounded-md space-y-2">
                         <img
-                            src="images/streamlined.svg"
-                            alt="streamlined"
-                            className="rounded-md w-28 md:w-44 md:h-auto"
+                            src="/images/help2.svg"
+                            alt="icon"
+                            className="size-16"
                         />
+                        <h3 className="text-white font-medium text-[20px]">
+                            Tailored Solutions
+                        </h3>
+                        <p className="text-[#F0FDF4CC] ">
+                            Customized financial strategies that match your
+                            unique needs and goals.
+                        </p>
+                    </div>
+                    <div className="p-5 bg-[#001C6A] rounded-md space-y-2">
+                        <img
+                            src="/images/help3.svg"
+                            alt="icon"
+                            className="size-16"
+                        />
+                        <h3 className="text-white font-medium text-[20px]">
+                            Tailored Solutions
+                        </h3>
+                        <p className="text-[#F0FDF4CC]">
+                            Customized financial strategies that match your
+                            unique needs and goals.
+                        </p>
                     </div>
                 </div>
             </div>
 
             <div>
-                <div className="bg-primary-300 h-[120px] md:h-[120px] flex items-center">
+                <div className="bg-[#F0B72C] h-[120px] md:h-[120px] flex items-center">
                     <p className="px-6 md:px-10 lg:px-20 text-2xl md:text-[36px] font-medium text-primary-500 text-center">
                         Experience you can trust, Service quality you can easily
                         count on
@@ -366,7 +399,7 @@ const Home = () => {
                 </h1>
 
                 {/* Tabs */}
-                <div className="flex flex-row md:flex-row gap-10 md:gap-0 bg-[#f1f5f9] rounded mb-6 w-full p-1 md:w-[420px] md:me-10 md:overflow-auto">
+                <div className="flex flex-row md:flex-row gap-0 md:gap-0 bg-[#f1f5f9] rounded mb-6 w-full p-1 md:w-[420px]  md:overflow-auto">
                     {(
                         [
                             'Residential',
@@ -377,9 +410,9 @@ const Home = () => {
                         <button
                             key={category}
                             onClick={() => setSelectedCategory(category)}
-                            className={`px-6 py-2 text-sm md:text-base rounded font-medium  ${
+                            className={`px-4 md:px-6 py-2 text-sm md:text-base rounded font-medium  ${
                                 selectedCategory === category
-                                    ? 'text-[#020817] bg-white'
+                                    ? '!text-[#001C6A] !bg-white'
                                     : 'text-gray-500 '
                             }`}
                         >
@@ -409,7 +442,7 @@ const Home = () => {
                             .map((card, idx) => (
                                 <div
                                     key={idx}
-                                    className="border border-[#D2D2D2] rounded-lg p-4 flex flex-col hover:bg-primary-300 hover:border-0 bg-white duration-500 ease-linear"
+                                    className="border border-[#D2D2D2] rounded-lg p-4 flex flex-col hover:bg-[#F0B72C4D] hover:border-0 bg-white duration-500 ease-linear"
                                 >
                                     <img
                                         src={card.image}
@@ -636,7 +669,7 @@ const Home = () => {
                     ].map((stat, index) => (
                         <div
                             key={index}
-                            className="bg-primary-500 text-white p-6 rounded-[10px] shadow-lg w-auto lg:w-[354px]"
+                            className="bg-[#F0B72C] text-white p-6 rounded-[10px] shadow-lg w-auto lg:w-[354px]"
                         >
                             <h2 className="text-5xl font-normal text-primary-300">
                                 {stat.title}
@@ -654,14 +687,14 @@ const Home = () => {
             </div>
 
             {/* Call-to-Action Section */}
-            <div className="bg-primary-300 py-3 px-6 md:px-10 lg:px-20 flex flex-col md:flex-row items-center justify-between text-center md:text-left">
+            <div className="bg-[#001C6A] py-3 px-6 md:px-10 lg:px-20  text-white flex flex-col md:flex-row items-center justify-between text-center md:text-left">
                 <div className="text-4xl">
-                    Get your <span className="text-primary-500">FREE</span>
+                    Get your <span className="text-[#F0B72C]">FREE</span>
                     <br />
                     financial advice
                 </div>
-                <div className="mt-4 md:mt-0">
-                    <p className="text-4xl text-primary-500">0190 8046 306</p>
+                <div className="mt-4 md:mt-0 lg:pr-12">
+                    <p className="text-4xl text-[#F0B72C]">0190 8046 306</p>
                     <p className="text-2xl mt-1">info@ethicsfinance.co.uk</p>
                 </div>
             </div>

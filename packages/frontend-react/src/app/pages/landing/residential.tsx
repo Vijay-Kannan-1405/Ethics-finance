@@ -24,6 +24,7 @@ const Residential = () => {
     // const navigate = useNavigate();
     const [activeTab, setActiveTab] = useState<any>('mortgages');
     const [activeIndex, setActiveIndex] = useState(null);
+    const [showMore, setShowMore] = useState(false);
 
     useEffect(() => {
         const params = new URLSearchParams(location.search);
@@ -49,11 +50,11 @@ const Residential = () => {
             secondPara:
                 'Mortgage lenders in the UK provide several types of residential mortgages, including fixed-rate, variable-rate, and interest-only mortgages. Fixed-rate mortgages offer the security of consistent monthly payments, while variable-rate mortgages can fluctuate with the Bank of England’s base rate. Interest-only mortgages allow borrowers to pay only the interest on the loan for a set period, with the principal due at the end of the term. Understanding these options and working with a knowledgeable mortgage advisor can help you choose the best mortgage for your needs.',
             image: 'images/mortgages_main.svg',
-            card1Image: 'images/hand-coin-line.svg',
+            card1Image: 'images/residential1.svg',
             card1Span: 'Flexible Options:',
             card1Text:
                 'Wide range of mortgage products to suit different financial needs and circumstances.',
-            card2Image: 'images/team-line.svg',
+            card2Image: 'images/residential2.svg',
             card2Span: 'Expert Guidance:',
             card2Text:
                 'Professional mortgage advisors to help navigate the application process and find the best deal.',
@@ -238,10 +239,10 @@ const Residential = () => {
     return (
         <div className="w-full">
             <div
-                className="h-auto lg:h-[60vh] w-full bg-no-repeat bg-cover"
-                style={{ backgroundImage: `url('images/residential_bg.svg')` }}
+                className="h-auto  w-full bg-no-repeat bg-cover bg-[#001C6A]"
+                // style={{ backgroundImage: `url('images/residential_bg.svg')` }}
             >
-                <div className="px-5 py-12 lg:px-20 lg:pt-28">
+                <div className="px-5 py-12 lg:px-20 lg:pt-18">
                     <div className="flex flex-col gap-6 md:gap-12 sm:w-full md:w-full">
                         <div className="flex">
                             <p className="text-base md:text-xl text-white font-medium">
@@ -261,7 +262,7 @@ const Residential = () => {
                             </p>
                         </div>
                         <motion.p
-                            className="text-4xl md:text-[72px]/[82px] font-medium text-white"
+                            className="text-4xl md:text-6xl font-medium text-white"
                             variants={textVariants}
                             initial="hidden"
                             animate="visible"
@@ -271,7 +272,7 @@ const Residential = () => {
 
                         <a
                             href="/contact"
-                            className="app-secondary-button-fill h-12 w-fit"
+                            className="app-secondary-button-fill h-12 w-fit !text-black !bg-[#F0B72C]"
                         >
                             Contact Us
                         </a>
@@ -286,9 +287,9 @@ const Residential = () => {
                         {tabs.map((tab) => (
                             <button
                                 key={tab.id}
-                                className={`text-gray-500  px-1 md:px-6 py-2 rounded font-medium text-xs md:text-base ${
+                                className={`text-gray-500 px-1 md:px-6 py-2  rounded font-medium text-xs md:text-base ${
                                     activeTab === tab.id
-                                        ? 'text-[#020817] bg-white'
+                                        ? '!text-[#001C6A] bg-white'
                                         : ''
                                 }`}
                                 onClick={() => setActiveTab(tab.id)}
@@ -301,51 +302,61 @@ const Residential = () => {
             </div>
             <div className="w-full  px-4 md:px-10 lg:px-20">
                 {/* Content Section */}
-                <div className=" py-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div className="py-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <div className="pr-12 items-center mt-12">
-                        <h2 className=" text-2xl md:text-4xl font-medium text-[#020817] mb-6">
+                        <h2 className="text-2xl md:text-4xl font-medium text-[#020817] mb-6">
                             Residential {residentialType?.[activeTab]?.name}
                         </h2>
-                        <p className="text-[#64748b] text-[17px] mb-6 ">
+                        <p className="text-[#64748b] text-[17px] mb-6">
                             {residentialType?.[activeTab]?.firstPara}
                         </p>
-                        {/* <p className="text-[#64748b] text-[17px]">
-                            {residentialType?.[activeTab]?.secondPara}
-                        </p> */}
+
+                        {showMore && (
+                            <p className="text-[#64748b] text-[17px] mb-6">
+                                {residentialType?.[activeTab]?.secondPara}
+                            </p>
+                        )}
+
+                        <button
+                            className="px-4 py-2 bg-[#001C6A]  rounded text-white font-semibold"
+                            onClick={() => setShowMore(!showMore)}
+                        >
+                            {showMore ? 'Learn Less' : 'Learn More'}
+                        </button>
                     </div>
                     <div className="flex justify-center items-center">
                         <img
                             src={residentialType?.[activeTab]?.image}
                             alt="House in hands"
-                            className=" max-w-full"
+                            className="max-w-full"
                         />
                     </div>
                 </div>
             </div>
 
             <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
-                <div className="p-8 bg-primary-300 lg:h-52 ">
+                <div className="p-8 bg-[#EDF0FF] lg:h-52 ">
                     <img
                         src={residentialType?.[activeTab]?.card1Image}
                         alt="House in hands"
-                        className="mt-0 mb-2"
+                        className="mt-0 mb-2 "
                     />
                     <p className="text-[18px] font-normal">
-                        <span className="text-primary-400">
+                        <span className="text-[#001C6A]">
                             {residentialType?.[activeTab]?.card1Span}
                         </span>{' '}
                         {residentialType?.[activeTab]?.card1Text}
                     </p>
                 </div>
 
-                <div className="p-8 bg-primary-300 lg:h-52">
+                <div className="p-8 bg-[#EDF0FF] lg:h-52">
                     <img
                         src={residentialType?.[activeTab]?.card2Image}
                         alt="House in hands"
-                        className="mt-0 mb-2"
+                        className="mt-0 mb-2 text-[#001C6A]"
                     />
                     <p className="text-[18px] font-normal">
-                        <span className="text-primary-400">
+                        <span className="text-[#001C6A]">
                             {residentialType?.[activeTab]?.card2Span}
                         </span>{' '}
                         {residentialType?.[activeTab]?.card2Text}
