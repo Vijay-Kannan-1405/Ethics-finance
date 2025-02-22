@@ -10,11 +10,7 @@ import {
 } from 'services/libraries/socket';
 import { SocketContext, UserContext } from './context';
 import { socketURL } from 'services/constants';
-import {
-    getMessages,
-    IAllMessages,
-    IMessage,
-} from 'services/repository/authentication';
+import { getMessages, IAllMessages } from 'services/repository/authentication';
 import { decryptData, encryptMessage } from 'services/repository/utils';
 
 //

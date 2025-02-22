@@ -1,7 +1,7 @@
 import { useContext, useState, useEffect, useRef, useMemo } from 'react';
 
 //
-import { UserContext, SocketContext } from 'src/providers/context';
+import { UserContext } from 'src/providers/context';
 import { TextField } from 'src/app/components/form/textField';
 import SvgIcon from 'src/app/components/svg';
 import { updateIsRead } from 'services/libraries/socket';
@@ -20,7 +20,8 @@ interface INotification {
 export const NotificationScreen = () => {
     const [filter, setFilter] = useState('');
     const loggedUser = useContext(UserContext);
-    const { notifications } = useContext(SocketContext); // Assuming notifications are provided here
+    const notifications = {};
+    // const { notifications } = useContext(SocketContext); // Assuming notifications are provided here
     const notificationEndRef = useRef<HTMLDivElement>(null);
 
     // Flatten and filter notifications

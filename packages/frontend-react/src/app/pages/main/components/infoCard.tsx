@@ -2,12 +2,12 @@ export const InfoCard = ({
     label,
     value = 0,
     subTitle,
-    color,
+    // color,
 }: {
     label: string;
     value?: number;
     subTitle?: string;
-    color?: string;
+    // color?: string;
 }) => {
     return (
         <div className="flex flex-col gap-3  items-start justify-center bg-primary-50 border p-3 sm:p-7 rounded-lg relative overflow-hidden min-w-44 w-full shadow-sm">

@@ -117,42 +117,48 @@ export default () => {
                     }
                 />
                 <div className="flex flex-col divide-y max-h-[82vh] overflow-y-auto no-scrollbar">
-                    {users.map((user) => (
-                        <div
-                            key={user.userId}
-                            className={`flex gap-3 items-center p-3 hover:bg-gray-100 rounded-md cursor-pointer relative ${
-                                currentUser?.userId === user.userId
-                                    ? 'bg-gray-200'
-                                    : ''
-                            }`}
-                            onClick={() => {
-                                setCurrentUser(user);
-                                updateIsRead({
-                                    senderId: user.userId,
-                                    receiverId: loggedUser?.userId,
-                                    conversationId: user.conversationId,
-                                });
-                            }}
-                        >
-                            <Avatar name={user.name} />
-                            <div className="flex flex-col gap-1 max-w-[150px] w-full">
-                                <p className="text-sm font-medium truncate">
-                                    {user.name}
-                                </p>
-                                <p className="text-sm text-gray-500 truncate">
-                                    {messages[user.userId]?.lastMessage
-                                        ?.message || 'No messages yet'}
-                                </p>
+                    {users.length > 0 ? (
+                        users.map((user) => (
+                            <div
+                                key={user.userId}
+                                className={`flex gap-3 items-center p-3 hover:bg-gray-100 rounded-md cursor-pointer relative ${
+                                    currentUser?.userId === user.userId
+                                        ? 'bg-gray-200'
+                                        : ''
+                                }`}
+                                onClick={() => {
+                                    setCurrentUser(user);
+                                    updateIsRead({
+                                        senderId: user.userId,
+                                        receiverId: loggedUser?.userId,
+                                        conversationId: user.conversationId,
+                                    });
+                                }}
+                            >
+                                <Avatar name={user.name} />
+                                <div className="flex flex-col gap-1 max-w-[150px] w-full">
+                                    <p className="text-sm font-medium truncate">
+                                        {user.name}
+                                    </p>
+                                    <p className="text-sm text-gray-500 truncate">
+                                        {messages[user.userId]?.lastMessage
+                                            ?.message || 'No messages yet'}
+                                    </p>
+                                </div>
+                                {messages[user.userId]?.unreadCount ? (
+                                    <span className="self-start min-w-4 min-h-4 rounded-full bg-primary-300 flex items-center justify-center text-white text-xs font-bold cursor-pointer">
+                                        {messages[user.userId].unreadCount}
+                                    </span>
+                                ) : (
+                                    <></>
+                                )}
                             </div>
-                            {messages[user.userId]?.unreadCount ? (
-                                <span className="self-start min-w-4 min-h-4 rounded-full bg-primary-300 flex items-center justify-center text-white text-xs font-bold cursor-pointer">
-                                    {messages[user.userId].unreadCount}
-                                </span>
-                            ) : (
-                                <></>
-                            )}
-                        </div>
-                    ))}
+                        ))
+                    ) : (
+                        <p className="text-gray-500 text-center text-xl w-full py-10">
+                            No users available
+                        </p>
+                    )}
                 </div>
             </div>
             <div className="flex flex-col w-full h-full bg-white">

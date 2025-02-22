@@ -46,6 +46,7 @@ export const UserInfo = () => {
                     required: true,
                     value: user?.phoneNumber || '',
                     requiredLabel: 'Please enter your phone number',
+                    disabled: true,
                 },
                 dob: {
                     label: 'Date of birth',

@@ -1,4 +1,4 @@
-export const baseURL = `${import.meta.env.VITE_ENCRYPTION}://${import.meta.env.VITE_IP}:${import.meta.env.VITE_API_PORT}`;
+export const baseURL = `${import.meta.env.VITE_ENCRYPTION}://${import.meta.env.VITE_IP}:${import.meta.env.VITE_API_PORT}${import.meta.env.VITE_API_PATH}`;
 export const socketURL = `${import.meta.env.VITE_SOCKET_ENCRYPTION}://${import.meta.env.VITE_IP}:${import.meta.env.VITE_SOCKET_PORT}`;
 
 export const getTagValues = (v: string) => {

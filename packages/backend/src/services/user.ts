@@ -295,23 +295,23 @@ export const requestVerificationService: IService<string> = async (data) => {
         const otp =
             codeResult?.code || Math.random().toString().substring(2, 8);
 
-        // if (process.env.MODE !== 'development') {
-        //     const res = await sendOTP(data.phoneNumber, otp);
+        if (process.env.MODE !== 'development') {
+            const res = await sendOTP(data.phoneNumber, otp);
 
-        //     if (!res) throw createError(400, messages.responses.otpFailed);
-        // } else {
-        await sendMail(
-            `${process.env.MAIN_PATH}/templates/verification.ejs`,
-            {
-                title: 'Mobile OTP verification',
-                otp,
-            },
-            {
-                to: data.email,
-                subject: `Mobile OTP`,
-            }
-        );
-        // }
+            if (!res) throw createError(400, messages.responses.otpFailed);
+        } else {
+            await sendMail(
+                `${process.env.MAIN_PATH}/templates/verification.ejs`,
+                {
+                    title: 'Mobile OTP verification',
+                    otp,
+                },
+                {
+                    to: data.email,
+                    subject: `Mobile OTP`,
+                }
+            );
+        }
 
         const result = await updateVerificationOTPRepo(data.phoneNumber, otp);
 

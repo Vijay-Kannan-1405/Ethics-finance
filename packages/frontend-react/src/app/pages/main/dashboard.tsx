@@ -201,7 +201,7 @@ export default () => {
                             label={info.label}
                             value={info.value}
                             // subTitle={info.subTitle}
-                            color={info.color}
+                            // color={info.color}
                         />
                     ))}
                 </div>
@@ -210,33 +210,46 @@ export default () => {
                 <div className="flex flex-col app-container !p-0 rounded-lg overflow-hidden border w-full">
                     <div className="bg-primary-100 px-4 py-3">
                         <p className="text-primary-500 font-bold text-xl">
-                            Client & Brokers Information
+                            {user?.role == 'admin'
+                                ? 'Client & Brokers Information'
+                                : 'Client Information'}
                         </p>
                         <p className="text-gray-500 text-sm">
-                            Recent clients and top-performing brokers
+                            {user?.role === 'admin'
+                                ? 'Recent clients and top-performing brokers'
+                                : 'Recent clients'}
                         </p>
                     </div>
                     <div className="px-4 py-3">
-                        <p className="text-lg font-bold">Recent Clients</p>
+                        {user?.role === 'admin' && (
+                            <p className="text-lg font-bold">Recent Clients</p>
+                        )}
                         <div className="divide-y">
-                            {data?.clientBrokerInfo?.recentClients
-                                ?.slice(
-                                    0,
-                                    user?.role != 'admin' ? undefined : 3
-                                )
-                                ?.map((client) => (
-                                    <div
-                                        className="flex gap-2 flex-col sm:flex-row justify-between py-3"
-                                        key={generateKey()}
-                                    >
-                                        <p className="text-sm capitalize">
-                                            {client.name}
-                                        </p>
-                                        <p className="text-gray-500 text-xs">
-                                            {client.email}
-                                        </p>
-                                    </div>
-                                ))}
+                            {(data?.clientBrokerInfo?.recentClients?.length ||
+                                0) > 0 ? (
+                                data?.clientBrokerInfo?.recentClients
+                                    ?.slice(
+                                        0,
+                                        user?.role != 'admin' ? undefined : 3
+                                    )
+                                    ?.map((client) => (
+                                        <div
+                                            className="flex gap-2 flex-col sm:flex-row justify-between py-3"
+                                            key={generateKey()}
+                                        >
+                                            <p className="text-sm capitalize">
+                                                {client.name}
+                                            </p>
+                                            <p className="text-gray-500 text-xs">
+                                                {client.email}
+                                            </p>
+                                        </div>
+                                    ))
+                            ) : (
+                                <p className="text-gray-500 text-center text-xl w-full py-10">
+                                    No data available
+                                </p>
+                            )}
                         </div>
                         {user?.role === 'admin' && (
                             <>
@@ -244,30 +257,40 @@ export default () => {
                                     Top Brokers
                                 </p>
                                 <div>
-                                    {data?.brokerInfo?.topBrokers?.map(
-                                        (broker) => (
-                                            <div
-                                                className="flex gap-2 flex-col py-3"
-                                                key={generateKey()}
-                                            >
-                                                <div className="flex gap-2 flex-col sm:flex-row justify-between">
-                                                    <p className="text-sm capitalize">
-                                                        {broker.name}
-                                                    </p>
-                                                    <p className="text-gray-500 text-xs">
-                                                        {broker.completionRate}%
-                                                    </p>
+                                    {(data?.brokerInfo?.topBrokers?.length ||
+                                        0) > 0 ? (
+                                        data?.brokerInfo?.topBrokers?.map(
+                                            (broker) => (
+                                                <div
+                                                    className="flex gap-2 flex-col py-3"
+                                                    key={generateKey()}
+                                                >
+                                                    <div className="flex gap-2 flex-col sm:flex-row justify-between">
+                                                        <p className="text-sm capitalize">
+                                                            {broker.name}
+                                                        </p>
+                                                        <p className="text-gray-500 text-xs">
+                                                            {
+                                                                broker.completionRate
+                                                            }
+                                                            %
+                                                        </p>
+                                                    </div>
+                                                    <div className="w-full bg-gray-200 rounded-full h-2 dark:bg-gray-700">
+                                                        <div
+                                                            className="bg-blue-600 h-2 rounded-full"
+                                                            style={{
+                                                                width: `${broker.completionRate}%`,
+                                                            }}
+                                                        ></div>
+                                                    </div>
                                                 </div>
-                                                <div className="w-full bg-gray-200 rounded-full h-2 dark:bg-gray-700">
-                                                    <div
-                                                        className="bg-blue-600 h-2 rounded-full"
-                                                        style={{
-                                                            width: `${broker.completionRate}%`,
-                                                        }}
-                                                    ></div>
-                                                </div>
-                                            </div>
+                                            )
                                         )
+                                    ) : (
+                                        <p className="text-gray-500 text-center text-xl w-full py-10">
+                                            No data available
+                                        </p>
                                     )}
                                 </div>
                             </>
@@ -285,27 +308,34 @@ export default () => {
                             </p>
                         </div>
                         <div className="px-4 py-3 flex flex-col gap-2">
-                            {data?.recentActivity?.recentActivity?.map(
-                                (activity) => (
-                                    <div
-                                        className="flex gap-1 flex-col p-2 px-3 border bg-gray-100 rounded-lg"
-                                        key={generateKey()}
-                                    >
-                                        <div className="flex gap-2 w-full items-center justify-between">
-                                            <p className="text-sm capitalize">
-                                                {activity.userName}
-                                            </p>
-                                            <p className="text-gray-500 text-xs">
-                                                {getFriendlyTimestamp(
-                                                    activity.createdAt
-                                                )}
+                            {(data?.recentActivity?.recentActivity?.length ||
+                                0) > 0 ? (
+                                data?.recentActivity?.recentActivity?.map(
+                                    (activity) => (
+                                        <div
+                                            className="flex gap-1 flex-col p-2 px-3 border bg-gray-100 rounded-lg"
+                                            key={generateKey()}
+                                        >
+                                            <div className="flex gap-2 w-full items-center justify-between">
+                                                <p className="text-sm capitalize">
+                                                    {activity.userName}
+                                                </p>
+                                                <p className="text-gray-500 text-xs">
+                                                    {getFriendlyTimestamp(
+                                                        activity.createdAt
+                                                    )}
+                                                </p>
+                                            </div>
+                                            <p className="flex text-gray-500 text-sm">
+                                                {activity.action}
                                             </p>
                                         </div>
-                                        <p className="flex text-gray-500 text-sm">
-                                            {activity.action}
-                                        </p>
-                                    </div>
+                                    )
                                 )
+                            ) : (
+                                <p className="text-gray-500 text-center text-xl w-full py-10">
+                                    No data available
+                                </p>
                             )}
                         </div>
                     </div>
@@ -357,7 +387,7 @@ export default () => {
                                     height={250}
                                 />
                             ) : (
-                                <p className="text-gray-500 text-center">
+                                <p className="text-gray-500 text-center text-xl w-full py-10">
                                     No data available
                                 </p>
                             )}
@@ -372,7 +402,7 @@ export default () => {
                                 Distribution of mortgage types
                             </p>
                         </div>
-                        <div className="flex flex-col gap-3 w-full h-64 p-4">
+                        <div className="flex flex-col gap-3 w-full p-4">
                             {mortgageChartSeries.length > 0 ? (
                                 <ApexCharts
                                     options={mortgageChartOptions}
@@ -381,8 +411,8 @@ export default () => {
                                     height={250}
                                 />
                             ) : (
-                                <p className="text-gray-500 text-center">
-                                    No mortgage data available
+                                <p className="text-gray-500 text-center text-xl w-full py-10">
+                                    No data available
                                 </p>
                             )}
                         </div>

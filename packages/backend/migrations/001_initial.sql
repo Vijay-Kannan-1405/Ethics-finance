@@ -1,5 +1,7 @@
 USE `ethics_finance`;
 
+SET GLOBAL sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''));
+
 -- Users Table (must come first as it’s referenced by many tables)
 CREATE TABLE
     `users` (
