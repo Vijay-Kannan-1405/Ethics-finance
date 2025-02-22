@@ -23,6 +23,7 @@ import {
 import { IFormField } from 'src/app/components/form/form.types';
 import { FormBuilder } from 'src/app/components/form/main';
 import { countryCode } from 'services/constants';
+import { getMinDob } from 'services/repository/utils';
 
 //
 export default () => {
@@ -78,6 +79,7 @@ export default () => {
                             required: true,
                             value: data?.dob || '',
                             requiredLabel: 'Please select your DOB',
+                            max: getMinDob(),
                         },
                     },
                     1: {

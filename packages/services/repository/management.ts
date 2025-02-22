@@ -176,6 +176,12 @@ export const getMortgageDetail = (mortgageId: string): Promise<ILargeRecord> =>
         return res;
     });
 
+export const getDashboardStats = (): Promise<IDashboardData> =>
+    Request({
+        method: 'get',
+        url: `/v1/management/dashboard-stats`,
+    }).then(async (res) => res?.data);
+
 //
 export interface IUserDetail {
     userId: string;
@@ -220,4 +226,45 @@ export interface IUserDoc {
     status: string;
     createdAt: string;
     updatedAt: string;
+}
+
+export interface IDashboardData {
+    infoCards: {
+        referrals: number;
+        mortgageEnquiries: number;
+        mortgageCertificates: number;
+        applicationsSubmitted: number;
+        offerIssued: number;
+        completedCases: number;
+        mortgageRenewals: number;
+    };
+    clientBrokerInfo: {
+        recentClients: { name: string; email: string }[];
+    };
+    brokerInfo: {
+        topBrokers: { name: string; completionRate: number }[];
+    };
+    recentActivity: {
+        recentActivity: {
+            userName: string;
+            action: string;
+            createdAt: string;
+        }[];
+    };
+    chartData: {
+        caseCompletionRate: {
+            month: string;
+            labels: string[];
+            values: number[];
+        }[];
+    };
+    avgCompletionTime: {
+        avgCompletionTime: number;
+    };
+    mortgageChart: {
+        mortgageTypeDistribution: {
+            labels: string[];
+            values: number[];
+        };
+    };
 }

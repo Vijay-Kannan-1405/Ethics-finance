@@ -165,9 +165,9 @@ export default () => {
                                     <p className="text-sm font-medium">
                                         {currentUser.name}
                                     </p>
-                                    <p className="text-xs text-gray-500">
+                                    {/* <p className="text-xs text-gray-500">
                                         Online
-                                    </p>
+                                    </p> */}
                                 </div>
                             </div>
                             {/* <div className="flex gap-2">

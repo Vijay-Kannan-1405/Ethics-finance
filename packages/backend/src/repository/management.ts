@@ -71,7 +71,7 @@ export const getUserListRepo = async ({
                 THEN 'verified'
                 WHEN COUNT(CASE WHEN ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') AND ud.status = 'rejected' THEN 1 END) > 0
                 THEN 'rejected'
-                WHEN COUNT(CASE WHEN ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') AND ud.status = 'approved' THEN 1 END) > 0
+                WHEN COUNT(CASE WHEN ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') AND ud.status = 'pending' THEN 1 END) > 0
                 THEN 'underReview'
                 ELSE 'pending'
             END AS docStatus,
@@ -527,4 +527,209 @@ export const updateMortgageRepo = async ({
     ]);
 
     return queryResponse?.affectedRows;
+};
+
+export const getDashboardRepo = async ({ userId }: { userId: string }) => {
+    // Fetch the role of the current user
+    const roleQuery = `SELECT role FROM users WHERE userId = ?`;
+    const roleResponse = await executeQuery(roleQuery, [userId]);
+    const userRole = roleResponse.length > 0 ? roleResponse[0].role : '';
+
+    const queryParams: string[] = [];
+    let cteFilter = '';
+    if (userRole === 'admin') {
+        cteFilter = 'WHERE isDeleted = 0'; // No additional restrictions for admin
+    } else if (userRole === 'introducer') {
+        cteFilter = 'WHERE isDeleted = 0 AND createdBy = ?';
+        queryParams.push(userId);
+    } else {
+        cteFilter = 'WHERE isDeleted = 0 AND (createdBy = ? OR handlerId = ?)';
+        queryParams.push(userId, userId, userId);
+    }
+
+    const query = `
+WITH filteredUsers AS (
+    SELECT * 
+    FROM users 
+    ${cteFilter}
+)
+SELECT 
+    CAST(JSON_OBJECT(
+        'referrals', (SELECT COUNT(*) FROM filteredUsers WHERE createdBy IN (SELECT userId FROM users) AND isDeleted = 0),
+        'mortgageEnquiries', (SELECT COUNT(*) FROM filteredUsers WHERE progress = 'mortgageEnquiry' AND isDeleted = 0),
+        'mortgageCertificates', (SELECT COUNT(*) FROM filteredUsers WHERE progress = 'mortgageCertificateSent' AND isDeleted = 0),
+        'applicationsSubmitted', (SELECT COUNT(*) FROM filteredUsers WHERE progress = 'applicationSubmitted' AND isDeleted = 0),
+        'offerIssued', (SELECT COUNT(*) FROM filteredUsers WHERE progress = 'offerIssued' AND isDeleted = 0),
+        'completedCases', (SELECT COUNT(*) FROM filteredUsers WHERE progress = 'exchangeContracts' AND isDeleted = 0),
+        'mortgageRenewals', (SELECT COUNT(*) FROM mortgages WHERE renewalDate BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 30 DAY) AND isDeleted = 0 AND createdBy IN (SELECT userId FROM filteredUsers))
+    ) AS CHAR) AS infoCards,
+
+    -- Recent Clients
+    JSON_OBJECT(
+        'recentClients', (
+            SELECT COALESCE(
+                JSON_ARRAYAGG(
+                    JSON_OBJECT('name', u.name, 'email', u.email)
+                ), JSON_ARRAY()
+            ) 
+            FROM (
+                SELECT name, email 
+                FROM filteredUsers 
+                WHERE role = 'user' AND isDeleted = 0 
+                ORDER BY createdAt DESC 
+                LIMIT 6
+            ) AS u
+        )
+    ) AS clientBrokerInfo,
+
+    -- Top Brokers
+    JSON_OBJECT(
+        'topBrokers', (
+            SELECT COALESCE(
+                JSON_ARRAYAGG(
+                    JSON_OBJECT(
+                        'name', brokers.name, 
+                        'completionRate', brokers.completionRate
+                    )
+                ), JSON_ARRAY()
+            )
+            FROM (
+                SELECT 
+                    u.name, 
+                    ROUND((IFNULL(COUNT(CASE WHEN m.progress = 'exchangeContracts' THEN 1 END), 0) / IFNULL(COUNT(*), 1) * 100), 2) AS completionRate
+                FROM filteredUsers u
+                LEFT JOIN users m ON u.userId = m.createdBy
+                WHERE u.role IN ('introducer', 'caseWorker') AND u.isDeleted = 0
+                GROUP BY u.userId, u.name
+                ORDER BY completionRate DESC
+                LIMIT 3
+            ) AS brokers
+        )
+    ) AS brokerInfo,
+
+    -- Recent Activity
+    JSON_OBJECT(
+        'recentActivity', (
+            SELECT COALESCE(
+                JSON_ARRAYAGG(
+                    JSON_OBJECT(
+                        'userName', activityData.userName, 
+                        'action', activityData.action, 
+                        'createdAt', activityData.createdAt
+                    )
+                ), JSON_ARRAY()
+            )
+            FROM (
+                SELECT u.name AS userName, 
+                    CONCAT(ud.docType, ' uploaded') AS action, 
+                    ud.createdAt AS createdAt
+                FROM users_document ud
+                LEFT JOIN users u ON ud.uploadedBy = u.userId
+                WHERE ud.isDeleted = 0
+                ORDER BY ud.createdAt DESC
+                LIMIT 6
+            ) AS activityData
+        )
+    ) AS recentActivity,
+
+    -- Case Completion Rate
+    JSON_OBJECT(
+        'caseCompletionRate', (
+            SELECT JSON_ARRAYAGG(
+                JSON_OBJECT(
+                    'month', monthly.month,
+                    'labels', COALESCE(monthly.progress_labels, JSON_ARRAY()),
+                    'values', COALESCE(monthly.progress_values, JSON_ARRAY())
+                )
+            )
+            FROM (
+                SELECT 
+                    DATE_FORMAT(m.month, '%Y-%m') AS month,
+                    JSON_ARRAYAGG(ms.progress) AS progress_labels,
+                    JSON_ARRAYAGG(ms.count) AS progress_values
+                FROM (
+                    SELECT DATE_SUB(DATE_FORMAT(CURDATE(), '%Y-%m-01'), INTERVAL n MONTH) AS month
+                    FROM (
+                        SELECT 0 AS n UNION SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5
+                    ) AS months
+                ) AS m
+                LEFT JOIN (
+                    SELECT 
+                        DATE_FORMAT(createdAt, '%Y-%m') AS createdAt,
+                        progress,
+                        COUNT(*) AS count
+                    FROM filteredUsers
+                    WHERE isDeleted = 0 
+                        AND progress != 'unActivated'
+                        AND createdAt >= DATE_SUB(CURDATE(), INTERVAL 6 MONTH)
+                    GROUP BY DATE_FORMAT(createdAt, '%Y-%m'), progress
+                ) AS ms ON DATE_FORMAT(m.month, '%Y-%m') = ms.createdAt
+                GROUP BY m.month
+                ORDER BY m.month DESC
+            ) AS monthly
+        )
+    ) AS chartData,
+
+    -- Average Completion Time
+    JSON_OBJECT(
+        'avgCompletionTime', (
+            SELECT JSON_ARRAYAGG(
+                JSON_OBJECT(
+                    'month', monthly.createdAt,
+                    'value', monthly.avgTime
+                )
+            )
+            FROM (
+                SELECT 
+                    DATE_FORMAT(createdAt, '%Y-%m') AS createdAt,
+                    IFNULL(ROUND(AVG(TIMESTAMPDIFF(DAY, createdAt, updatedAt)), 1), 0) AS avgTime
+                FROM filteredUsers
+                WHERE progress = 'exchangeContracts' AND isDeleted = 0
+                GROUP BY DATE_FORMAT(createdAt, '%Y-%m')
+                ORDER BY createdAt DESC
+                LIMIT 12
+            ) AS monthly
+        )
+    ) AS avgCompletionTime,
+
+    -- Mortgage Type Distribution
+    JSON_OBJECT(
+        'mortgageTypeDistribution', (
+            SELECT JSON_OBJECT(
+                'labels', JSON_ARRAYAGG(type),
+                'values', JSON_ARRAYAGG(count)
+            )
+            FROM (
+                SELECT type, COUNT(*) AS count
+                FROM mortgages
+                WHERE isDeleted = 0 AND ${userRole === 'caseWorker' ? 'createdBy=?' : 'createdBy IN (SELECT userId FROM users)'}
+                GROUP BY type
+            ) AS types
+        )
+    ) AS mortgageChart
+
+FROM filteredUsers
+WHERE isDeleted = 0
+LIMIT 1`;
+
+    const queryResponse = await executeQuery(query, queryParams);
+    const detail = queryResponse[0] || {};
+
+    // Parse JSON strings if necessary
+    const parseIfString = (value: string) =>
+        typeof value === 'string' ? JSON.parse(value) : value;
+
+    if (detail.avgCompletionTime)
+        detail.avgCompletionTime = parseIfString(detail.avgCompletionTime);
+    if (detail.brokerInfo) detail.brokerInfo = parseIfString(detail.brokerInfo);
+    if (detail.chartData) detail.chartData = parseIfString(detail.chartData);
+    if (detail.clientBrokerInfo)
+        detail.clientBrokerInfo = parseIfString(detail.clientBrokerInfo);
+    if (detail.infoCards) detail.infoCards = parseIfString(detail.infoCards);
+    if (detail.mortgageChart)
+        detail.mortgageChart = parseIfString(detail.mortgageChart);
+    if (detail.recentActivity)
+        detail.recentActivity = parseIfString(detail.recentActivity);
+
+    return detail;
 };

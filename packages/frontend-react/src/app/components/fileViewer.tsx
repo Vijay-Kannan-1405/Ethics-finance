@@ -2,13 +2,19 @@ import { useState, useRef, useMemo, WheelEvent, MouseEvent } from 'react';
 
 export const FileViewer = ({ url }: { url: string }) => {
     const isVideo = useMemo(() => url.match(/\.(mp4|webm|ogg)$/i), [url]);
+    const isPdf = useMemo(() => url.match(/\.pdf$/i), [url]);
+    const isImage = useMemo(
+        () => !isVideo && !isPdf && url.match(/\.(jpg|jpeg|png|gif)$/i),
+        [url]
+    );
     const [scale, setScale] = useState(1);
     const [position, setPosition] = useState({ x: 0, y: 0 });
     const [isDragging, setIsDragging] = useState(false);
     const startPos = useRef({ x: 0, y: 0 });
 
     const handleWheel = (e: WheelEvent) => {
-        if (!isVideo) {
+        if (isImage) {
+            // Only apply to images
             setScale((prev) =>
                 Math.max(0.5, prev + (e.deltaY > 0 ? -0.1 : 0.1))
             );
@@ -16,7 +22,7 @@ export const FileViewer = ({ url }: { url: string }) => {
     };
 
     const handleMouseDown = (e: MouseEvent) => {
-        if (isVideo) return;
+        if (!isImage) return; // Only for images
         setIsDragging(true);
         startPos.current = {
             x: e.clientX - position.x,
@@ -25,7 +31,7 @@ export const FileViewer = ({ url }: { url: string }) => {
     };
 
     const handleMouseMove = (e: MouseEvent) => {
-        if (!isDragging || isVideo) return;
+        if (!isDragging || !isImage) return; // Only for images
         setPosition({
             x: e.clientX - startPos.current.x,
             y: e.clientY - startPos.current.y,
@@ -46,7 +52,13 @@ export const FileViewer = ({ url }: { url: string }) => {
         >
             {isVideo ? (
                 <video src={url} controls className="max-w-full max-h-full" />
-            ) : (
+            ) : isPdf ? (
+                <iframe
+                    src={url}
+                    className="w-full h-full border-none"
+                    title="PDF Viewer"
+                />
+            ) : isImage ? (
                 <img
                     src={url}
                     alt="File Viewer"
@@ -58,6 +70,8 @@ export const FileViewer = ({ url }: { url: string }) => {
                     }}
                     draggable={false}
                 />
+            ) : (
+                <p className="text-red-500">Unsupported file type</p>
             )}
         </div>
     );

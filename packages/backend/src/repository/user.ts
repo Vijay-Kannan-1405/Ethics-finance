@@ -126,7 +126,36 @@ export const checkUserVerifiedRepo = async (source: string) => {
 };
 
 export const getUserByIdRepo = async (userId: string) => {
-    const query = `SELECT userId, name, email, phoneNumber, dob, profileURL, role, isTempPassword FROM users WHERE userId=? AND status='active' AND isDeleted=0`;
+    const query = `SELECT u.userId, u.name, u.email, u.phoneNumber, u.dob, u.profileURL, u.role, u.isTempPassword, CASE 
+                WHEN (
+                    SELECT COUNT(*) 
+                    FROM users_document AS ud 
+                    WHERE ud.userId = u.userId 
+                        AND ud.isDeleted = 0
+                        AND ((ud.docType = 'photoID' AND ud.status = 'approved') 
+                        OR (ud.docType = 'videoID' AND ud.status = 'approved'))
+                ) = 2 THEN 'verified'
+                
+                WHEN EXISTS (
+                    SELECT 1 
+                    FROM users_document AS ud 
+                    WHERE ud.userId = u.userId 
+                        AND ud.isDeleted = 0 
+                        AND ud.docType IN ('photoID', 'videoID') 
+                        AND ud.status = 'rejected'
+                ) THEN 'rejected'
+                
+                WHEN EXISTS (
+                    SELECT 1 
+                    FROM users_document AS ud 
+                    WHERE ud.userId = u.userId 
+                        AND ud.isDeleted = 0 
+                        AND ud.docType IN ('photoID', 'videoID') 
+                        AND ud.status = 'pending'
+                ) THEN 'underReview'
+                
+                ELSE 'pending'
+            END AS idVerified FROM users AS u WHERE u.userId=? AND u.status='active' AND u.isDeleted=0`;
 
     const queryResponse = await executeQuery(query, [userId]);
 

@@ -8,6 +8,7 @@ import {
     createMortgageController,
     deleteDocController,
     deleteUserController,
+    getDashboardController,
     getMortgageDetailController,
     getMortgageListController,
     getUserDetailController,
@@ -151,5 +152,9 @@ router
         validator(mortgageIdValidation),
         getMortgageDetailController
     );
+
+router
+    .route('/dashboard-stats')
+    .get(tokenChecker, adminChecker, getDashboardController);
 
 export default router;

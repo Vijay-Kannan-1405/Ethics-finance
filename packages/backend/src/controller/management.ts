@@ -2,6 +2,7 @@ import {
     createMortgageService,
     deleteDocService,
     deleteUserService,
+    getDashboardService,
     getMortgageDetailService,
     getMortgageListService,
     getUserDetailService,
@@ -206,6 +207,20 @@ export const getMortgageDetailController: IMiddleWare = async (
     try {
         const data = req.body;
         const result = await getMortgageDetailService(data);
+
+        res.status(200).json({
+            message: messages.responses.success,
+            data: result,
+        });
+    } catch (e) {
+        next(e as IError);
+    }
+};
+
+export const getDashboardController: IMiddleWare = async (req, res, next) => {
+    try {
+        const data = req.body;
+        const result = await getDashboardService(data);
 
         res.status(200).json({
             message: messages.responses.success,

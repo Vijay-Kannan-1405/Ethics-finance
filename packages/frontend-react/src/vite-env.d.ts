@@ -56,6 +56,7 @@ interface IUser {
     signedIn: boolean;
     loading: boolean;
     currency: string;
+    idVerified: string;
     updateUser: () => void;
 }
 

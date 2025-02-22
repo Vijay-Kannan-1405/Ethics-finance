@@ -4,6 +4,7 @@ import {
     createMortgageRepo,
     deleteDocRepo,
     deleteUserRepo,
+    getDashboardRepo,
     getMortgageDetailRepo,
     getMortgageListRepo,
     getUserDetailRepo,
@@ -198,6 +199,14 @@ export const getMortgageDetailService: IService<string> = async (data) => {
     const result = await getMortgageDetailRepo({ mortgageId: data.mortgageId });
 
     if (!result) throw createError(404, messages.responses.mortgageNotFound);
+
+    return result;
+};
+
+export const getDashboardService: IService<any> = async (data) => {
+    const result = await getDashboardRepo({
+        userId: data.userId,
+    });
 
     return result;
 };

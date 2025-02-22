@@ -321,3 +321,23 @@ export const getFriendlyTimestamp = (createdAt: string) => {
     };
     return `${messageDate.toLocaleString('en-US', dateOptions)} at ${messageDate.toLocaleString('en-US', timeOptions)}`;
 };
+
+export const formatLabel = (label: string): string => {
+    if (!label) return '';
+    // Replace camelCase or snake_case with spaces and capitalize words
+    return label
+        .replace(/([A-Z])/g, ' $1') // Add space before uppercase letters
+        .replace(/_/g, ' ') // Replace underscores with spaces
+        .split(' ')
+        .map(
+            (word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+        )
+        .join(' ')
+        .trim();
+};
+
+export const getMinDob = (): string => {
+    const today = new Date();
+    const minDob = new Date(today.setFullYear(today.getFullYear() - 18));
+    return minDob.toISOString().slice(0, 10); // Returns YYYY-MM-DD
+};

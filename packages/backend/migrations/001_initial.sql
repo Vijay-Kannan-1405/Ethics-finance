@@ -176,7 +176,7 @@ CREATE TABLE
             'commercial'
         ) DEFAULT NULL,
         `commercialType` ENUM ('shop', 'office', 'restaurant', 'unit') DEFAULT NULL,
-        `bedRooms` TINYINT (1) NOT NULL,
+        `bedRooms` TINYINT (1) DEFAULT NULL,
         `propertyValue` DECIMAL(10, 2) NOT NULL,
         `amount` DECIMAL(10, 2) NOT NULL,
         `interest` DECIMAL(10, 2) NOT NULL,

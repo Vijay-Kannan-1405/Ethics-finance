@@ -81,7 +81,12 @@ export default () => {
                     requiredLabel: 'Please upload a file',
                     layoutClass: '!grid-cols-1 p-3',
                     size: '!h-52 w-full',
-                    accept: docType === 'videoID' ? 'video/*' : 'image/*',
+                    accept:
+                        docType === 'videoID'
+                            ? 'video/*'
+                            : docType === 'photoID'
+                              ? 'image/*'
+                              : 'image/jpeg,image/png,image/gif,application/pdf',
                     // icon: (
                     //     <SvgIcon
                     //         path="/icons/svg/app/upload.svg"

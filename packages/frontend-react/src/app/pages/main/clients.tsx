@@ -17,9 +17,9 @@ import { Filter } from 'src/app/components/filter';
 import { IFormField } from 'src/app/components/form/form.types';
 import { TextField } from 'src/app/components/form/textField';
 import { StatusTag } from 'src/app/components/statusTag';
-import SvgIcon from 'src/app/components/svg';
 import { ITable, Table } from 'src/app/components/table';
 import { UserContext } from 'src/providers/context';
+import SvgIcon from 'src/app/components/svg';
 
 //
 export default () => {
@@ -364,7 +364,7 @@ export default () => {
                         </button>
                         <TextField
                             name="role"
-                            type="autocomplete"
+                            type="select"
                             options={[
                                 // { id: 'admin', label: 'Admin' },
                                 {
@@ -397,7 +397,7 @@ export default () => {
                         </button>
                         <TextField
                             name="status"
-                            type="autocomplete"
+                            type="select"
                             options={[
                                 // { id: 'admin', label: 'Admin' },
                                 {

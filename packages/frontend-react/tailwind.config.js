@@ -170,6 +170,8 @@ module.exports = {
             pink: colors.pink,
             rose: colors.rose,
             primary: {
+                50: '#A3FA8826',
+                100: '#DDFA88B2',
                 200: '#ddfa88',
                 300: '#267f4c',
                 400: '#316c58',

@@ -121,21 +121,47 @@ export default () => {
                 },
                 ...(formDocType === 'offerIssue'
                     ? {
-                          renewalDate: {
-                              label: 'Product Renewal Date',
-                              type: 'date',
-                              value: data?.renewalDate || '',
-                              required: true,
-                              requiredLabel: 'Please select renewal date',
-                              min: new Date().toISOString().slice(0, 10),
-                          },
                           issuedDate: {
                               label: 'Offer Issued Date',
+                              placeHolder: 'Select date',
                               type: 'date',
                               value: data?.issuedDate || '',
                               required: true,
                               requiredLabel: 'Please select offer issued date',
                               min: new Date().toISOString().slice(0, 10),
+                          },
+                          renewalDate: {
+                              label: 'Product Renewal Date',
+                              placeHolder: 'Select date',
+                              type: 'date',
+                              value: data?.renewalDate || '',
+                              required: true,
+                              requiredLabel: 'Please select renewal date',
+                              min: new Date().toISOString().slice(0, 10),
+                              validations: [
+                                  {
+                                      type: 'function',
+                                      validate: (values) => {
+                                          const issuedDate = new Date(
+                                              values.issuedDate
+                                          );
+                                          const renewalDate = new Date(
+                                              values.renewalDate
+                                          );
+
+                                          if (
+                                              isNaN(issuedDate.getTime()) ||
+                                              isNaN(renewalDate.getTime())
+                                          )
+                                              return 'Please select offer issued date';
+
+                                          if (renewalDate <= issuedDate)
+                                              return 'Renewal date must be later than the issued date';
+
+                                          return '';
+                                      },
+                                  },
+                              ],
                           },
                       }
                     : {}),
@@ -147,7 +173,7 @@ export default () => {
                     requiredLabel: 'Please upload a file',
                     layoutClass: '!grid-cols-1 p-3',
                     size: '!h-52 w-full',
-                    accept: 'image/*',
+                    accept: 'image/jpeg,image/png,image/gif,application/pdf',
                     // icon: (
                     //     <SvgIcon
                     //         path="/icons/svg/app/upload.svg"
@@ -202,21 +228,25 @@ export default () => {
             field: 'issuedDate',
             header: 'Issued Date',
             cell: (params) =>
-                new Date(params.value)
-                    .toLocaleDateString()
-                    .split('/')
-                    .reverse()
-                    .join('-'),
+                params.value
+                    ? new Date(params.value)
+                          .toLocaleDateString()
+                          .split('/')
+                          .reverse()
+                          .join('-')
+                    : '-',
         },
         {
             field: 'renewalDate',
             header: 'Renewal Date',
             cell: (params) =>
-                new Date(params.value)
-                    .toLocaleDateString()
-                    .split('/')
-                    .reverse()
-                    .join('-'),
+                params.value
+                    ? new Date(params.value)
+                          .toLocaleDateString()
+                          .split('/')
+                          .reverse()
+                          .join('-')
+                    : '-',
         },
         // {
         //     field: 'status',

@@ -260,15 +260,12 @@ export default () => {
                         years: {
                             label: 'Term (Years)',
                             type: 'select',
-                            options: [
-                                { id: '5', label: '5' },
-                                { id: '10', label: '10' },
-                                { id: '15', label: '15' },
-                                { id: '20', label: '20' },
-                                { id: '25', label: '25' },
-                                { id: '30', label: '30' },
-                                { id: '35', label: '35' },
-                            ],
+                            options: new Array(40)
+                                .fill(undefined)
+                                .map((_, index) => ({
+                                    id: (index + 1).toString(),
+                                    label: (index + 1).toString(),
+                                })),
                             value: data?.year || '',
                             required: true,
                             requiredLabel: 'Please enter term',
@@ -276,11 +273,11 @@ export default () => {
                         months: {
                             label: 'Months',
                             type: 'select',
-                            options: new Array(13)
+                            options: new Array(12)
                                 .fill(undefined)
                                 .map((_, index) => ({
-                                    id: index.toString(),
-                                    label: index.toString(),
+                                    id: (index + 1).toString(),
+                                    label: (index + 1).toString(),
                                 })),
                             value: data?.months || '',
                             required: true,

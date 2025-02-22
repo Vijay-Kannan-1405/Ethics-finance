@@ -19,7 +19,13 @@ const Private = ({
 
     if (user?.loading) return <Loading />;
 
-    if (user?.role === 'user') return <Navigate to={routes.user} />;
+    if (
+        user?.role === 'user'
+        // (user?.userId &&
+        //     user?.role !== 'admin' &&
+        //     user?.idVerified !== 'verified')
+    )
+        return <Navigate to={routes.user} />;
 
     if (
         (Boolean(user?.signedIn) && protect) ||
