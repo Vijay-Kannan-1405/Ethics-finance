@@ -194,6 +194,7 @@ export interface IUserDetail {
     profileURL: string;
     role: string;
     status: string;
+    createdAt: string;
     progress: string;
     doorNo: string;
     street: string;
@@ -221,6 +222,7 @@ export interface IUserDoc {
     mortgageId: string;
     mortgageIdVisible: string;
     uploadedBy: string;
+    uploadedName: string;
     docType: string;
     url: string;
     status: string;

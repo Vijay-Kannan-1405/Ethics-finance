@@ -188,6 +188,7 @@ export const FormBuilder = ({
                     />
                 </div>
             ))}
+            <div className="h-5" />
             {formBottom ? (
                 formBottom
             ) : (

@@ -25,7 +25,7 @@ const Private = ({
         //     user?.role !== 'admin' &&
         //     user?.idVerified !== 'verified')
     )
-        return <Navigate to={routes.user} />;
+        return <Navigate to={routes.registerComplete} />;
 
     if (
         (Boolean(user?.signedIn) && protect) ||
@@ -55,7 +55,7 @@ const ResetPasswordPage = lazy(
 const VerificationPage = lazy(
     () => import('src/app/pages/authentication/verification')
 );
-const UserPage = lazy(() => import('src/app/pages/authentication/user'));
+// const UserPage = lazy(() => import('src/app/pages/authentication/user'));
 
 //
 const MainLayout = lazy(() => import('src/app/pages/main/layout'));
@@ -96,10 +96,10 @@ const Router = () =>
             path: routes.registerComplete,
             element: <RegistrationCompletePage />,
         },
-        {
-            path: routes.user,
-            element: <UserPage />,
-        },
+        // {
+        //     path: routes.user,
+        //     element: <UserPage />,
+        // },
         {
             path: routes.forgotPassword,
             element: (

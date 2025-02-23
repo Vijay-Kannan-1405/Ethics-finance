@@ -24,3 +24,33 @@ export const docTypes = {
 };
 
 export const countryCode = '+44';
+
+export const downloadFile = async (url: string) => {
+    try {
+        const fileName = url.split('/').slice(-1)?.[0];
+        const response = await fetch(url, {
+            method: 'GET',
+        });
+
+        if (!response.ok) {
+            throw new Error(`Failed to fetch file: ${response.statusText}`);
+        }
+
+        const blob = await response.blob();
+        const filename =
+            response.headers
+                .get('Content-Disposition')
+                ?.split('filename=')[1]
+                ?.replace(/"/g, '') || fileName;
+
+        const link = document.createElement('a');
+        link.href = window.URL.createObjectURL(blob);
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(link.href);
+    } catch (error) {
+        console.error('Download error:', error);
+    }
+};

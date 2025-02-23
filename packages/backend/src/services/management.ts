@@ -99,7 +99,7 @@ export const updateDocumentService: IService<string> = async (data) => {
         mortgageId: data.mortgageId,
     });
 
-    if (data.mortgageId) {
+    if (data.mortgageId && data.renewalDate && data.issuedDate) {
         await updateMortgageRepo({
             mortgageId: data.mortgageId,
             renewalDate: data.renewalDate,

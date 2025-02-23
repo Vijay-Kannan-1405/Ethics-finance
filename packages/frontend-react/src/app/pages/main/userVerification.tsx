@@ -1,6 +1,7 @@
 import { useContext, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { docTypes } from 'services/constants';
+import { docTypes, downloadFile } from 'services/constants';
+import { routes } from 'services/constants/routes';
 
 //
 import { uploadFile } from 'services/repository/authentication';
@@ -79,7 +80,7 @@ export default () => {
                     required: true,
                     value: [],
                     requiredLabel: 'Please upload a file',
-                    layoutClass: '!grid-cols-1 p-3',
+                    layoutClass: '!grid-cols-1',
                     size: '!h-52 w-full',
                     accept:
                         docType === 'videoID'
@@ -292,13 +293,43 @@ export default () => {
                                     <p className="flex gap-2 items-center font-bold capitalize">
                                         {doc.docType} {doc.mortgageIdVisible}
                                     </p>
-                                    <p className="text-gray-400 text-sm">
+                                    <p className="text-gray-400 text-sm flex gap-1 items-center">
                                         Uploaded on{' '}
                                         {new Date(
                                             doc.createdAt
-                                        ).toLocaleDateString()}
+                                        ).toLocaleDateString()}{' '}
+                                        {user?.role === 'admin' && (
+                                            <>
+                                                by {doc.uploadedName}{' '}
+                                                <button
+                                                    onClick={() =>
+                                                        navigate(
+                                                            routes.userDetail,
+                                                            {
+                                                                state: {
+                                                                    userId: doc.uploadedBy,
+                                                                },
+                                                            }
+                                                        )
+                                                    }
+                                                >
+                                                    <SvgIcon
+                                                        path="/icons/svg/app/popout.svg"
+                                                        className="w-5 h-5 text-blue-500"
+                                                    />
+                                                </button>
+                                            </>
+                                        )}
                                     </p>
-                                    <StatusTag status={doc.status} />
+                                    <p className="text-gray-400 text-sm flex gap-1 items-center">
+                                        <StatusTag status={doc.status} />
+                                        {
+                                            {
+                                                approved: `Approved on ${new Date(doc.updatedAt).toLocaleDateString()}`,
+                                                rejected: `Rejected on ${new Date(doc.updatedAt).toLocaleDateString()}`,
+                                            }[doc.status]
+                                        }
+                                    </p>
                                 </div>
                                 <div className="flex gap-2 md:self-start md:ml-auto">
                                     <button
@@ -312,6 +343,19 @@ export default () => {
                                             className="w-4 h-4"
                                         />
                                     </button>
+                                    {user?.role === 'admin' && (
+                                        <button
+                                            className="app-button !p-2"
+                                            onClick={() =>
+                                                downloadFile(doc.url)
+                                            }
+                                        >
+                                            <SvgIcon
+                                                path="/icons/svg/app/download.svg"
+                                                className="w-4 h-4"
+                                            />
+                                        </button>
+                                    )}
                                     {doc.status === 'pending' &&
                                     user?.role === 'admin' ? (
                                         <>

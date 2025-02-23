@@ -144,6 +144,10 @@ export default () => {
                 header: 'Phone number',
             },
             {
+                field: 'handlerName',
+                header: 'Assignee',
+            },
+            {
                 field: 'progress',
                 header: 'User Status',
                 cell: (params) => <p className="capitalize">{params.value}</p>,
@@ -339,6 +343,7 @@ export default () => {
                         <TextField
                             name="caseWorker"
                             type="autocomplete"
+                            placeHolder="Select caseworker"
                             options={caseWorkers.map((c) => ({
                                 id: c.userId,
                                 label: c.name,
@@ -365,6 +370,7 @@ export default () => {
                         <TextField
                             name="role"
                             type="select"
+                            placeHolder="Select role"
                             options={[
                                 // { id: 'admin', label: 'Admin' },
                                 {
@@ -375,10 +381,10 @@ export default () => {
                                     id: 'caseWorker',
                                     label: 'Case Worker',
                                 },
-                                {
-                                    id: 'user',
-                                    label: 'User',
-                                },
+                                // {
+                                //     id: 'user',
+                                //     label: 'Client',
+                                // },
                             ]}
                             onChange={(field) => {
                                 setRole(field.value);
@@ -398,6 +404,7 @@ export default () => {
                         <TextField
                             name="status"
                             type="select"
+                            placeHolder="Select status"
                             options={[
                                 // { id: 'admin', label: 'Admin' },
                                 {

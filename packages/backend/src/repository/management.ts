@@ -36,6 +36,9 @@ export const getUserListRepo = async ({
             DATE_FORMAT(u.dob, "%Y-%m-%d") AS dob, 
             u.profileURL, u.status, u.role, u.createdBy, u.createdAt, u.updatedAt,
             u.progress,
+            u.handlerId,
+            u.createdBy,
+            a.name AS handlerName,
             CASE 
                 WHEN (
                     SELECT COUNT(*) 
@@ -77,6 +80,7 @@ export const getUserListRepo = async ({
             END AS docStatus,
             k.publicKey
         FROM users AS u
+        LEFT JOIN users AS a ON a.role = 'caseWorker' AND (a.userId = u.handlerId OR a.userId = u.createdBy)
         LEFT JOIN users_document AS ud ON u.userId = ud.userId AND ud.isDeleted = 0
         LEFT JOIN ${process.env.KEY_DATABASE_NAME}.keyPair AS k ON k.userId = u.userId
         WHERE u.role = ?`;
@@ -182,6 +186,7 @@ export const getUserDetailRepo = async (userId: string) => {
                 'mortgageId', ud.mortgageId, 
                 'mortgageIdVisible', LPAD(m.id, GREATEST(3, LENGTH(m.id)), '0'), 
                 'uploadedBy', ud.uploadedBy,
+                'uploadedName', up.name,
                 'docType', ud.docType,
                 'url', ud.url,
                 'status', ud.status,
@@ -191,6 +196,7 @@ export const getUserDetailRepo = async (userId: string) => {
         )
         FROM users_document AS ud
         LEFT JOIN mortgages AS m ON ud.mortgageId = m.mortgageId  
+        LEFT JOIN users AS up ON up.userId = ud.uploadedBy
         WHERE ud.userId = u.userId AND ud.isDeleted=0
     ), JSON_ARRAY()) AS documents,
 

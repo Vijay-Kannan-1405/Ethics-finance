@@ -74,6 +74,7 @@ export const TextField = ({
         ['date', 'datetime-local', 'time'].includes(type) || false
     );
     const [showMenu, setShowMenu] = useState(false);
+    const [filterMenu, setFilterMenu] = useState(false);
     const [otp, setOTP] = useState<string[]>([]);
     const menuRef = useRef<HTMLUListElement>(null);
 
@@ -83,7 +84,7 @@ export const TextField = ({
             type === 'select' || disableFilter
                 ? options || []
                 : options?.filter((option) =>
-                      value
+                      value && filterMenu
                           ? `${option.id} ${option.label}`
                                 .toLowerCase()
                                 .includes(`${value}`.toLowerCase())
@@ -96,7 +97,10 @@ export const TextField = ({
     const handleInput = (
         e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
     ) => {
-        if (['autocomplete', 'select'].includes(type)) setShowMenu(true);
+        if (['autocomplete', 'select'].includes(type)) {
+            setShowMenu(true);
+            setFilterMenu(true);
+        }
         onChange({
             name,
             value: e.target.value,
@@ -211,6 +215,7 @@ export const TextField = ({
     const toggleMenu = () => {
         if (['autocomplete', 'select'].includes(type)) {
             setShowMenu((prev) => !prev);
+            setFilterMenu(false);
             if (showMenu)
                 setTimeout(() => {
                     document.removeEventListener('click', handleOutsideClick);
@@ -223,6 +228,7 @@ export const TextField = ({
     const handleOutsideClick = () => {
         if (showMenu) {
             setShowMenu(false);
+            setFilterMenu(false);
             onChange({
                 name,
                 value,
@@ -234,6 +240,7 @@ export const TextField = ({
     const selectOption = (value: string) => {
         onChange({ name, value, id: true });
         setShowMenu(false);
+        setFilterMenu(false);
         document.removeEventListener('click', handleOutsideClick);
     };
 
@@ -252,8 +259,10 @@ export const TextField = ({
                 menuRef.current &&
                 event.target &&
                 !menuRef.current?.contains(event.target as Node)
-            )
+            ) {
                 setShowMenu(false);
+                setFilterMenu(false);
+            }
         };
 
         if (showMenu)

@@ -171,7 +171,7 @@ export default () => {
                     required: true,
                     value: [],
                     requiredLabel: 'Please upload a file',
-                    layoutClass: '!grid-cols-1 p-3',
+                    layoutClass: '!grid-cols-1',
                     size: '!h-52 w-full',
                     accept: 'image/jpeg,image/png,image/gif,application/pdf',
                     // icon: (
@@ -430,7 +430,7 @@ export default () => {
                             },
                             {
                                 id: 'user',
-                                label: 'User',
+                                label: 'Client',
                             },
                         ],
                         value: detail?.role || '',
@@ -766,6 +766,16 @@ export default () => {
                         )}
                     </div>
                     {[
+                        {
+                            title: 'Created At',
+                            value: detail?.createdAt
+                                ? new Date(detail.createdAt)
+                                      .toLocaleDateString()
+                                      .split('/')
+                                      .reverse()
+                                      .join('-')
+                                : '-',
+                        },
                         {
                             title: 'Status',
                             value: (
