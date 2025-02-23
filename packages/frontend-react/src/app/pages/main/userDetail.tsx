@@ -480,7 +480,7 @@ export default () => {
                         placeHolder: 'Enter your door no',
                         type: 'text',
                         required: true,
-                        value: detail?.doorNo || localAddress?.doorNo || '',
+                        value: localAddress?.doorNo || detail?.doorNo || '',
                         requiredLabel: 'Please enter door no',
                     },
                     street: {
@@ -488,7 +488,7 @@ export default () => {
                         placeHolder: 'Enter your street',
                         type: 'text',
                         required: true,
-                        value: detail?.street || localAddress?.street || '',
+                        value: localAddress?.street || detail?.street || '',
                         requiredLabel: 'Please enter street',
                     },
                     city: {
@@ -496,7 +496,7 @@ export default () => {
                         placeHolder: 'Enter your city',
                         type: 'text',
                         required: true,
-                        value: detail?.city || localAddress?.city || '',
+                        value: localAddress?.city || detail?.city || '',
                         requiredLabel: 'Please enter city',
                     },
                     state: {
@@ -504,7 +504,7 @@ export default () => {
                         placeHolder: 'Enter your state',
                         type: 'text',
                         required: true,
-                        value: detail?.state || localAddress?.state || '',
+                        value: localAddress?.state || detail?.state || '',
                         requiredLabel: 'Please enter state',
                     },
                     zipCode: {
@@ -512,7 +512,7 @@ export default () => {
                         placeHolder: 'Enter your zip code',
                         type: 'text',
                         required: true,
-                        value: detail?.zipCode || localAddress?.zipCode || '',
+                        value: localAddress?.zipCode || detail?.zipCode || '',
                         requiredLabel: 'Please enter zip code',
                     },
                     country: {
