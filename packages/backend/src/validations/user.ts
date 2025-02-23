@@ -148,12 +148,6 @@ export const documentValidation = yup
     .object()
     .shape({
         docId: yup.string(),
-        uploadType: yup
-            .string()
-            .oneOf(
-                ['admin', 'user', 'caseWorker', 'introducer'],
-                'uploadType should be one of "admin" or "user" or "caseWorker" or "introducer"'
-            ),
         docType: yup.string().required('Document type is required'),
         url: yup.string().required('URL is required'),
     })

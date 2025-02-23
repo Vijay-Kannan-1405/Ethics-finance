@@ -324,22 +324,22 @@ export const updateDocumentRepo = async (
     userId: string,
     {
         docId,
-        uploadType,
+        uploadedBy,
         docType,
         url,
     }: {
         docId: string;
-        uploadType: string;
+        uploadedBy: string;
         docType: string;
         url: string;
     }
 ) => {
-    const query = `INSERT INTO users_document (docId, userId, uploadType, docType, url, uploadedUserId) VALUES (?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE url = VALUES(url)`;
+    const query = `INSERT INTO users_document (docId, userId, uploadedBy, docType, url) VALUES (?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE url = VALUES(url), status='pending'`;
 
     const queryResponse = await executeQuery(query, [
         docId,
         userId,
-        uploadType,
+        uploadedBy,
         docType,
         url,
         userId,

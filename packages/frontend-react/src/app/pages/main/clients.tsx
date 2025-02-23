@@ -119,6 +119,18 @@ export default () => {
                   ]
                 : []),
             {
+                field: 'createdAt',
+                header: 'Created On',
+                cell: (params) =>
+                    params.value
+                        ? new Date(params.value)
+                              .toLocaleDateString()
+                              .split('/')
+                              .reverse()
+                              .join('-')
+                        : '-',
+            },
+            {
                 field: 'name',
                 header: 'Client Name',
                 cell: (params) => (

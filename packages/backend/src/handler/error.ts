@@ -20,7 +20,9 @@ export const errorHandler: IErrorHandler = (error, _req, res, _next) => {
         typeof error.code === 'string' ? parseInt(error.code, 10) : error.code;
     const validStatusCode = isNaN(statusCode) ? 500 : statusCode;
     const validateMessage =
-        typeof error.code === 'string' ? 'Something went wrong' : error.message;
+        typeof error.code === 'string'
+            ? 'Reach system administrator'
+            : error.message;
 
     res.status(validStatusCode).send({
         message: validateMessage,
