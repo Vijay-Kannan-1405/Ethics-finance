@@ -5,10 +5,10 @@ import { IoMenu, IoCloseSharp } from 'react-icons/io5';
 
 declare global {
     interface Window {
-      google: any;
-      googleTranslateElementInit: () => void;
+        google: any;
+        googleTranslateElementInit: () => void;
     }
-  }
+}
 
 const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -120,60 +120,52 @@ const Header = () => {
         },
         { name: 'Contact', id: 'contact', path: '/contact' },
     ];
-  
+
     const googleTranslateElementInit = () => {
         new window.google.translate.TranslateElement(
-          {
-            pageLanguage: "en",
-            autoDisplay: false,
-            includedLanguages : 'en,ta,hi'
-          },
-          "google_translate_element"
+            {
+                pageLanguage: 'en',
+                autoDisplay: false,
+                includedLanguages: 'en,ta,hi',
+            },
+            'google_translate_element'
         );
-      };
-      useEffect(() => {
-        const addScript = document.createElement("script");
+    };
+    useEffect(() => {
+        const addScript = document.createElement('script');
         addScript.setAttribute(
-          "src",
-          "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+            'src',
+            '//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'
         );
         document.body.appendChild(addScript);
         window.googleTranslateElementInit = googleTranslateElementInit;
-      }, []);
+    }, []);
 
-      useEffect(() => {
+    useEffect(() => {
         const poweredByText = document.querySelector('.powered-by');
         if (poweredByText) {
-          poweredByText.remove();
+            poweredByText.remove();
         }
-      }, []);
+    }, []);
 
     const toggleDropdown = (id: string) => {
         setOpenDropdown(openDropdown === id ? null : id);
     };
 
     return (
-<<<<<<< HEAD
-        <header className="h-[100px] w-full flex items-center gap-12 justify-between px-6 md:px-20 sticky top-0 bg-white z-50 shadow-md">
-=======
-        <header className="h-[100px] w-full flex items-center justify-between px-6 md:px-20 sticky top-0 bg-[#001C6A] z-50 shadow-md">
->>>>>>> 20eb33d (Design Modified)
+        <header className="h-[100px] w-full flex items-center gap-12 justify-between px-6 md:px-20 sticky top-0 bg-[#001C6A] z-50 shadow-md">
             {/* Logo */}
             <img src="images/ethicslogo.svg" alt="logo" className="w-36" />
 
             {/* Navigation */}
-            <nav className="hidden lg:flex gap-8">
+            <nav className="hidden lg:flex gap-6">
                 {modules.map((val) => (
                     <div key={val.id} className="relative group">
                         <a
                             href={val.path}
-<<<<<<< HEAD
-                            className={`text-base hover:text-green-600 transition flex items-center gap-1 text-nowrap  ${
-=======
-                            className={`text-base text-white hover:text-[#F0B72C] transition flex items-center gap-1 ${
->>>>>>> 20eb33d (Design Modified)
+                            className={`text-base text-white hover:text-[#F0B72C] transition flex items-center gap-1 text-nowrap  ${
                                 location.pathname === val.path
-                                    ? 'text-[#F0B72C] font-bold'
+                                    ? '!text-[#F0B72C] font-bold'
                                     : ''
                             }`}
                         >
@@ -189,7 +181,7 @@ const Header = () => {
                                     <a
                                         key={`${val.path}`}
                                         href={item.path}
-                                        className="flex items-center justify-between space-x-2 hover:text-[#F0B72C] px-4 py-2 text-[#202124] font-normal hover:bg-gray-200 rounded-md"
+                                        className="flex items-center justify-between space-x-2 hover:text-[#267F4C] px-4 py-2 text-[#202124] font-normal hover:bg-gray-200 rounded-md"
                                     >
                                         <span>{item.name}</span>{' '}
                                         <img
@@ -209,20 +201,14 @@ const Header = () => {
                 <div className="hidden md:flex gap-4">
                     {/* <button className="app-button space-x-2">
                         <span>English</span> <IoIosArrowDown />
-<<<<<<< HEAD
                     </button> */}
-                    <div id="google_translate_element" ></div>
-                    <button className="app-button h-[40px] mt-[16px]">Login</button>
-                    <button className="app-button-fill h-[40px] mt-[16px]">Register</button>
-=======
-                    </button>
-                    <button className="app-button !text-[#F0B72C] !border-[#F0B72C]">
+                    <div id="google_translate_element"></div>
+                    <button className="app-button h-[40px] mt-[16px] !text-[#F0B72C] !border-[#F0B72C]">
                         Login
                     </button>
-                    <button className="app-button-fill !bg-[#F0B72C] !text-black">
+                    <button className="app-button-fill h-[40px] mt-[16px] !bg-[#F0B72C] !text-black">
                         Register
                     </button>
->>>>>>> 20eb33d (Design Modified)
                 </div>
 
                 {/* Mobile Menu Button */}
