@@ -1,3 +1,4 @@
+import { parseIfString } from '../../src/utils';
 import { executeQuery } from '../handler/db.ts';
 
 //
@@ -70,11 +71,11 @@ export const getUserListRepo = async ({
                 ELSE 'pending'
             END AS idVerified,
             CASE 
-                WHEN COUNT(CASE WHEN ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') AND ud.status = 'approved' THEN 1 END) >= 3 
+                WHEN COUNT(CASE WHEN ud.docType NOT IN ('photoID', 'videoID', 'mortgage', 'offerIssue') AND ud.status = 'approved' THEN 1 END) >= 3 
                 THEN 'verified'
-                WHEN COUNT(CASE WHEN ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') AND ud.status = 'rejected' THEN 1 END) > 0
+                WHEN COUNT(CASE WHEN ud.docType NOT IN ('photoID', 'videoID', 'mortgage', 'offerIssue') AND ud.status = 'rejected' THEN 1 END) > 0
                 THEN 'rejected'
-                WHEN COUNT(CASE WHEN ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') AND ud.status = 'pending' THEN 1 END) > 0
+                WHEN COUNT(CASE WHEN ud.docType NOT IN ('photoID', 'videoID', 'mortgage', 'offerIssue') AND ud.status = 'pending' THEN 1 END) > 0
                 THEN 'underReview'
                 ELSE 'pending'
             END AS docStatus,
@@ -239,7 +240,7 @@ export const getUserDetailRepo = async (userId: string) => {
             FROM users_document AS ud 
             WHERE ud.userId = u.userId 
                 AND ud.isDeleted = 0 
-                AND ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') 
+                AND ud.docType NOT IN ('photoID', 'videoID', 'mortgage', 'offerIssue') 
                 AND ud.status = 'approved'
         ) >= 3 THEN 'verified'
 
@@ -248,7 +249,7 @@ export const getUserDetailRepo = async (userId: string) => {
             FROM users_document AS ud 
             WHERE ud.userId = u.userId 
                 AND ud.isDeleted = 0 
-                AND ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') 
+                AND ud.docType NOT IN ('photoID', 'videoID', 'mortgage', 'offerIssue') 
                 AND ud.status = 'rejected'
         ) THEN 'rejected'
         
@@ -257,7 +258,7 @@ export const getUserDetailRepo = async (userId: string) => {
             FROM users_document AS ud 
             WHERE ud.userId = u.userId 
                 AND ud.isDeleted = 0 
-                AND ud.docType IN ('passport', 'drivingLicense', 'nationalID', 'bankStatement') 
+                AND ud.docType NOT IN ('photoID', 'videoID', 'mortgage', 'offerIssue') 
                 AND ud.status = 'approved'
         ) THEN 'underReview'
         
@@ -720,10 +721,6 @@ LIMIT 1`;
 
     const queryResponse = await executeQuery(query, queryParams);
     const detail = queryResponse[0] || {};
-
-    // Parse JSON strings if necessary
-    const parseIfString = (value: string) =>
-        typeof value === 'string' ? JSON.parse(value) : value;
 
     if (detail.avgCompletionTime)
         detail.avgCompletionTime = parseIfString(detail.avgCompletionTime);

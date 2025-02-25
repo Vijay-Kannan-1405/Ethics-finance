@@ -72,6 +72,7 @@ const UserVerificationPage = lazy(
 const CreateMortgagePage = lazy(
     () => import('src/app/pages/main/createMortgage')
 );
+const NotificationPage = lazy(() => import('src/app/pages/main/notifications'));
 
 //
 const Router = () =>
@@ -171,6 +172,10 @@ const Router = () =>
                 {
                     path: routes.createMortgage,
                     element: <CreateMortgagePage />,
+                },
+                {
+                    path: routes.notification,
+                    element: <NotificationPage />,
                 },
             ],
         },

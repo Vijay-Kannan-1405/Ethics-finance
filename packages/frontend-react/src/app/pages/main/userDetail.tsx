@@ -173,7 +173,7 @@ export default () => {
                     requiredLabel: 'Please upload a file',
                     layoutClass: '!grid-cols-1',
                     size: '!h-52 w-full',
-                    accept: 'image/jpeg,image/png,image/gif,application/pdf',
+                    accept: 'image/jpeg,image/png,image/jpg,application/pdf',
                     // icon: (
                     //     <SvgIcon
                     //         path="/icons/svg/app/upload.svg"
@@ -419,7 +419,7 @@ export default () => {
                         placeHolder: 'Select role',
                         type: 'select',
                         options: [
-                            // { id: 'admin', label: 'Admin' },
+                            { id: 'admin', label: 'Admin' },
                             {
                                 id: 'introducer',
                                 label: 'Introducer',

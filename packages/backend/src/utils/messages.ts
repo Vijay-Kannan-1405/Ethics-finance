@@ -72,5 +72,8 @@ export default {
         mortgageNotFound: 'Mortgage not found',
         mortgageCreated: 'Mortgage created successfully',
         mortgageCreateFailed: 'Mortgage creation failed',
+
+        notificationFailed: 'Notification creation failed',
+        notificationCreated: 'Notification created successfully',
     },
 };

@@ -75,3 +75,6 @@ export const decryptData = async (
 
     return JSON.parse(new TextDecoder().decode(decryptedData));
 };
+
+export const parseIfString = (value: string) =>
+    typeof value === 'string' ? JSON.parse(value) : value;

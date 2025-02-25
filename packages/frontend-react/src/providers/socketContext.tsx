@@ -7,6 +7,7 @@ import {
     ping,
     sendMessage as _sendMessage,
     updateIsRead,
+    listenUserStatus,
 } from 'services/libraries/socket';
 import { SocketContext, UserContext } from './context';
 import { socketURL } from 'services/constants';
@@ -37,8 +38,8 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
         _sendMessage(encryptedPayload);
     };
 
-    const fetchMessages = () => {
-        getMessages()
+    const fetchMessages = async () => {
+        return await getMessages()
             .then(async (data) => {
                 const _messages: Record<string, IAllMessages> = {};
                 for (const key in data) {
@@ -53,11 +54,13 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
                         : {};
                     _messages[key] = {
                         ...data[key],
+                        status: 'offline',
                         lastMessage: { ...message, ...decryptedMessage },
                         messages: data[key].messages,
                     };
                 }
                 setMessages(_messages);
+                return data;
             })
             .catch((error) => {
                 console.error('Failed to fetch messages:', error);
@@ -65,45 +68,57 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     };
 
     useEffect(() => {
+        let count = 0;
+        let timer = 0;
+
         if (user?.userId) {
-            connect(socketURL, user.userId);
+            fetchMessages().then(() => {
+                connect(socketURL, user!.userId!);
+                timer = setInterval(() => {
+                    ping(count);
+                    count++;
+                }, 10000);
 
-            let count = 0;
-            const timer = setInterval(() => {
-                ping(count);
-                count++;
-            }, 10000);
+                listenMessages((data) => {
+                    if (!messages[data.receiverId]) fetchMessages();
+                    else
+                        setMessages((prev) => {
+                            const newMessages = { ...prev };
+                            newMessages[data.receiverId].messages.push(data);
+                            return newMessages;
+                        });
+                });
 
-            listenMessages((data) => {
-                if (!messages[data.receiverId]) fetchMessages();
-                else
+                listenMessageUpdates((data) => {
                     setMessages((prev) => {
                         const newMessages = { ...prev };
-                        newMessages[data.receiverId].messages.push(data);
+                        const currentUserId =
+                            data.senderId === user.userId
+                                ? data.receiverId
+                                : data.senderId;
+                        if (
+                            newMessages[currentUserId] &&
+                            newMessages[currentUserId].conversationId ===
+                                data.conversationId &&
+                            user.userId !== data.senderId
+                        ) {
+                            newMessages[currentUserId].unreadCount = 0;
+                        }
                         return newMessages;
                     });
-            });
+                });
 
-            listenMessageUpdates((data) => {
-                setMessages((prev) => {
-                    const newMessages = { ...prev };
-                    const currentUserId =
-                        data.senderId === user.userId
-                            ? data.receiverId
-                            : data.senderId;
-                    if (
-                        newMessages[currentUserId] &&
-                        newMessages[currentUserId].conversationId ===
-                            data.conversationId &&
-                        user.userId !== data.senderId
-                    ) {
-                        newMessages[currentUserId].unreadCount = 0;
-                    }
-                    return newMessages;
+                listenUserStatus((data) => {
+                    console.log(data);
+                    if (data.userId !== user?.userId)
+                        setMessages((prev) => {
+                            const users = { ...prev };
+                            if (users[data.userId])
+                                users[data.userId].status = data.status;
+                            return users;
+                        });
                 });
             });
-
-            fetchMessages();
 
             return () => {
                 disconnect();

@@ -1,4 +1,4 @@
-import { useContext, useState, useEffect, useRef, useMemo } from 'react';
+import { useContext, useState, useMemo } from 'react';
 
 //
 import { UserContext } from 'src/providers/context';
@@ -7,7 +7,6 @@ import SvgIcon from 'src/app/components/svg';
 import { updateIsRead } from 'services/libraries/socket';
 import { generateKey } from 'services/repository/utils';
 
-// Interface for a notification
 interface INotification {
     id: string;
     senderId: string;
@@ -17,14 +16,12 @@ interface INotification {
     isRead: boolean;
 }
 
-export const NotificationScreen = () => {
+export default () => {
     const [filter, setFilter] = useState('');
     const loggedUser = useContext(UserContext);
     const notifications = {};
     // const { notifications } = useContext(SocketContext); // Assuming notifications are provided here
-    const notificationEndRef = useRef<HTMLDivElement>(null);
 
-    // Flatten and filter notifications
     const allNotifications = useMemo(() => {
         const flatNotifications = Object.values(
             notifications || {}
@@ -36,25 +33,11 @@ export const NotificationScreen = () => {
         );
     }, [notifications, filter]);
 
-    // Calculate unread count
     const unreadCount = useMemo(
         () => allNotifications.filter((n) => !n.isRead).length,
         [allNotifications]
     );
 
-    // Scroll to the bottom of notifications
-    const scrollToBottom = () => {
-        notificationEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-    };
-
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            scrollToBottom();
-        }, 500);
-        return () => clearTimeout(timer);
-    }, [allNotifications.length]);
-
-    // Mark notification as read
     const markAsRead = (notificationId: string, senderId: string) => {
         updateIsRead({
             senderId,
@@ -73,23 +56,22 @@ export const NotificationScreen = () => {
                         {unreadCount}
                     </span>
                 )}
-                <div className="flex-1">
-                    <TextField
-                        name="filter"
-                        type="text"
-                        value={filter}
-                        onChange={(field) => setFilter(field.value)}
-                        noError={true}
-                        size="p-2 px-3"
-                        placeHolder="Search notifications..."
-                        startIcon={
-                            <SvgIcon
-                                path="/icons/svg/app/search.svg"
-                                className="w-5 h-5 ml-3 -mr-1"
-                            />
-                        }
-                    />
-                </div>
+                <TextField
+                    name="filter"
+                    type="text"
+                    value={filter}
+                    onChange={(field) => setFilter(field.value)}
+                    noError={true}
+                    size="p-2 px-3"
+                    className="self-end ml-auto max-w-56"
+                    placeHolder="Search notifications..."
+                    startIcon={
+                        <SvgIcon
+                            path="/icons/svg/app/search.svg"
+                            className="w-5 h-5 ml-3 -mr-1"
+                        />
+                    }
+                />
             </div>
 
             {/* Notification List */}
@@ -134,11 +116,11 @@ export const NotificationScreen = () => {
                             No Notifications
                         </p>
                         <p className="text-gray-500 text-lg">
-                            You’re all caught up!
+                            You're all caught up!
                         </p>
                     </div>
                 )}
-                <div ref={notificationEndRef} className="min-h-48 w-full" />
+                <div className="min-h-48 w-full" />
             </div>
         </div>
     );

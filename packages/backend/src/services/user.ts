@@ -37,7 +37,7 @@ import {
     generatePassword,
 } from '../../src/utils';
 import { sendMail } from '../../src/utils/mail';
-import { sendOTP } from '../../src/libraries/otp';
+// import { sendOTP } from '../../src/libraries/otp';
 
 //
 import messages from '../utils/messages';

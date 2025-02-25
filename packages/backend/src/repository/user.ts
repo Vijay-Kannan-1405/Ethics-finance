@@ -1,3 +1,4 @@
+import { parseIfString } from '../../src/utils';
 import { executeQuery } from '../../src/handler/db.ts';
 
 //
@@ -155,11 +156,37 @@ export const getUserByIdRepo = async (userId: string) => {
                 ) THEN 'underReview'
                 
                 ELSE 'pending'
-            END AS idVerified FROM users AS u WHERE u.userId=? AND u.status='active' AND u.isDeleted=0`;
+            END AS idVerified,
+
+            -- Documents JSON
+            COALESCE((
+                SELECT JSON_ARRAYAGG(
+                    JSON_OBJECT(
+                        'docId', ud.docId,
+                        'mortgageId', ud.mortgageId, 
+                        'mortgageIdVisible', LPAD(m.id, GREATEST(3, LENGTH(m.id)), '0'), 
+                        'uploadedBy', ud.uploadedBy,
+                        'uploadedName', up.name,
+                        'docType', ud.docType,
+                        'url', ud.url,
+                        'status', ud.status,
+                        'createdAt', ud.createdAt,
+                        'updatedAt', ud.updatedAt
+                    )
+                )
+                FROM users_document AS ud
+                LEFT JOIN mortgages AS m ON ud.mortgageId = m.mortgageId  
+                LEFT JOIN users AS up ON up.userId = ud.uploadedBy
+                WHERE ud.userId = u.userId AND ud.isDeleted=0
+            ), JSON_ARRAY()) AS documents
+            FROM users AS u WHERE u.userId=? AND u.status='active' AND u.isDeleted=0`;
 
     const queryResponse = await executeQuery(query, [userId]);
+    const detail = queryResponse[0];
 
-    return queryResponse[0];
+    if (detail?.documents) detail.documents = parseIfString(detail.documents);
+
+    return detail;
 };
 
 export const getLocalUserByIdRepo = async (userId: string) => {
@@ -497,7 +524,7 @@ GROUP BY m.conversationId,
          k.publicKey
 ORDER BY MAX(m.createdAt) DESC`;
 
-    const queryParams: any[] = [
+    const queryParams: string[] = [
         userId, // SELECT userId CASE
         userId, // SELECT name CASE
         userId, // SELECT email CASE
@@ -532,7 +559,7 @@ ORDER BY MAX(m.createdAt) DESC`;
                OR (m.receiverId = u.userId AND m.senderId = ?)
         )`;
 
-    const noMessagesParams: any[] = [userId, userId, userId, userId];
+    const noMessagesParams: string[] = [userId, userId, userId, userId];
 
     if (userRole !== 'admin') {
         noMessagesQuery += ` AND (u.createdBy = ? OR u.handlerId = ?)`;

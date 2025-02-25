@@ -19,4 +19,5 @@ export const routes = {
     userDetail: `${baseURL}app/user-detail`,
     userVerification: `${baseURL}app/user-verification`,
     createMortgage: `${baseURL}app/create-mortgage`,
+    notification: `${baseURL}app/notifications`,
 };

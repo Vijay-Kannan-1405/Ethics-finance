@@ -34,10 +34,17 @@ export const listener = (
 
     // Handle user joining and mapping userId to socket.id
     client.on('join', (data: { userId: string }) => {
+        io.emit('user_status', { userId: data.userId, status: 'online' });
         if (data.userId) {
             userSocketMap[data.userId] = client.id;
             console.log(`User ${data.userId} mapped to socket ${client.id}`);
             console.log('Current user-socket mapping:', userSocketMap);
+            for (const userId in userSocketMap) {
+                io.to(client.id).emit('user_status', {
+                    userId,
+                    status: 'online',
+                });
+            }
         } else {
             console.warn('Join event received without userId');
         }
@@ -49,6 +56,7 @@ export const listener = (
             (key) => userSocketMap[key] === client.id
         );
         if (userId) {
+            io.emit('user_status', { userId: userId, status: 'offline' });
             delete userSocketMap[userId];
             console.info(
                 `User ${userId} disconnected, socket ${client.id} removed`

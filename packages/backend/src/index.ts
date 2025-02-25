@@ -35,16 +35,16 @@ const port = process.env.PORT;
 
 const limiter = rateLimit({
     windowMs: 5 * 60 * 1000, // 15 minutes
-    limit: 100, // Limit each IP to 100 requests per `window` (here, per 15 minutes).
+    limit: 300, // Limit each IP to 100 requests per `window` (here, per 15 minutes).
     standardHeaders: 'draft-8', // draft-6: `RateLimit-*` headers; draft-7 & draft-8: combined `RateLimit` header
     legacyHeaders: false, // Disable the `X-RateLimit-*` headers.
 });
 if (process.env.MODE !== 'development') {
     app.use(limiter);
 }
-if (process.env.MODE === 'development') {
-    app.use(cors({ origin: '*', credentials: true }));
-}
+// if (process.env.MODE === 'development') {
+app.use(cors({ origin: '*', credentials: true }));
+// }
 app.use(bodyParser.json({ limit: '5MB' }));
 app.use(bodyParser.urlencoded({ limit: '5MB', extended: true }));
 app.use(cookieParser());

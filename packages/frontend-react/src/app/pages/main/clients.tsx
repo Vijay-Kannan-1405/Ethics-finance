@@ -384,7 +384,7 @@ export default () => {
                             type="select"
                             placeHolder="Select role"
                             options={[
-                                // { id: 'admin', label: 'Admin' },
+                                { id: 'admin', label: 'Admin' },
                                 {
                                     id: 'introducer',
                                     label: 'Introducer',

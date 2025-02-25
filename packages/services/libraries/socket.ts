@@ -33,6 +33,10 @@ export const listenMessageUpdates = (callback: NonNullable<callback>) => {
     socket?.on('message_status', callback);
 };
 
+export const listenUserStatus = (callback: NonNullable<callback>) => {
+    socket?.on('user_status', callback);
+};
+
 // Emitter
 export const sendMessage = (payload: ILargeRecord) => {
     socket?.emit('send_message', payload);

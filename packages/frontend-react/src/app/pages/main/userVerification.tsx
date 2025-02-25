@@ -84,10 +84,10 @@ export default () => {
                     size: '!h-52 w-full',
                     accept:
                         docType === 'videoID'
-                            ? 'video/*'
+                            ? 'video/mp4,video/webm,video/ogg'
                             : docType === 'photoID'
-                              ? 'image/*'
-                              : 'image/jpeg,image/png,image/gif,application/pdf',
+                              ? 'image/jpeg,image/png,image/jpg,application/pdf'
+                              : 'image/jpeg,image/png,image/jpg,application/pdf',
                     // icon: (
                     //     <SvgIcon
                     //         path="/icons/svg/app/upload.svg"

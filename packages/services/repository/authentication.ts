@@ -256,6 +256,7 @@ export interface IAllMessages {
     publicKey: string;
     unreadCount: number;
     lastMessage: IMessage;
+    status: string;
     messages: IMessage[];
 }
 
