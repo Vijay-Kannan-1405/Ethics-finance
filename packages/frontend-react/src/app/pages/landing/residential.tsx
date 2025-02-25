@@ -49,7 +49,7 @@ const Residential = () => {
                 'Finding the perfect home is a significant milestone, and securing the right mortgage is a crucial part of that journey. UK residential mortgages are designed to help individuals and families finance the purchase of their homes, offering a range of options to suit different financial situations and goals. Whether you’re a first-time buyer, moving to a new home, or looking to remortgage, there are various mortgage products available, each with its own terms and conditions.',
             secondPara:
                 'Mortgage lenders in the UK provide several types of residential mortgages, including fixed-rate, variable-rate, and interest-only mortgages. Fixed-rate mortgages offer the security of consistent monthly payments, while variable-rate mortgages can fluctuate with the Bank of England’s base rate. Interest-only mortgages allow borrowers to pay only the interest on the loan for a set period, with the principal due at the end of the term. Understanding these options and working with a knowledgeable mortgage advisor can help you choose the best mortgage for your needs.',
-            image: 'images/mortgages_main.svg',
+            image: 'https://www.residentialmtg.com/storage/user-images/1596/46a015ad-3def-4125-821e-d10fc2d355be.png',
             card1Image: 'images/residential1.svg',
             card1Span: 'Flexible Options:',
             card1Text:
@@ -96,11 +96,11 @@ const Residential = () => {
             secondPara:
                 'When considering a re-mortgage, it’s important to evaluate the potential savings against any associated costs. These costs can include early repayment charges on your current mortgage, arrangement fees for the new mortgage, and legal fees. Despite these costs, re-mortgaging can often be financially beneficial, particularly if you can secure a lower interest rate. Working with a mortgage advisor can help you navigate the complexities of re-mortgaging and identify the best deals available to you.',
             image: 'images/re_mortgages_main.svg',
-            card1Image: 'images/bank-line.svg',
+            card1Image: 'images/residential3.svg',
             card1Span: 'Potential Cost Savings:',
             card1Text:
                 'Opportunity to secure a lower interest rate and reduce monthly mortgage payments.',
-            card2Image: 'images/exchange-2-line.svg',
+            card2Image: 'images/residential4.svg',
             card2Span: 'Equity Release:',
             card2Text:
                 'Access the equity in your home for major expenses or investments.',
@@ -139,11 +139,11 @@ const Residential = () => {
             secondPara:
                 'First-time buyer mortgages often come with special incentives such as lower deposit requirements, competitive interest rates, and government schemes like Help to Buy and Shared Ownership. These schemes aim to support individuals and families in stepping onto the property ladder. Help to Buy, for instance, offers equity loans to boost your deposit, while Shared Ownership allows you to buy a share of a property and pay rent on the remaining portion. Understanding these options and how they can benefit you is crucial in making an informed decision.',
             image: 'images/first_time_buyers_main.svg',
-            card1Image: 'images/cash-line.svg',
+            card1Image: 'images/residential5.svg',
             card1Span: 'Special Incentives:',
             card1Text:
                 'Access to lower deposits, competitive rates, and government schemes designed to support first-time buyers.',
-            card2Image: 'images/team-line.svg',
+            card2Image: 'images/residential6.svg',
             card2Span: 'Expert Guidance:',
             card2Text:
                 ' Professional advice to help navigate the mortgage process and find the best options.',
@@ -182,11 +182,11 @@ const Residential = () => {
             secondPara:
                 'Buy-to-let mortgages typically require a deposit of at least 25% of the property’s value, although this can vary depending on the lender and your financial circumstances. Lenders will assess the potential rental income of the property to ensure it can cover the mortgage repayments, often requiring that the rental income be 125% to 145% of the mortgage payments. This focus on rental income rather than personal income means that even those with varying income levels can qualify, provided the property itself is a sound investment. Professional advice from mortgage brokers can help identify the best deals and navigate the application process.',
             image: 'images/buy_to_let_main.svg',
-            card1Image: 'images/hand-heart-line.svg',
+            card1Image: 'images/residential7.svg',
             card1Span: 'Investment Opportunities:',
             card1Text:
                 'Potential for regular rental income and capital growth through property investment.',
-            card2Image: 'images/team-line.svg',
+            card2Image: 'images/residential8.svg',
             card2Span: 'Specialized Mortgage Products:',
             card2Text:
                 'Access to mortgages tailored specifically for buy-to-let investors, with criteria based on rental income.',
@@ -240,9 +240,9 @@ const Residential = () => {
         <div className="w-full">
             <div
                 className="h-auto  w-full bg-no-repeat bg-cover bg-[#001C6A]"
-                // style={{ backgroundImage: `url('images/residential_bg.svg')` }}
+                style={{ backgroundImage: `url('images/secondaryimage.svg')` }}
             >
-                <div className="px-5 py-12 lg:px-20 lg:pt-18">
+                <div className="px-5 py-12 lg:px-20 lg:pt-20">
                     <div className="flex flex-col gap-6 md:gap-12 sm:w-full md:w-full">
                         <div className="flex">
                             <p className="text-base md:text-xl text-white font-medium">
@@ -281,13 +281,13 @@ const Residential = () => {
             </div>
 
             <div className="px-4 md:px-10 lg:px-20">
-                <div className="w-full  ">
+                <div className="w-full">
                     {/* Tabs */}
-                    <div className="flex items-center p-1 bg-[#f1f5f9] w-full lg:w-[700px] overflow-auto mt-14">
+                    <div className="flex items-center justify-between  p-1 bg-[#f1f5f9] w-full lg:w-[700px] overflow-auto mt-14">
                         {tabs.map((tab) => (
                             <button
                                 key={tab.id}
-                                className={`text-gray-500 px-1 md:px-6 py-2  rounded font-medium text-xs md:text-base ${
+                                className={`text-gray-500 px-1 md:px-6 py-2 rounded font-medium text-xs md:text-base transition-all duration-200 ease-linear  ${
                                     activeTab === tab.id
                                         ? '!text-[#001C6A] bg-white'
                                         : ''
@@ -300,14 +300,14 @@ const Residential = () => {
                     </div>
                 </div>
             </div>
-            <div className="w-full  px-4 md:px-10 lg:px-20">
+            <div className="w-full px-4 md:px-10 lg:px-20">
                 {/* Content Section */}
                 <div className="py-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    <div className="pr-12 items-center mt-12">
-                        <h2 className="text-2xl md:text-4xl font-medium text-[#020817] mb-6">
+                    <div className="md:pr-12 items-center mt-2">
+                        <h2 className="text-2xl md:text-4xl font-medium text-[#020817] mb-9">
                             Residential {residentialType?.[activeTab]?.name}
                         </h2>
-                        <p className="text-[#64748b] text-[17px] mb-6">
+                        <p className="text-[#64748b] text-[17px] mb-8">
                             {residentialType?.[activeTab]?.firstPara}
                         </p>
 
@@ -317,18 +317,20 @@ const Residential = () => {
                             </p>
                         )}
 
-                        <button
-                            className="px-4 py-2 bg-[#001C6A]  rounded text-white font-semibold"
-                            onClick={() => setShowMore(!showMore)}
-                        >
-                            {showMore ? 'Learn Less' : 'Learn More'}
-                        </button>
+                        {!showMore && (
+                            <button
+                                className="px-4 py-2 bg-[#001C6A]  rounded text-white font-semibold"
+                                onClick={() => setShowMore(!showMore)}
+                            >
+                                Learn More
+                            </button>
+                        )}
                     </div>
                     <div className="flex justify-center items-center">
                         <img
                             src={residentialType?.[activeTab]?.image}
                             alt="House in hands"
-                            className="max-w-full"
+                            className="w-full rounded-md"
                         />
                     </div>
                 </div>
@@ -339,7 +341,7 @@ const Residential = () => {
                     <img
                         src={residentialType?.[activeTab]?.card1Image}
                         alt="House in hands"
-                        className="mt-0 mb-2 "
+                        className="mb-2 "
                     />
                     <p className="text-[18px] font-normal">
                         <span className="text-[#001C6A]">
@@ -353,7 +355,7 @@ const Residential = () => {
                     <img
                         src={residentialType?.[activeTab]?.card2Image}
                         alt="House in hands"
-                        className="mt-0 mb-2 text-[#001C6A]"
+                        className="mb-2 text-[#001C6A]"
                     />
                     <p className="text-[18px] font-normal">
                         <span className="text-[#001C6A]">
@@ -373,14 +375,14 @@ const Residential = () => {
                     <img
                         src={residentialType?.[activeTab]?.image1}
                         alt="House in hands"
-                        className=" max-w-full"
+                        className="w-full"
                     />
                 </div>
                 <div>
                     <img
                         src={residentialType?.[activeTab]?.image2}
                         alt="House in hands"
-                        className=" max-w-full"
+                        className="w-full"
                     />
                 </div>
             </div>
@@ -443,7 +445,7 @@ const Residential = () => {
                                 <h2
                                     className={`text-lg sm:text-xl font-medium transition-colors duration-300 ${
                                         index === activeIndex
-                                            ? 'text-primary-300'
+                                            ? 'text-[#F0B72C]'
                                             : 'text-white'
                                     }`}
                                 >
@@ -485,16 +487,20 @@ const Residential = () => {
                     ))}
                 </div>
             </div>
-            <div className="w-full bg-[#DDFA88] py-3 px-3 md:px-10 lg:px-20 h-auto md:h-36 md:flex justify-between items-center">
-                <h1 className="text-3xl md:text-4xl text-[#202124]">
-                    Contact with us for <br />
+            <div className="w-full bg-[#001C6A] py-3 px-3 md:px-10 lg:px-20  md:flex justify-between items-center">
+                <h1 className="text-3xl md:text-[32px] text-white">
+                    <span className="text-[#F0B72C]">Contact </span> with us for{' '}
+                    <br />
                     any advice
                 </h1>
                 <div className="lg:pe-10 mt-5 md:mt-0">
-                    <h1 className="text-2xl lg:text-4xl md:mb-2 text-[#00482F]">
+                    <a
+                        href="phone:0190 8046 306"
+                        className="text-2xl lg:text-[32px] md:mb-2 text-[#F0B72C]"
+                    >
                         0190 8046 306
-                    </h1>
-                    <p className="text-lg lg:text-2xl text-[#202124]">
+                    </a>
+                    <p className="text-lg lg:text-2xl text-white">
                         Need help? Call us now
                     </p>
                 </div>

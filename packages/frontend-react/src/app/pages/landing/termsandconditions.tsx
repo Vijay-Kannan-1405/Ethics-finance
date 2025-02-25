@@ -66,10 +66,10 @@ const TermsAndConditions = () => {
     return (
         <div className="w-full">
             <div
-                className="h-auto lg:h-[60vh] w-full bg-no-repeat bg-cover"
-                style={{ backgroundImage: `url('images/residential_bg.svg')` }}
+                className="h-auto lg:h-[60vh] w-full bg-no-repeat bg-cover bg-[#001C6A]"
+                style={{ backgroundImage: `url('images/secondaryimage.svg')` }}
             >
-                <div className="px-5 py-12 lg:px-20 lg:pt-28">
+                <div className="px-5 py-12 lg:px-20 lg:pt-20">
                     <div className="flex flex-col gap-6 md:gap-12 sm:w-full md:w-full">
                         <div className="flex">
                             <p className="text-base md:text-xl text-white font-medium">
@@ -92,7 +92,7 @@ const TermsAndConditions = () => {
                         </motion.p>
                         <a
                             href="/contact"
-                            className="app-secondary-button-fill h-12 w-fit"
+                            className="app-secondary-button-fill h-12 w-fit !bg-[#F0B72C] !text-black"
                         >
                             Contact Us
                         </a>
@@ -100,13 +100,13 @@ const TermsAndConditions = () => {
                 </div>
             </div>
             <div className="px-6 md:px-10 lg:px-10 py-12 text-gray-800">
-                <div className="max-w-5xl mx-auto  rounded-lg">
+                <div className="max-w-5xl mx-auto rounded-lg">
                     <p className="text-gray-600 text-sm md:text-base text-start mb-10">
                         Effective Date: 22/07/2024
                     </p>
                     {sections.map((section, index) => (
                         <div key={index} className="mb-6">
-                            <h2 className="text-xl md:text-2xl font-semibold text-primary-400 mb-2">
+                            <h2 className="text-xl md:text-2xl font-semibold text-[#001C6A] mb-2">
                                 {section.title}
                             </h2>
                             <p className="text-gray-600 text-sm md:text-base leading-relaxed">
@@ -115,7 +115,7 @@ const TermsAndConditions = () => {
                         </div>
                     ))}
                     <div className="mt-10">
-                        <h2 className="text-xl md:text-2xl font-semibold text-primary-400 mb-2">
+                        <h2 className="text-xl md:text-2xl font-semibold text-[#001C6A] mb-2">
                             Contact Us
                         </h2>
                         <p className="text-gray-600 text-sm md:text-base">

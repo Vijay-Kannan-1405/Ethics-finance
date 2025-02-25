@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
+import TestimonialsCarousel from 'src/app/components/testimonals';
 
 type MortgageCategory = {
     name: string;
@@ -23,6 +24,7 @@ const Commercial = () => {
     const location = useLocation();
     const [activeTab, setActiveTab] = useState<any>('mortgages');
     const [activeIndex, setActiveIndex] = useState(null);
+    const [showMore, setShowMore] = useState(false);
 
     useEffect(() => {
         const params = new URLSearchParams(location.search);
@@ -47,11 +49,11 @@ const Commercial = () => {
             secondPara:
                 'The application process for a commercial mortgage involves a thorough assessment of the business’s financial health, including profit and loss statements, balance sheets, and cash flow forecasts. Lenders will also consider the value and potential income of the commercial property, as well as the business’s ability to repay the loan. Typically, commercial mortgages require a larger deposit compared to residential mortgages, often ranging from 20% to 40% of the property’s value. Interest rates may also be higher, reflecting the increased risk associated with commercial lending. Engaging with a knowledgeable mortgage advisor can help businesses navigate the complexities of securing a commercial mortgage and find the best terms available.',
             image: 'images/commercial_mortage_main.svg',
-            card1Image: 'images/hand-coin-line.svg',
+            card1Image: 'images/residential7.svg',
             card1Span: 'Flexible Financing:',
             card1Text:
                 'Tailored mortgage products to support various business needs, from property purchases to refinancing and expansions.',
-            card2Image: 'images/team-line.svg',
+            card2Image: 'images/residential8.svg',
             card2Span: 'Investment Growth:',
             card2Text:
                 'Opportunities to invest in and expand commercial property holdings, supporting business growth and asset accumulation.',
@@ -92,11 +94,11 @@ const Commercial = () => {
             secondPara:
                 'One of the primary reasons businesses consider re-mortgaging their commercial properties is to take advantage of lower interest rates. If market conditions have improved since the original mortgage was taken out, re-mortgaging can significantly reduce monthly repayments, freeing up capital for other operational needs or investments. Additionally, businesses may re-mortgage to switch from a variable to a fixed rate, providing greater financial stability and predictability in their budgeting.',
             image: 'images/commercial_re_mortage_main.svg',
-            card1Image: 'images/bank-line.svg',
+            card1Image: 'images/residential6.svg',
             card1Span: 'Financial Flexibility:',
             card1Text:
                 'Opportunity to secure better interest rates, release equity, and consolidate debts.',
-            card2Image: 'images/exchange-2-line.svg',
+            card2Image: 'images/residential5.svg',
             card2Span: 'Strategic Investment:',
             card2Text:
                 'Access to funds for business expansion, property purchases, or facility enhancements.',
@@ -136,11 +138,11 @@ const Commercial = () => {
             secondPara:
                 'One of the key advantages of commercial business loans is their flexibility. Lenders offer a range of loan products tailored to different business needs, including term loans, working capital loans, and lines of credit. Term loans provide a lump sum that is repaid over a fixed period, making them ideal for significant one-time investments such as property purchases or major equipment upgrades. Working capital loans, on the other hand, are designed to cover short-term operational expenses, helping businesses manage cash flow and maintain liquidity during seasonal fluctuations or unexpected expenses.',
             image: 'images/commercial_bussinesloan_main.svg',
-            card1Image: 'images/cash-line.svg',
+            card1Image: 'images/residential4.svg',
             card1Span: 'Financial Flexibility:',
             card1Text:
                 'Access to a range of loan products tailored to various business needs, from short-term operational expenses to long-term investments.',
-            card2Image: 'images/team-line.svg',
+            card2Image: 'images/residential3.svg',
             card2Span: 'Growth and Innovation:',
             card2Text:
                 ' Enable businesses to invest in new projects, expand operations, and stay competitive in the market.',
@@ -193,10 +195,10 @@ const Commercial = () => {
     return (
         <div className="w-full">
             <div
-                className="h-auto lg:h-[60vh] w-full bg-no-repeat bg-cover "
-                style={{ backgroundImage: `url('images/residential_bg.svg')` }}
+                className="h-auto w-full bg-no-repeat bg-cover bg-[#001C6A]"
+                style={{ backgroundImage: `url('images/secondaryimage.svg')` }}
             >
-                <div className="px-5 py-12 md:px-10 lg:px-20 lg:pt-28 ">
+                <div className="px-5 py-12 md:px-10 lg:px-20 lg:pt-20 ">
                     <div className="flex flex-col gap-6 md:gap-12 sm:w-full md:w-full">
                         <div className="flex">
                             <p className="text-base md:text-xl text-white font-medium">
@@ -216,7 +218,7 @@ const Commercial = () => {
                             </p>
                         </div>
                         <motion.p
-                            className="text-4xl md:text-[72px]/[82px] font-medium text-white"
+                            className="text-4xl md:text-6xl font-medium text-white"
                             variants={textVariants}
                             initial="hidden"
                             animate="visible"
@@ -226,7 +228,7 @@ const Commercial = () => {
 
                         <a
                             href="/contact"
-                            className="app-secondary-button-fill h-12 w-fit"
+                            className="app-secondary-button-fill h-12 w-fit !text-black !bg-[#F0B72C]"
                         >
                             Contact Us
                         </a>
@@ -235,15 +237,15 @@ const Commercial = () => {
             </div>
             {/* Tabs */}
             <div className="px-4 md:px-10 lg:px-20">
-                <div className="w-full bg-[#F5F5F7]">
+                <div className="w-full">
                     {/* Tabs */}
-                    <div className="flex flex-row justify-between w-full lg:w-2/4 overflow-auto mt-10 p-2">
+                    <div className="flex items-center justify-between p-1 bg-[#f1f5f9] w-full lg:w-[500px] overflow-auto mt-14">
                         {tabs.map((tab) => (
                             <button
                                 key={tab.id}
-                                className={`text-gray-500 hover:text-primary-400 px-2 md:px-6 py-2 rounded font-semibold text-xs md:text-xl ${
+                                className={`text-gray-500 px-1 md:px-6 py-2  rounded font-medium text-xs md:text-base transition-all duration-200 ease-linear  ${
                                     activeTab === tab.id
-                                        ? 'text-primary-400 bg-white'
+                                        ? '!text-[#001C6A] bg-white'
                                         : ''
                                 }`}
                                 onClick={() => setActiveTab(tab.id)}
@@ -254,59 +256,69 @@ const Commercial = () => {
                     </div>
                 </div>
             </div>
-            <div className="px-4 md:px-10 lg:px-20 pt-10 lg:pt-10">
+            <div className="w-full px-4 md:px-10 lg:px-20">
                 {/* Content Section */}
-                <div className="container  grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    <div className="pr-12">
-                        <h2 className="text-4xl font-medium mb-4">
+                <div className="py-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div className="md:pr-12 items-center mt-2">
+                        <h2 className="text-2xl md:text-4xl font-medium text-[#020817] mb-9">
                             Commercial {commercialType?.[activeTab]?.name}
                         </h2>
-                        <p className="text-[#202124] text-lg mb-4">
+                        <p className="text-[#64748b] text-[17px] mb-8">
                             {commercialType?.[activeTab]?.firstPara}
                         </p>
-                        <p className="text-[#202124] text-lg">
-                            {commercialType?.[activeTab]?.secondPara}
-                        </p>
+                        {showMore && (
+                            <p className="text-[#64748b] text-[17px] mb-6">
+                                {commercialType?.[activeTab]?.secondPara}
+                            </p>
+                        )}
+                        {!showMore && (
+                            <button
+                                className="px-4 py-2 bg-[#001C6A]  rounded text-white font-semibold"
+                                onClick={() => setShowMore(!showMore)}
+                            >
+                                Learn More
+                            </button>
+                        )}
                     </div>
                     <div className="flex justify-center items-center">
                         <img
                             src={commercialType?.[activeTab]?.image}
                             alt="House in hands"
-                            className=" max-w-full"
+                            className=" w-full rounded-md"
                         />
                     </div>
                 </div>
             </div>
-            <div className="ccontainer min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
-                <div className="p-8 bg-primary-300 lg:h-64 ">
+            <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+                <div className="p-8 bg-[#EDF0FF] lg:h-52  ">
                     <img
                         src={commercialType?.[activeTab]?.card1Image}
                         alt="House in hands"
-                        className="mt-2 mb-8"
+                        className="mb-2"
                     />
-                    <p className="text-2xl font-medium">
-                        <span className="text-primary-400">
+                    <p className="text-[18px] font-normal">
+                        <span className="text-[#001C6A]">
                             {commercialType?.[activeTab]?.card1Span}
                         </span>{' '}
                         {commercialType?.[activeTab]?.card1Text}
                     </p>
                 </div>
 
-                <div className="p-8 bg-primary-300 lg:h-64 ">
+                <div className="p-8 bg-[#EDF0FF] lg:h-52 ">
                     <img
                         src={commercialType?.[activeTab]?.card2Image}
                         alt="House in hands"
-                        className="mt-2 mb-8"
+                        className="mb-2"
                     />
-                    <p className="text-2xl font-medium">
-                        <span className="text-primary-400">
+                    <p className="text-[18px] font-normal">
+                        <span className="text-[#001C6A]">
                             {commercialType?.[activeTab]?.card2Span}
                         </span>{' '}
                         {commercialType?.[activeTab]?.card2Text}
                     </p>
                 </div>
             </div>
-            <div className="container min-w-full pb-12 px-4 md:px-20">
+            <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 text-[#64748b] text-[16px]  ">
                 <p>{commercialType?.[activeTab]?.description}</p>
             </div>
             <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -314,14 +326,14 @@ const Commercial = () => {
                     <img
                         src={commercialType?.[activeTab]?.image1}
                         alt="House in hands"
-                        className=" max-w-full"
+                        className=" w-full"
                     />
                 </div>
                 <div>
                     <img
                         src={commercialType?.[activeTab]?.image2}
                         alt="House in hands"
-                        className=" max-w-full"
+                        className="w-full"
                     />
                 </div>
             </div>
@@ -361,7 +373,7 @@ const Commercial = () => {
             {/* FAQ Section */}
             <div className="bg-[#1C1C1C] text-white flex flex-col py-16 px-4 md:px-10 lg:px-20">
                 <motion.h1
-                    className="text-3xl sm:text-4xl md:text-5xl font-medium mb-12 md:mb-16"
+                    className="text-3xl sm:text-4xl md:text-5xl font-medium mb-12 md:mb-14"
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
@@ -384,7 +396,7 @@ const Commercial = () => {
                                 <h2
                                     className={`text-lg sm:text-xl font-medium transition-colors duration-300 ${
                                         index === activeIndex
-                                            ? 'text-primary-300'
+                                            ? 'text-[#F0B72C]'
                                             : 'text-white'
                                     }`}
                                 >
@@ -426,20 +438,25 @@ const Commercial = () => {
                     ))}
                 </div>
             </div>
-            <div className="w-full bg-[#DDFA88] py-5 px-3 md:px-10 lg:px-20 h-auto md:h-40 md:flex justify-between items-center mb-20">
-                <h1 className="text-3xl lg:text-5xl text-[#202124]">
-                    Contact with us for <br />
+            <div className="w-full bg-[#001C6A] py-3 px-3 md:px-10 lg:px-20  md:flex justify-between items-center">
+                <h1 className="text-3xl md:text-[32px] text-white">
+                    <span className="text-[#F0B72C]">Contact </span> with us for{' '}
+                    <br />
                     any advice
                 </h1>
                 <div className="lg:pe-10 mt-5 md:mt-0">
-                    <h1 className="text-2xl lg:text-5xl md:mb-2 text-[#00482F]">
+                    <a
+                        href="phone:0190 8046 306"
+                        className="text-2xl lg:text-[32px] md:mb-2 text-[#F0B72C]"
+                    >
                         0190 8046 306
-                    </h1>
-                    <p className="text-lg lg:text-2xl text-[#202124]">
+                    </a>
+                    <p className="text-lg lg:text-2xl text-white">
                         Need help? Call us now
                     </p>
                 </div>
             </div>
+            <TestimonialsCarousel />
         </div>
     );
 };

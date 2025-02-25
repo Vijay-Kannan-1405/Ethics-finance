@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { FaChevronRight } from 'react-icons/fa6';
 import { useLocation } from 'react-router-dom';
 import { FaChevronLeft } from 'react-icons/fa6';
+import TestimonialsCarousel from 'src/app/components/testimonals';
 type InsuranceCategory = {
     name: string;
     firstPara: string;
@@ -23,6 +24,7 @@ type InsuranceCategory = {
 const Protection = () => {
     const [activeTab, setActiveTab] = useState<any>('protections');
     const [activeIndex, setActiveIndex] = useState(null);
+    const [showMore, setShowMore] = useState(false);
     const location = useLocation();
 
     const [startIndex, setStartIndex] = useState(0);
@@ -83,11 +85,11 @@ const Protection = () => {
             secondPara:
                 'There are various types of life insurance policies available to suit different needs and circumstances. Term life insurance is one of the most popular options, offering coverage for a specific period, such as 10, 20, or 30 years. This type of policy is often chosen to cover the duration of a mortgage or until children reach adulthood. Whole-of-life insurance, on the other hand, provides coverage for the entirety of the policyholder’s life, guaranteeing a payout whenever death occurs. Additionally, some policies offer critical illness cover, which provides financial support if the policyholder is diagnosed with a serious illness.',
             image: 'images/protection_lifeinsurace_main.svg',
-            card1Image: 'images/hand-coin-line.svg',
+            card1Image: 'images/residential1.svg',
             card1Span: 'Financial Security:',
             card1Text:
                 'Provides a financial safety net for your loved ones, covering expenses such as mortgages, bills, and education costs.',
-            card2Image: 'images/team-line.svg',
+            card2Image: 'images/residential2.svg',
             card2Span: 'Peace of Mind:',
             card2Text:
                 'Ensures that your family is protected from financial hardship in the event of your death.',
@@ -127,11 +129,11 @@ const Protection = () => {
             secondPara:
                 'Critical illness cover differs from standard life insurance in that it focuses specifically on providing benefits while you are alive, after being diagnosed with a severe health condition. Policies typically cover a range of illnesses, but it is crucial to understand the specific conditions included and any exclusions. Some policies also offer additional benefits, such as partial payouts for less severe conditions or coverage for children at no extra .cost. These features make critical illness cover a versatile and valuable addition to your financial protection plan',
             image: 'images/protection_criticalillness_main.svg',
-            card1Image: 'images/bank-line.svg',
+            card1Image: 'images/residential3.svg',
             card1Span: 'Financial Protection:',
             card1Text:
                 'Provides a lump sum payment upon diagnosis of a specified critical illness, helping to cover medical costs, living expenses, and other financial commitments.',
-            card2Image: 'images/exchange-2-line.svg',
+            card2Image: 'images/residential4.svg',
             card2Span: 'Peace of Mind:',
             card2Text:
                 ' Ensures financial stability and support for you and your family during challenging health crises.',
@@ -173,11 +175,11 @@ const Protection = () => {
             secondPara:
                 'A standard building insurance policy typically covers the main structure of your home, including the roof, walls, floors, and permanent fixtures such as kitchens and bathrooms. It also extends to outbuildings like garages, sheds, and fences. Additionally, some policies may include coverage for alternative accommodation if your home becomes uninhabitable due to an insured event. This means that while repairs are being carried out, you and your family have a place to stay, further reducing the disruption and inconvenience caused by such events.',
             image: 'images/protection_buildinginsurance_main.svg',
-            card1Image: 'images/cash-line.svg',
+            card1Image: 'images/residential5.svg',
             card1Span: 'Financial Protection:',
             card1Text:
                 ' Covers the cost of repairing or rebuilding your home in case of damage from events like fire, floods, and storms.',
-            card2Image: 'images/team-line.svg',
+            card2Image: 'images/residential6.svg',
             card2Span: 'Peace of Mind:',
             card2Text:
                 ' Ensures you have coverage for alternative accommodation if your home becomes uninhabitable due to an insured event.',
@@ -217,11 +219,11 @@ const Protection = () => {
             secondPara:
                 'Policies can vary significantly, so it’s important to understand what your contents insurance covers. Most policies will protect against common perils, but additional coverage might be necessary for high-value items like jewelry, art, or collectibles. Some insurers offer optional extras, such as accidental damage cover, which can be beneficial for families with children or pets. It’s also wise to check if the policy includes new-for-old replacement, which ensures that you receive the full replacement cost for damaged or stolen items, rather than their depreciated value.',
             image: 'images/protection_contentsinsurance_main.svg',
-            card1Image: 'images/cash-line.svg',
+            card1Image: 'images/residential7.svg',
             card1Span: 'Financial Protection:',
             card1Text:
                 'Access to a range of loan products tailored to various business needs, from short-term operational expenses to long-term investments.',
-            card2Image: 'images/team-line.svg',
+            card2Image: 'images/residential8.svg',
             card2Span: 'Peace of Mind:',
             card2Text:
                 'Provides reassurance that your possessions are protected, reducing stress and uncertainty in the event of an incident.',
@@ -260,11 +262,11 @@ const Protection = () => {
             secondPara:
                 'There are various types of income and accident protection policies available to cater to different needs. Income protection insurance, for example, replaces a portion of the policyholder’s income if they are unable to work due to illness or injury. This coverage typically continues until the individual can return to work or reaches retirement age. Accident protection insurance, on the other hand, provides a lump sum payment if the policyholder suffers a specified injury or accident, helping to cover medical expenses or other financial obligations that arise as a result of the accident.',
             image: 'images/protection_lifeinsurace_main.svg',
-            card1Image: 'images/hand-coin-line.svg',
+            card1Image: 'images/residential3.svg',
             card1Span: 'Financial Security:',
             card1Text:
                 'Provides a financial safety net for your loved ones, covering expenses such as mortgages, bills, and education costs.',
-            card2Image: 'images/team-line.svg',
+            card2Image: 'images/residential4.svg',
             card2Span: 'Peace of Mind:',
             card2Text:
                 'Ensures that your family is protected from financial hardship in the event of your death.',
@@ -305,11 +307,11 @@ const Protection = () => {
             secondPara:
                 'There are different levels of landlord insurance policies available, ranging from basic to comprehensive coverage. Basic policies usually cover essential risks such as fire and theft, while more comprehensive policies may include additional protections like rent guarantee insurance, which compensates landlords if tenants fail to pay rent. Landlord insurance is crucial for safeguarding rental income and investments, providing peace of mind that potential financial losses due to unforeseen circumstances are covered.',
             image: 'images/protection_criticalillness_main.svg',
-            card1Image: 'images/bank-line.svg',
+            card1Image: 'images/residential5.svg',
             card1Span: 'Property Protection:',
             card1Text:
                 'Covers damage to the building caused by fire, storms, vandalism, or tenants, ensuring your investment remains secure.',
-            card2Image: 'images/exchange-2-line.svg',
+            card2Image: 'images/residential6.svg',
             card2Span: 'Loss of Rent Coverage:',
             card2Text:
                 'Provides compensation if the property becomes uninhabitable due to covered events, helping you maintain financial stability.',
@@ -349,11 +351,11 @@ const Protection = () => {
             secondPara:
                 'There are several types of commercial insurance policies available to UK businesses. Property insurance, for example, protects your business premises, equipment, and inventory against risks such as fire, theft, and natural disasters. Liability insurance covers legal costs and compensation payments if your business is sued for negligence, injury, or property damage caused to third parties. Business interruption insurance helps cover lost income and ongoing expenses if your business operations are interrupted due to covered events like fires or floods.',
             image: 'images/protection_buildinginsurance_main.svg',
-            card1Image: 'images/cash-line.svg',
+            card1Image: 'images/residential1.svg',
             card1Span: 'Financial Protection:',
             card1Text:
                 ' Covers the cost of repairing or rebuilding your home in case of damage from events like fire, floods, and storms.',
-            card2Image: 'images/team-line.svg',
+            card2Image: 'images/residential2.svg',
             card2Span: 'Peace of Mind:',
             card2Text:
                 ' Ensures you have coverage for alternative accommodation if your home becomes uninhabitable due to an insured event.',
@@ -393,11 +395,11 @@ const Protection = () => {
             secondPara:
                 'One of the key advantages of private medical insurance is the ability to choose when and where you receive treatment. This flexibility allows policyholders to schedule appointments and procedures at times that are most convenient for them, avoiding the often lengthy NHS waiting lists. Furthermore, PMI policies can cover a wide range of services, including inpatient and outpatient care, mental health support, physiotherapy, and elective surgeries. Some policies also offer additional benefits such as dental care, optical services, and alternative therapies, providing comprehensive healthcare coverage tailored to individual needs.',
             image: 'images/protection_contentsinsurance_main.svg',
-            card1Image: 'images/cash-line.svg',
+            card1Image: 'images/residential7.svg',
             card1Span: 'Financial Protection:',
             card1Text:
                 'Access to a range of loan products tailored to various business needs, from short-term operational expenses to long-term investments.',
-            card2Image: 'images/team-line.svg',
+            card2Image: 'images/residential8.svg',
             card2Span: 'Peace of Mind:',
             card2Text:
                 'Provides reassurance that your possessions are protected, reducing stress and uncertainty in the event of an incident.',
@@ -439,10 +441,10 @@ const Protection = () => {
         <div className="w-full">
             {/* Hero Section */}
             <div
-                className="h-auto lg:h-[60vh] w-full bg-no-repeat bg-cover "
-                style={{ backgroundImage: `url('images/residential_bg.svg')` }}
+                className="h-auto  w-full bg-no-repeat bg-cover bg-[#001C6A]"
+                style={{ backgroundImage: `url('images/secondaryimage.svg')` }}
             >
-                <div className="px-5 py-12 lg:px-20 lg:pt-28 ">
+                <div className="px-5 py-12 lg:px-20 lg:pt-20 ">
                     <div className="flex flex-col gap-6 md:gap-12 sm:w-full md:w-full">
                         <div className="flex">
                             <p className="text-base md:text-xl text-white font-medium">
@@ -462,7 +464,7 @@ const Protection = () => {
                             </p>
                         </div>
                         <motion.p
-                            className="text-4xl md:text-[72px]/[82px] font-medium text-white"
+                            className="text-4xl md:text-6xl font-medium text-white"
                             variants={textVariants}
                             initial="hidden"
                             animate="visible"
@@ -471,7 +473,7 @@ const Protection = () => {
                         </motion.p>
                         <a
                             href="/contact"
-                            className="app-secondary-button-fill h-12 w-fit"
+                            className="app-secondary-button-fill h-12 w-fit !text-black !bg-[#F0B72C]"
                         >
                             Contact Us
                         </a>
@@ -480,11 +482,11 @@ const Protection = () => {
             </div>
             <div className="px-4 md:px-10 lg:px-20 pt-10 lg:pt-10">
                 {/* Tabs Section */}
-                <div className="w-full relative bg-[#F5F5F7]">
+                <div className="w-full md:w-4/5 relative ">
                     <div className=" flex items-center justify-center">
                         {/* Left Navigation Button */}
                         <button
-                            className="absolute left-0 mr-20"
+                            className="absolute left-2"
                             onClick={prevSlide}
                             disabled={startIndex === 0}
                             style={{
@@ -493,21 +495,21 @@ const Protection = () => {
                             }}
                         >
                             <FaChevronLeft
-                                size={28}
-                                className="text-primary-400"
+                                size={20}
+                                className="text-[#001C6A]"
                             />
                         </button>
 
                         {/* Tabs*/}
-                        <div className="flex flex-wrap justify-start p-2 w-full overflow-auto">
+                        <div className="flex flex-wrap justify-start p-2 w-full overflow-auto bg-[#F5F5F7]">
                             {tabs
                                 .slice(startIndex, startIndex + visibleItems)
                                 .map((tab) => (
                                     <button
                                         key={tab.id}
-                                        className={`text-gray-500 hover:text-primary-400 px-2 md:px-6 py-2 rounded font-semibold text-xs md:text-xl ${
+                                        className={`text-gray-500 px-1 md:px-6 py-2 rounded font-medium text-xs md:text-base transition-all duration-200 ease-linear ${
                                             activeTab === tab.id
-                                                ? 'text-primary-400 bg-white'
+                                                ? '!text-[#001C6A] bg-white'
                                                 : ''
                                         }`}
                                         onClick={() => setActiveTab(tab.id)}
@@ -519,7 +521,7 @@ const Protection = () => {
 
                         {/* Right Navigation Button */}
                         <button
-                            className="absolute right-0 md:right-28 bg-transparent "
+                            className="absolute right-0 md:right-10 bg-transparent "
                             onClick={nextSlide}
                             disabled={startIndex + visibleItems >= tabs.length}
                             style={{
@@ -530,66 +532,76 @@ const Protection = () => {
                             }}
                         >
                             <FaChevronRight
-                                size={28}
-                                className="text-primary-400"
+                                size={20}
+                                className="text-[#001C6A]"
                             />
                         </button>
                     </div>
                 </div>
 
                 {/* Content Section */}
-                <div className="container py-10 grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    <div className="pr-12">
-                        <h2 className="text-4xl font-medium mb-4">
+                <div className="py-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div className="md:pr-12 items-center mt-2">
+                        <h2 className="text-2xl md:text-4xl font-medium text-[#020817] mb-9">
                             {insuranceType?.[activeTab]?.name}
                         </h2>
-                        <p className="text-[#202124] text-lg mb-4">
+                        <p className="text-[#64748b] text-[17px] mb-8">
                             {insuranceType?.[activeTab]?.firstPara}
                         </p>
-                        <p className="text-[#202124] text-lg">
-                            {insuranceType?.[activeTab]?.secondPara}
-                        </p>
+                        {showMore && (
+                            <p className="text-[#64748b] text-[17px] mb-6">
+                                {insuranceType?.[activeTab]?.secondPara}
+                            </p>
+                        )}
+                        {!showMore && (
+                            <button
+                                className="px-4 py-2 bg-[#001C6A]  rounded text-white font-semibold"
+                                onClick={() => setShowMore(!showMore)}
+                            >
+                                Learn More
+                            </button>
+                        )}
                     </div>
                     <div className="flex justify-center items-center">
                         <img
                             src={insuranceType?.[activeTab]?.image}
                             alt="House in hands"
-                            className="max-w-full"
+                            className="w-full rounded-md"
                         />
                     </div>
                 </div>
             </div>
 
             <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
-                <div className="p-8 bg-primary-300 lg:h-64 ">
+                <div className="p-8 bg-[#EDF0FF] lg:h-52">
                     <img
                         src={insuranceType?.[activeTab]?.card1Image}
                         alt="House in hands"
-                        className="mt-2 mb-8"
+                        className="mb-2"
                     />
-                    <p className="text-2xl font-medium">
-                        <span className="text-primary-400">
+                    <p className="text-[18px] font-normal">
+                        <span className="text-[#001C6A]">
                             {insuranceType?.[activeTab]?.card1Span}
                         </span>{' '}
                         {insuranceType?.[activeTab]?.card1Text}
                     </p>
                 </div>
 
-                <div className="p-8 bg-primary-300 lg:h-64">
+                <div className="p-8 bg-[#EDF0FF] lg:h-52">
                     <img
                         src={insuranceType?.[activeTab]?.card2Image}
                         alt="House in hands"
-                        className="mt-2 mb-8"
+                        className="mb-2"
                     />
-                    <p className="text-2xl font-medium">
-                        <span className="text-primary-400">
+                    <p className="text-[18px] font-normal">
+                        <span className="text-[#001C6A]">
                             {insuranceType?.[activeTab]?.card2Span}
                         </span>{' '}
                         {insuranceType?.[activeTab]?.card2Text}
                     </p>
                 </div>
             </div>
-            <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20">
+            <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 text-[#64748b] text-[16px]">
                 <p>{insuranceType?.[activeTab]?.description}</p>
             </div>
             <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -597,14 +609,14 @@ const Protection = () => {
                     <img
                         src={insuranceType?.[activeTab]?.image1}
                         alt="House in hands"
-                        className=" max-w-full"
+                        className=" w-full"
                     />
                 </div>
                 <div>
                     <img
                         src={insuranceType?.[activeTab]?.image2}
                         alt="House in hands"
-                        className=" max-w-full"
+                        className=" w-full"
                     />
                 </div>
             </div>
@@ -644,7 +656,7 @@ const Protection = () => {
             {/* FAQ Section */}
             <div className="bg-[#1C1C1C] text-white flex flex-col py-16 px-4 md:px-10 lg:px-20">
                 <motion.h1
-                    className="text-3xl sm:text-4xl md:text-5xl font-medium mb-12 md:mb-16"
+                    className="text-3xl sm:text-4xl md:text-5xl font-medium mb-12 md:mb-14"
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
@@ -710,20 +722,25 @@ const Protection = () => {
                     ))}
                 </div>
             </div>
-            <div className="w-full bg-[#DDFA88] py-5 px-3 md:px-10 lg:px-20 h-auto md:h-40 md:flex justify-between items-center mb-20">
-                <h1 className="text-3xl lg:text-5xl text-[#202124]">
-                    Contact with us for <br />
+            <div className="w-full bg-[#001C6A] py-3 px-3 md:px-10 lg:px-20  md:flex justify-between items-center">
+                <h1 className="text-3xl md:text-[32px] text-white">
+                    <span className="text-[#F0B72C]">Contact </span> with us for{' '}
+                    <br />
                     any advice
                 </h1>
                 <div className="lg:pe-10 mt-5 md:mt-0">
-                    <h1 className="text-2xl lg:text-5xl md:mb-2 text-[#00482F]">
+                    <a
+                        href="phone:0190 8046 306"
+                        className="text-2xl lg:text-[32px] md:mb-2 text-[#F0B72C]"
+                    >
                         0190 8046 306
-                    </h1>
-                    <p className="text-lg lg:text-2xl text-[#202124]">
+                    </a>
+                    <p className="text-lg lg:text-2xl text-white">
                         Need help? Call us now
                     </p>
                 </div>
             </div>
+            <TestimonialsCarousel />
         </div>
     );
 };

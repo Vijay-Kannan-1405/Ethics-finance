@@ -153,12 +153,12 @@ const Header = () => {
     };
 
     return (
-        <header className="h-[100px] w-full flex items-center gap-12 justify-between px-6 md:px-20 sticky top-0 bg-[#001C6A] z-50 shadow-md">
+        <header className="h-[100px] w-full flex items-center justify-between px-6 md:px-20 sticky top-0 bg-[#001C6A] z-50 shadow-md">
             {/* Logo */}
             <img src="images/ethicslogo.svg" alt="logo" className="w-36" />
 
             {/* Navigation */}
-            <nav className="hidden lg:flex gap-6">
+            <nav className="hidden lg:flex items-center gap-10 ">
                 {modules.map((val) => (
                     <div key={val.id} className="relative group">
                         <a
@@ -176,18 +176,18 @@ const Header = () => {
                         {/* Dropdown Menu */}
                         <div className=" absolute w-full h-10 bg-transparent"></div>
                         {val.dropdown && (
-                            <div className="absolute left-0 top-10 mt-2 w-60 bg-white shadow-xl drop-shadow-lg rounded-lg p-2 opacity-0 group-hover:opacity-100 group-hover:visible invisible transition-opacity duration-200">
+                            <div className="absolute left-0 top-10 mt-2 w-52 bg-white shadow-xl drop-shadow-lg rounded-lg p-2 opacity-0 group-hover:opacity-100 group-hover:visible invisible transition-opacity duration-200">
                                 {val.dropdown.map((item) => (
                                     <a
                                         key={`${val.path}`}
                                         href={item.path}
-                                        className="flex items-center justify-between space-x-2 hover:text-[#267F4C] px-4 py-2 text-[#202124] font-normal hover:bg-gray-200 rounded-md"
+                                        className="flex items-center justify-start space-x-2 hover:text-black px-4 py-2 text-[#202124] font-normal hover:bg-gray-200 rounded-md ps-4 text-[15px]"
                                     >
                                         <span>{item.name}</span>{' '}
-                                        <img
+                                        {/* <img
                                             src={item.image}
                                             alt={item.image}
-                                        />
+                                        /> */}
                                     </a>
                                 ))}
                             </div>
@@ -199,10 +199,9 @@ const Header = () => {
             <div className="flex items-center">
                 {/* Buttons */}
                 <div className="hidden md:flex gap-4">
-                    {/* <button className="app-button space-x-2">
-                        <span>English</span> <IoIosArrowDown />
-                    </button> */}
-                    <div id="google_translate_element"></div>
+                    <button>
+                        <div id="google_translate_element"></div>
+                    </button>
                     <button className="app-button h-[40px] mt-[16px] !text-[#F0B72C] !border-[#F0B72C]">
                         Login
                     </button>
@@ -217,23 +216,23 @@ const Header = () => {
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
                 >
                     {!isMenuOpen ? (
-                        <IoMenu className="size-10" />
+                        <IoMenu className="size-10 text-white" />
                     ) : (
-                        <IoCloseSharp className="size-10" />
+                        <IoCloseSharp className="size-10 text-white" />
                     )}
                 </div>
             </div>
 
             {/* Mobile Menu */}
             {isMenuOpen && (
-                <div className="absolute top-full h-[700px] left-0 w-full bg-white shadow-md lg:hidden">
+                <div className="absolute top-full h-[700px] left-0 w-full bg-[#001C6A] shadow-md lg:hidden">
                     <nav className="flex flex-col items-start gap-4 ps-5 py-4">
                         {modules.map((val) => (
                             <div key={val.id} className="w-full">
                                 <div
-                                    className={`font-bold text-lg md:text-2xl lg:text-base hover:text-green-600 transition flex items-center justify-between w-full ${
+                                    className={`font-bold text-lg md:text-2xl text-white lg:text-base hover:text-[#F0B72C] transition flex items-center justify-between w-full ${
                                         location.pathname === val.path
-                                            ? 'text-green-600'
+                                            ? '!text-[#F0B72C]'
                                             : ''
                                     }`}
                                     onClick={() =>
@@ -249,9 +248,9 @@ const Header = () => {
                                     {val.dropdown && (
                                         <span className="pe-10">
                                             {openDropdown === val.id ? (
-                                                <IoIosArrowUp size={30} />
+                                                <IoIosArrowUp size={25} />
                                             ) : (
-                                                <IoIosArrowDown size={30} />
+                                                <IoIosArrowDown size={25} />
                                             )}
                                         </span>
                                     )}
@@ -262,17 +261,17 @@ const Header = () => {
                                             <a
                                                 key={item.path}
                                                 href={item.path}
-                                                className="flex items-center  justify-between   space-x-2 hover:text-[#267F4C] px-2 py-2 text-[#202124] font-normal hover:bg-gray-200  w-full"
+                                                className="flex items-center  justify-between text-white  space-x-2 hover:text-[#F0B72C] px-2 py-2 font-normal hover:bg-gray-200  w-full"
                                                 onClick={() =>
                                                     setIsMenuOpen(false)
                                                 }
                                             >
                                                 <span>{item.name}</span>{' '}
-                                                <img
+                                                {/* <img
                                                     src={item.image}
                                                     alt={item.image}
                                                     className="pe-20"
-                                                />
+                                                /> */}
                                             </a>
                                         ))}
                                     </div>
@@ -282,11 +281,11 @@ const Header = () => {
                     </nav>
 
                     <div className="flex flex-col items-start gap-4 py-4 ps-5">
-                        <button className=" px-6 py-2 bg-[#F5F5F5] flex items-center space-x-4">
-                            <span>English</span> <IoIosArrowDown />
+                        <div id="google_translate_element"></div>
+                        <button className="app-button w-3/4 !text-[#F0B72C] !border-[#F0B72C]">
+                            Login
                         </button>
-                        <button className="app-button w-3/4">Login</button>
-                        <button className="app-button-fill w-3/4">
+                        <button className="app-button-fill w-3/4 !bg-[#F0B72C] !text-black">
                             Register
                         </button>
                     </div>

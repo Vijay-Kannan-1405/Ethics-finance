@@ -13,10 +13,10 @@ const ProductTransfer = () => {
     return (
         <div className="w-full">
             <div
-                className="h-auto lg:h-[60vh] w-full bg-no-repeat bg-cover"
-                style={{ backgroundImage: `url('images/residential_bg.svg')` }}
+                className="h-auto  w-full bg-no-repeat bg-cover bg-[#001C6A]"
+                style={{ backgroundImage: `url('images/secondaryimage.svg')` }}
             >
-                <div className="px-5 py-12 md:px-10 lg:px-20 lg:pt-28">
+                <div className="px-5 py-12 md:px-10 lg:px-20 lg:pt-20">
                     <div className="flex flex-col gap-6 md:gap-12 sm:w-full md:w-full">
                         <div className="flex">
                             <p className="text-base md:text-xl text-white font-medium">
@@ -44,7 +44,7 @@ const ProductTransfer = () => {
                             Product Transfer
                         </motion.p>
 
-                        <button className="app-secondary-button-fill h-12 w-fit">
+                        <button className="app-secondary-button-fill h-12 w-fit !bg-[#F0B72C] !text-white">
                             Contact Us
                         </button>
                     </div>
