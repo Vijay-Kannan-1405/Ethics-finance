@@ -42,6 +42,8 @@ import { sendMail } from '../../src/utils/mail';
 //
 import messages from '../utils/messages';
 import { getKeyPairService } from './security';
+import { getReceiversRepo } from '../../src/repository/utils';
+import { addNotificationService } from './utils';
 
 //
 export const checkSourceService: IService<string> = async (data) => {
@@ -160,6 +162,15 @@ export const createUserService: IService<string> = async (data) => {
     );
 
     await getKeyPairService({ userId });
+
+    const receivers = await getReceiversRepo({ admin: true });
+    await addNotificationService({
+        senderId: data.userId || userId,
+        receiverId: JSON.stringify(receivers),
+        type: 'newClient',
+        message: `${data.name} joined`,
+        relatedId: userId,
+    });
 
     return messages.responses.userCreated;
 };

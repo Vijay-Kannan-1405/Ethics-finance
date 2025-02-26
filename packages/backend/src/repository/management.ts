@@ -399,6 +399,14 @@ export const updateProgressRepo = async ({
     return queryResponse.affectedRows;
 };
 
+export const getAvailableDocRepo = async (userId: string) => {
+    const query = `SELECT COUNT(*) AS count FROM users_document WHERE userId=? AND docType NOT IN ('photoID', 'videoID', 'mortgage', 'offerIssue')`;
+
+    const queryResponse = await executeQuery(query, [userId]);
+
+    return queryResponse[0]?.count;
+};
+
 // Mortgages
 export const createMortgageRepo = async ({
     mortgageId,

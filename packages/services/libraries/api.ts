@@ -30,6 +30,7 @@ export const Request = async (
             headers?.['Content-Type'] === 'multipart/form-data'
                 ? data
                 : await encrypt(data);
+
         const response = await client({
             ...options,
             headers: {

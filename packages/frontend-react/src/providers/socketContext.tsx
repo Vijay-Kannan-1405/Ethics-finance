@@ -11,13 +11,19 @@ import {
 } from 'services/libraries/socket';
 import { SocketContext, UserContext } from './context';
 import { socketURL } from 'services/constants';
-import { getMessages, IAllMessages } from 'services/repository/authentication';
+import {
+    getMessages,
+    getNotifications,
+    IAllMessages,
+    INotification,
+} from 'services/repository/authentication';
 import { decryptData, encryptMessage } from 'services/repository/utils';
 
 //
 export const SocketProvider = ({ children }: { children: ReactNode }) => {
     const user = useContext(UserContext);
     const [messages, setMessages] = useState<Record<string, IAllMessages>>({});
+    const [notifications, setNotifications] = useState<INotification[]>([]);
 
     const sendMessage = async (key: string, _payload: ILargeRecord) => {
         const { payload, encryptedPayload } = await encryptMessage(
@@ -72,6 +78,7 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
         let timer = 0;
 
         if (user?.userId) {
+            getNotifications().then(setNotifications);
             fetchMessages().then(() => {
                 connect(socketURL, user!.userId!);
                 timer = setInterval(() => {
@@ -109,7 +116,6 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
                 });
 
                 listenUserStatus((data) => {
-                    console.log(data);
                     if (data.userId !== user?.userId)
                         setMessages((prev) => {
                             const users = { ...prev };
@@ -128,7 +134,9 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
     }, [user?.userId]);
 
     return (
-        <SocketContext.Provider value={{ messages, sendMessage, updateIsRead }}>
+        <SocketContext.Provider
+            value={{ messages, notifications, sendMessage, updateIsRead }}
+        >
             {children}
         </SocketContext.Provider>
     );

@@ -1,61 +1,47 @@
 import { useContext, useState, useMemo } from 'react';
 
 //
-import { UserContext } from 'src/providers/context';
+import { SocketContext, UserContext } from 'src/providers/context';
 import { TextField } from 'src/app/components/form/textField';
 import SvgIcon from 'src/app/components/svg';
 import { updateIsRead } from 'services/libraries/socket';
-import { generateKey } from 'services/repository/utils';
-
-interface INotification {
-    id: string;
-    senderId: string;
-    senderName: string;
-    message: string;
-    createdAt: string;
-    isRead: boolean;
-}
+import { generateKey, getFriendlyTimestamp } from 'services/repository/utils';
 
 export default () => {
     const [filter, setFilter] = useState('');
     const loggedUser = useContext(UserContext);
-    const notifications = {};
-    // const { notifications } = useContext(SocketContext); // Assuming notifications are provided here
+    // const notifications = {};
+    const { notifications } = useContext(SocketContext); // Assuming notifications are provided here
 
     const allNotifications = useMemo(() => {
-        const flatNotifications = Object.values(
-            notifications || {}
-        ).flat() as INotification[];
-        return flatNotifications.filter(
-            (n) =>
-                n.message.toLowerCase().includes(filter.toLowerCase()) ||
-                n.senderName.toLowerCase().includes(filter.toLowerCase())
+        return notifications.filter((n) =>
+            n.message.toLowerCase().includes(filter.toLowerCase())
         );
     }, [notifications, filter]);
 
-    const unreadCount = useMemo(
-        () => allNotifications.filter((n) => !n.isRead).length,
-        [allNotifications]
-    );
+    // const unreadCount = useMemo(
+    //     () => allNotifications.length,
+    //     [allNotifications]
+    // );
 
-    const markAsRead = (notificationId: string, senderId: string) => {
-        updateIsRead({
-            senderId,
-            receiverId: loggedUser?.userId,
-            notificationId, // Adjust based on your socket API
-        });
-    };
+    // const markAsRead = (notificationId: string, senderId: string) => {
+    //     updateIsRead({
+    //         senderId,
+    //         receiverId: loggedUser?.userId,
+    //         notificationId, // Adjust based on your socket API
+    //     });
+    // };
 
     return (
         <div className="flex w-full h-[90dvh] min-h-full relative flex-col">
             {/* Header with Filter and Unread Count */}
             <div className="flex gap-3 items-center p-3 bg-gray-50 border-b">
                 <p className="font-bold text-lg">Notifications</p>
-                {unreadCount > 0 && (
+                {/* {unreadCount > 0 && (
                     <span className="min-w-6 min-h-6 rounded-full bg-primary-300 flex items-center justify-center text-white text-sm font-bold">
                         {unreadCount}
                     </span>
-                )}
+                )} */}
                 <TextField
                     name="filter"
                     type="text"
@@ -80,34 +66,34 @@ export default () => {
                     allNotifications.map((notification) => (
                         <div
                             key={generateKey()}
-                            className={`flex flex-col gap-1 p-3 rounded-lg w-full max-w-[70%] bg-gray-200 ${
+                            className={`flex flex-col gap-1 p-3 rounded-lg w-full bg-gray-100 border ${
                                 notification.isRead ? 'opacity-75' : ''
                             }`}
                         >
                             <div className="flex gap-2 items-center">
-                                <p className="text-sm font-medium">
+                                <p className="text-sm font-medium flex-1">
                                     {notification.senderName}
                                 </p>
                                 <p className="text-xs text-gray-500">
-                                    {new Date(
+                                    {getFriendlyTimestamp(
                                         notification.createdAt
-                                    ).toLocaleString()}
+                                    )}
                                 </p>
                             </div>
                             <p className="text-sm">{notification.message}</p>
-                            {!notification.isRead && (
+                            {/* {!notification.isRead && (
                                 <button
                                     className="self-end text-xs text-blue-600 hover:underline"
                                     onClick={() =>
                                         markAsRead(
-                                            notification.id,
+                                            notification.notificationId,
                                             notification.senderId
                                         )
                                     }
                                 >
                                     Mark as Read
                                 </button>
-                            )}
+                            )} */}
                         </div>
                     ))
                 ) : (

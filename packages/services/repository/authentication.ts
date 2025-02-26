@@ -248,6 +248,12 @@ export const getMessages = (): Promise<Record<string, IAllMessages>> =>
         url: `v1/user/get-messages`,
     }).then((res) => res?.data || []);
 
+export const getNotifications = (): Promise<INotification[]> =>
+    Request({
+        method: 'get',
+        url: `v1/utils/get-notifications`,
+    }).then((res) => res?.data || []);
+
 export interface IAllMessages {
     conversationId: string;
     userId: string;
@@ -271,4 +277,16 @@ export interface IMessage {
     receiverId: string;
     message?: string;
     files?: string[];
+}
+
+export interface INotification {
+    notificationId: string;
+    senderId: string;
+    receiverId: string;
+    type: string;
+    message: string;
+    relatedId: string;
+    createdAt: string;
+    senderName: string;
+    isRead: string;
 }

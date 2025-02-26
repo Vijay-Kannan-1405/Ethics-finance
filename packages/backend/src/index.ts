@@ -8,6 +8,7 @@ import cookieParser from 'cookie-parser';
 import swaggerUI from 'swagger-ui-express';
 import http from 'http';
 import { Server } from 'socket.io';
+import { CronJob } from 'cron';
 
 dotenv.config();
 
@@ -26,6 +27,7 @@ import {
     // inputValidationMiddleware,
 } from '../src/handler/security';
 import { listener } from './libraries/socket.io';
+import { addServiceExpiryNotificationService } from './services/utils';
 
 //
 const app = express();
@@ -76,6 +78,16 @@ app.use('/v1/management', managementRoutes);
 app.use(errorHandler);
 
 io.on('connection', (client) => listener(client, io));
+
+CronJob.from({
+    cronTime:
+        process.env.MODE === 'development' ? '5 * * * * *' : '* * * 1 * *',
+    onTick: () => {
+        addServiceExpiryNotificationService({});
+    },
+    start: true,
+    timeZone: 'utc',
+});
 
 if (process.env.NODE_ENV !== 'test')
     server.listen(port, () => {

@@ -75,5 +75,7 @@ export default {
 
         notificationFailed: 'Notification creation failed',
         notificationCreated: 'Notification created successfully',
+        notificationUpdated: 'Notification updated successfully',
+        notificationUpdateFailed: 'Notification update failed',
     },
 };

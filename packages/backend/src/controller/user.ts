@@ -1,3 +1,4 @@
+import { updateIsReadService } from 'src/services/utils';
 import type { IError, IMiddleWare } from '../../src/handler/middleware';
 import {
     addressListService,
@@ -279,6 +280,20 @@ export const getMessagesController: IMiddleWare = async (req, res, next) => {
     try {
         const data = req.body;
         const result = await getMessagesService(data);
+
+        res.status(200).json({
+            message: messages.responses.success,
+            data: result,
+        });
+    } catch (e) {
+        next(e as IError);
+    }
+};
+
+export const updateIsReadController: IMiddleWare = async (req, res, next) => {
+    try {
+        const data = req.body;
+        const result = await updateIsReadService(data);
 
         res.status(200).json({
             message: messages.responses.success,

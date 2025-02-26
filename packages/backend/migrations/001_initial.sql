@@ -241,13 +241,12 @@ CREATE TABLE `notifications` (
     `notificationId` CHAR(40) NOT NULL UNIQUE, -- UUID-like identifier
     `senderId` CHAR(40) DEFAULT NULL, -- Who triggered it (e.g., admin or system)
     `receiverId` TEXT NOT NULL, -- Who receives it
-    `type` ENUM('client_added', 'document_uploaded', 'case_updated', 'renewal_due', 'system') NOT NULL, -- Notification type
+    `type` ENUM('newClient', 'newDocumentVerification', 'serviceExpiry') NOT NULL, -- Notification type
     `message` VARCHAR(255) NOT NULL, -- Short message (e.g., "New client added")
     `relatedId` TEXT DEFAULT NULL, -- Link to related entity (e.g., userId, mortgageId)
+    `isRead` TINYINT (1) NOT NULL DEFAULT 0,
     `isDeleted` TINYINT(1) NOT NULL DEFAULT 0,
     `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `updatedAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    FOREIGN KEY (`senderId`) REFERENCES `users` (`userId`) ON DELETE SET NULL,
-    FOREIGN KEY (`receiverId`) REFERENCES `users` (`userId`) ON DELETE CASCADE,
-    INDEX (`receiverId`, `isRead`) -- For fetching unread notifications
+    FOREIGN KEY (`senderId`) REFERENCES `users` (`userId`) ON DELETE SET NULL
 );

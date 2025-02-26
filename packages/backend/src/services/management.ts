@@ -4,6 +4,7 @@ import {
     createMortgageRepo,
     deleteDocRepo,
     deleteUserRepo,
+    getAvailableDocRepo,
     getDashboardRepo,
     getMortgageDetailRepo,
     getMortgageListRepo,
@@ -20,11 +21,14 @@ import {
 import {
     createAddressRepo,
     createUserBulkServiceRepo,
+    getLocalUserByIdRepo,
 } from '../../src/repository/user';
 import { generateId } from '../../src/utils';
 
 //
 import messages from '../utils/messages';
+import { addNotificationService } from './utils';
+import { getReceiversRepo } from '../../src/repository/utils';
 
 //
 export const getUserListService: IService<string> = async (data) => {
@@ -108,6 +112,22 @@ export const updateDocumentService: IService<string> = async (data) => {
     }
 
     if (!result) throw createError(400, messages.responses.userDocUpdateFailed);
+
+    // Admin notifications
+    // const isAvailable = await getAvailableDocRepo(data.clientId);
+
+    // if (isAvailable) {
+    const uploadedUser = await getLocalUserByIdRepo(data.userId);
+    const client = await getLocalUserByIdRepo(data.clientId);
+    const receivers = await getReceiversRepo({ admin: true });
+    await addNotificationService({
+        senderId: data.userId,
+        receiverId: JSON.stringify(receivers),
+        type: 'newDocumentVerification',
+        message: `Document uploaded for ${client.name} by ${uploadedUser.name} for approval`,
+        relatedId: data.clientId,
+    });
+    // }
 
     return messages.responses.userDocUpdated;
 };
