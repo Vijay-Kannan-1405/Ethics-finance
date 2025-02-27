@@ -11,8 +11,27 @@ const Contact = () => {
         }),
     };
 
+    const pageVariants = {
+        initial: { opacity: 0 },
+        in: { opacity: 1 },
+        out: { opacity: 0 },
+    };
+
+    const pageTransition = {
+        type: 'tween',
+        ease: 'anticipate',
+        duration: 1,
+    };
+
     return (
-        <div className="w-full">
+        <motion.div
+            className="w-full"
+            initial="initial"
+            animate="in"
+            exit="out"
+            variants={pageVariants}
+            transition={pageTransition}
+        >
             {/* Hero Section */}
             <div
                 className="h-auto w-full bg-no-repeat bg-cover flex items-center bg-[#001C6A]"
@@ -99,7 +118,7 @@ const Contact = () => {
                         </div>
                     </div>
                 </div>
-                <div className="green-linear h-[300px] sm:h-[285px] md:h-[285px]" />
+                <div className="blue-linear h-[300px] sm:h-[285px] md:h-[285px]" />
             </div>
 
             <div className="w-full bg-[#001C6A] py-3 px-3 md:px-10 lg:px-20  md:flex justify-between items-center">
@@ -223,7 +242,7 @@ const Contact = () => {
                 </form>
             </div>
             <TestimonialsCarousel />
-        </div>
+        </motion.div>
     );
 };
 

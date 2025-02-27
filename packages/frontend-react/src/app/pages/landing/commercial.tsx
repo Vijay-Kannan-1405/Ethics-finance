@@ -192,8 +192,27 @@ const Commercial = () => {
         }),
     };
 
+    const pageVariants = {
+        initial: { opacity: 0 },
+        in: { opacity: 1 },
+        out: { opacity: 0 },
+    };
+
+    const pageTransition = {
+        type: 'tween',
+        ease: 'anticipate',
+        duration: 1,
+    };
+
     return (
-        <div className="w-full">
+        <motion.div
+            className="w-full"
+            initial="initial"
+            animate="in"
+            exit="out"
+            variants={pageVariants}
+            transition={pageTransition}
+        >
             <div
                 className="h-auto w-full bg-no-repeat bg-cover bg-[#001C6A]"
                 style={{ backgroundImage: `url('images/secondaryimage.svg')` }}
@@ -367,7 +386,7 @@ const Commercial = () => {
                         </div>
                     </div>
                 </div>
-                <div className="green-linear h-[300px] sm:h-[285px] md:h-[285px]" />
+                <div className="blue-linear h-[300px] sm:h-[285px] md:h-[285px]" />
             </div>
 
             {/* FAQ Section */}
@@ -457,7 +476,7 @@ const Commercial = () => {
                 </div>
             </div>
             <TestimonialsCarousel />
-        </div>
+        </motion.div>
     );
 };
 

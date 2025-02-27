@@ -261,7 +261,7 @@ const Protection = () => {
                 'Income and accident protection insurance in the UK provides crucial financial support in case of unexpected events that result in loss of income or incur medical expenses. These policies are designed to safeguard individuals and families by providing a replacement income or lump sum payout if the policyholder becomes unable to work due to illness, injury, or disability. This insurance ensures that essential expenses such as mortgage payments, bills, and living costs can still be met during periods of financial uncertainty.',
             secondPara:
                 'There are various types of income and accident protection policies available to cater to different needs. Income protection insurance, for example, replaces a portion of the policyholder’s income if they are unable to work due to illness or injury. This coverage typically continues until the individual can return to work or reaches retirement age. Accident protection insurance, on the other hand, provides a lump sum payment if the policyholder suffers a specified injury or accident, helping to cover medical expenses or other financial obligations that arise as a result of the accident.',
-            image: 'images/protection_lifeinsurace_main.svg',
+            image: 'images/incomeandaccidentmain.svg',
             card1Image: 'images/residential3.svg',
             card1Span: 'Financial Security:',
             card1Text:
@@ -306,7 +306,7 @@ const Protection = () => {
                 'Landlord insurance in the UK is essential for property owners renting out residential or commercial properties. Unlike standard home insurance, landlord insurance provides specific coverage to protect landlords from financial losses associated with renting out their properties. This type of insurance typically includes buildings insurance to cover the structure of the property against risks such as fire, flooding, or vandalism. It may also include contents insurance for furnishings and fixtures provided by the landlord, and liability insurance to protect against claims from tenants or third parties injured on the property.',
             secondPara:
                 'There are different levels of landlord insurance policies available, ranging from basic to comprehensive coverage. Basic policies usually cover essential risks such as fire and theft, while more comprehensive policies may include additional protections like rent guarantee insurance, which compensates landlords if tenants fail to pay rent. Landlord insurance is crucial for safeguarding rental income and investments, providing peace of mind that potential financial losses due to unforeseen circumstances are covered.',
-            image: 'images/protection_criticalillness_main.svg',
+            image: 'images/landlorninsurancemain.svg',
             card1Image: 'images/residential5.svg',
             card1Span: 'Property Protection:',
             card1Text:
@@ -350,7 +350,7 @@ const Protection = () => {
                 'Commercial insurance in the UK is essential for protecting businesses from various risks and liabilities that could impact their operations and financial stability. These insurance policies are tailored to meet the specific needs of businesses across different industries, offering coverage for property damage, liability claims, business interruption, and more. Whether you run a small local business or a large corporation, having the right commercial insurance can provide peace of mind and ensure that your business can continue to thrive even in challenging circumstances.',
             secondPara:
                 'There are several types of commercial insurance policies available to UK businesses. Property insurance, for example, protects your business premises, equipment, and inventory against risks such as fire, theft, and natural disasters. Liability insurance covers legal costs and compensation payments if your business is sued for negligence, injury, or property damage caused to third parties. Business interruption insurance helps cover lost income and ongoing expenses if your business operations are interrupted due to covered events like fires or floods.',
-            image: 'images/protection_buildinginsurance_main.svg',
+            image: 'images/commercialinsurancemain.svg',
             card1Image: 'images/residential1.svg',
             card1Span: 'Financial Protection:',
             card1Text:
@@ -394,7 +394,7 @@ const Protection = () => {
                 'Private medical insurance (PMI) in the UK offers individuals and families the peace of mind that comes with access to private healthcare services. With PMI, policyholders can benefit from reduced waiting times for consultations, diagnostic tests, and treatments, compared to the National Health Service (NHS). This means faster access to medical specialists and advanced treatment options, which can significantly improve health outcomes and patient satisfaction. Additionally, PMI often includes access to private hospitals and clinics, offering a higher standard of comfort and personalized care.',
             secondPara:
                 'One of the key advantages of private medical insurance is the ability to choose when and where you receive treatment. This flexibility allows policyholders to schedule appointments and procedures at times that are most convenient for them, avoiding the often lengthy NHS waiting lists. Furthermore, PMI policies can cover a wide range of services, including inpatient and outpatient care, mental health support, physiotherapy, and elective surgeries. Some policies also offer additional benefits such as dental care, optical services, and alternative therapies, providing comprehensive healthcare coverage tailored to individual needs.',
-            image: 'images/protection_contentsinsurance_main.svg',
+            image: 'images/privatemedicalinsurancemain.svg',
             card1Image: 'images/residential7.svg',
             card1Span: 'Financial Protection:',
             card1Text:
@@ -437,8 +437,27 @@ const Protection = () => {
     const toggleFAQ = (index: any) => {
         setActiveIndex(index === activeIndex ? null : index);
     };
+
+    const pageVariants = {
+        initial: { opacity: 0 },
+        in: { opacity: 1 },
+        out: { opacity: 0 },
+    };
+
+    const pageTransition = {
+        type: 'tween',
+        ease: 'anticipate',
+        duration: 1,
+    };
     return (
-        <div className="w-full">
+        <motion.div
+            className="w-full"
+            initial="initial"
+            animate="in"
+            exit="out"
+            variants={pageVariants}
+            transition={pageTransition}
+        >
             {/* Hero Section */}
             <div
                 className="h-auto  w-full bg-no-repeat bg-cover bg-[#001C6A]"
@@ -486,7 +505,7 @@ const Protection = () => {
                     <div className=" flex items-center justify-center">
                         {/* Left Navigation Button */}
                         <button
-                            className="absolute left-2"
+                            className="absolute left-0"
                             onClick={prevSlide}
                             disabled={startIndex === 0}
                             style={{
@@ -650,7 +669,7 @@ const Protection = () => {
                         </div>
                     </div>
                 </div>
-                <div className="green-linear h-[300px] sm:h-[285px] md:h-[285px]" />
+                <div className="blue-linear h-[300px] sm:h-[285px] md:h-[285px]" />
             </div>
 
             {/* FAQ Section */}
@@ -741,7 +760,7 @@ const Protection = () => {
                 </div>
             </div>
             <TestimonialsCarousel />
-        </div>
+        </motion.div>
     );
 };
 

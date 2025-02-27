@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import TestimonialsCarousel from 'src/app/components/testimonals';
 // import { useNavigate } from 'react-router-dom';
 
@@ -236,8 +236,27 @@ const Residential = () => {
         }),
     };
 
+    const pageVariants = {
+        initial: { opacity: 0 },
+        in: { opacity: 1 },
+        out: { opacity: 0 },
+    };
+
+    const pageTransition = {
+        type: 'tween',
+        ease: 'anticipate',
+        duration: 1,
+    };
+
     return (
-        <div className="w-full">
+        <motion.div
+            className="w-full"
+            initial="initial"
+            animate="in"
+            exit="out"
+            variants={pageVariants}
+            transition={pageTransition}
+        >
             <div
                 className="h-auto  w-full bg-no-repeat bg-cover bg-[#001C6A]"
                 style={{ backgroundImage: `url('images/secondaryimage.svg')` }}
@@ -279,7 +298,6 @@ const Residential = () => {
                     </div>
                 </div>
             </div>
-
             <div className="px-4 md:px-10 lg:px-20">
                 <div className="w-full">
                     {/* Tabs */}
@@ -302,74 +320,152 @@ const Residential = () => {
             </div>
             <div className="w-full px-4 md:px-10 lg:px-20">
                 {/* Content Section */}
-                <div className="py-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <motion.div className="py-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    {/* Left Section */}
                     <div className="md:pr-12 items-center mt-2">
-                        <h2 className="text-2xl md:text-4xl font-medium text-[#020817] mb-9">
-                            Residential {residentialType?.[activeTab]?.name}
-                        </h2>
-                        <p className="text-[#64748b] text-[17px] mb-8">
-                            {residentialType?.[activeTab]?.firstPara}
-                        </p>
-
-                        {showMore && (
-                            <p className="text-[#64748b] text-[17px] mb-6">
-                                {residentialType?.[activeTab]?.secondPara}
-                            </p>
-                        )}
-
-                        {!showMore && (
-                            <button
-                                className="px-4 py-2 bg-[#001C6A]  rounded text-white font-semibold"
-                                onClick={() => setShowMore(!showMore)}
+                        <AnimatePresence mode="wait">
+                            <motion.div
+                                key={activeTab}
+                                initial={{ opacity: 0, x: -500 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                exit={{ opacity: 0, x: -500 }}
+                                transition={{ duration: 0.5, ease: 'easeOut' }}
                             >
-                                Learn More
-                            </button>
-                        )}
+                                <h2 className="text-2xl md:text-4xl font-medium text-[#020817] mb-9">
+                                    Residential{' '}
+                                    {residentialType?.[activeTab]?.name}
+                                </h2>
+
+                                <motion.p
+                                    className="text-[#64748b] text-[17px] mb-8"
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.5, delay: 0.5 }}
+                                >
+                                    {residentialType?.[activeTab]?.firstPara}
+                                </motion.p>
+
+                                <AnimatePresence>
+                                    {showMore && (
+                                        <motion.p
+                                            className="text-[#64748b] text-[17px] mb-6"
+                                            initial={{ opacity: 0, y: 20 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            exit={{ opacity: 0, y: -20 }}
+                                            transition={{
+                                                duration: 0.5,
+                                                delay: 0.3,
+                                            }}
+                                        >
+                                            {
+                                                residentialType?.[activeTab]
+                                                    ?.secondPara
+                                            }
+                                        </motion.p>
+                                    )}
+                                </AnimatePresence>
+
+                                {!showMore && (
+                                    <motion.button
+                                        className="px-4 py-2 bg-[#001C6A] rounded text-white font-semibold"
+                                        whileHover={{ scale: 1.05 }}
+                                        onClick={() => setShowMore(!showMore)}
+                                    >
+                                        Leaarn More
+                                    </motion.button>
+                                )}
+                            </motion.div>
+                        </AnimatePresence>
                     </div>
+
+                    {/* Right Section (Image) */}
                     <div className="flex justify-center items-center">
-                        <img
-                            src={residentialType?.[activeTab]?.image}
-                            alt="House in hands"
-                            className="w-full rounded-md"
-                        />
+                        <AnimatePresence mode="wait">
+                            <motion.img
+                                key={activeTab}
+                                src={residentialType?.[activeTab]?.image}
+                                alt="House in hands"
+                                className="w-full rounded-md"
+                                initial={{ opacity: 0, x: 500 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                exit={{ opacity: 0, x: 500 }}
+                                transition={{ duration: 0.5, ease: 'easeOut' }}
+                            />
+                        </AnimatePresence>
                     </div>
-                </div>
+                </motion.div>
             </div>
 
             <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
-                <div className="p-8 bg-[#EDF0FF] lg:h-52 ">
-                    <img
+                {/* Card 1 */}
+                <div className="p-8 bg-[#EDF0FF] lg:h-52 relative overflow-hidden">
+                    <motion.img
                         src={residentialType?.[activeTab]?.card1Image}
                         alt="House in hands"
-                        className="mb-2 "
+                        className="mb-2"
+                        initial={{ opacity: 0, y: 100 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{
+                            duration: 0.6,
+                            ease: 'easeOut',
+                            delay: 0.1,
+                        }}
                     />
-                    <p className="text-[18px] font-normal">
+                    <motion.p
+                        className="text-[18px] font-normal"
+                        initial={{ opacity: 0, y: 100 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{
+                            duration: 0.6,
+                            delay: 0.3,
+                            ease: 'easeOut',
+                        }}
+                    >
                         <span className="text-[#001C6A]">
                             {residentialType?.[activeTab]?.card1Span}
                         </span>{' '}
                         {residentialType?.[activeTab]?.card1Text}
-                    </p>
+                    </motion.p>
                 </div>
 
-                <div className="p-8 bg-[#EDF0FF] lg:h-52">
-                    <img
+                {/* Card 2 */}
+                <div className="p-8 bg-[#EDF0FF] lg:h-52 relative overflow-hidden">
+                    <motion.img
                         src={residentialType?.[activeTab]?.card2Image}
                         alt="House in hands"
-                        className="mb-2 text-[#001C6A]"
+                        className="mb-2"
+                        initial={{ opacity: 0, y: 100 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{
+                            duration: 0.6,
+                            ease: 'easeOut',
+                            delay: 0.1,
+                        }}
                     />
-                    <p className="text-[18px] font-normal">
+                    <motion.p
+                        className="text-[18px] font-normal"
+                        initial={{ opacity: 0, y: 100 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{
+                            duration: 0.6,
+                            delay: 0.3,
+                            ease: 'easeOut',
+                        }}
+                    >
                         <span className="text-[#001C6A]">
                             {residentialType?.[activeTab]?.card2Span}
                         </span>{' '}
                         {residentialType?.[activeTab]?.card2Text}
-                    </p>
+                    </motion.p>
                 </div>
             </div>
-
             <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 text-[#64748b] text-[16px]  ">
                 <p>{residentialType?.[activeTab]?.description}</p>
             </div>
-
             <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                     <img
@@ -386,7 +482,6 @@ const Residential = () => {
                     />
                 </div>
             </div>
-
             <div className="relative">
                 <div
                     className="h-[300px] sm:h-[285px] md:h-[285px] w-full bg-no-repeat bg-cover flex"
@@ -417,9 +512,8 @@ const Residential = () => {
                         </div>
                     </div>
                 </div>
-                <div className="green-linear h-[300px] sm:h-[285px] md:h-[285px]" />
+                <div className="blue-linear h-[300px] sm:h-[285px] md:h-[285px]" />
             </div>
-
             <div className="bg-[#1C1C1C] text-white flex flex-col py-16 px-4 md:px-10 lg:px-20">
                 <motion.h1
                     className="text-3xl sm:text-4xl md:text-[34px] font-medium mb-12 md:mb-14"
@@ -487,26 +581,39 @@ const Residential = () => {
                     ))}
                 </div>
             </div>
-            <div className="w-full bg-[#001C6A] py-3 px-3 md:px-10 lg:px-20  md:flex justify-between items-center">
-                <h1 className="text-3xl md:text-[32px] text-white">
-                    <span className="text-[#F0B72C]">Contact </span> with us for{' '}
+            {/* Call-to-Action Section */}
+            <motion.div
+                className="bg-[#001C6A] py-3 px-6 md:px-10 lg:px-20 text-white flex flex-col md:flex-row items-center justify-between text-center md:text-left"
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1 }}
+                viewport={{ once: true }}
+            >
+                <motion.div
+                    className="text-[32px]"
+                    initial={{ opacity: 0, x: -100 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ type: 'spring', stiffness: 100, damping: 12 }}
+                    viewport={{ once: true }}
+                >
+                    Get your <span className="text-[#F0B72C]">FREE</span>
                     <br />
-                    any advice
-                </h1>
-                <div className="lg:pe-10 mt-5 md:mt-0">
-                    <a
-                        href="phone:0190 8046 306"
-                        className="text-2xl lg:text-[32px] md:mb-2 text-[#F0B72C]"
-                    >
-                        0190 8046 306
-                    </a>
-                    <p className="text-lg lg:text-2xl text-white">
-                        Need help? Call us now
-                    </p>
-                </div>
-            </div>
+                    financial advice
+                </motion.div>
+
+                <motion.div
+                    className="mt-4 md:mt-0 lg:pr-12"
+                    initial={{ opacity: 0, x: 100 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ type: 'spring', stiffness: 100, damping: 12 }}
+                    viewport={{ once: true }}
+                >
+                    <p className="text-[32px] text-[#F0B72C]">0190 8046 306</p>
+                    <p className="text-2xl mt-1">info@ethicsfinance.co.uk</p>
+                </motion.div>
+            </motion.div>
             <TestimonialsCarousel />
-        </div>
+        </motion.div>
     );
 };
 

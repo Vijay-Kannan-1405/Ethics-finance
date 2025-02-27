@@ -1,7 +1,7 @@
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
-
+import { motion } from 'framer-motion';
 const TestimonialsCarousel = () => {
     const testimonials = [
         {
@@ -57,24 +57,67 @@ const TestimonialsCarousel = () => {
     };
 
     return (
-        <div className="py-20 px-6 md:px-10 lg:px-20 bg-white">
-            <div className="mb-8 text-center md:text-left">
-                <div className="bg-[#F0B72C1A] p-2 md:p-4 w-fit text-sm md:text-lg font-medium mb-6 rounded-md mx-auto md:mx-0">
+        <motion.div
+            className="py-20 px-6 md:px-10 lg:px-20 bg-white"
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease: 'easeOut' }}
+            viewport={{ once: true }}
+        >
+            {/* Section Header */}
+            <motion.div
+                className="mb-8 text-center md:text-left"
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1, ease: 'easeOut' }}
+                viewport={{ once: true }}
+            >
+                <motion.div
+                    className="bg-[#F0B72C1A] p-2 md:p-4 w-fit text-sm md:text-lg font-medium mb-6 rounded-md mx-auto md:mx-0"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.8, ease: 'easeOut' }}
+                    viewport={{ once: true }}
+                >
                     Our Testimonials
-                </div>
-                <h2 className="text-2xl md:text-4xl font-medium text-gray-800">
+                </motion.div>
+                <motion.h2
+                    className="text-2xl md:text-4xl font-medium text-gray-800"
+                    initial={{ opacity: 0, y: 50 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 1, ease: 'easeOut', delay: 0.3 }}
+                    viewport={{ once: true }}
+                >
                     What our customers say about us
-                </h2>
-            </div>
+                </motion.h2>
+            </motion.div>
 
+            {/* Testimonial Slider */}
             <Slider {...settings} className="mb-10 bg-white">
                 {testimonials.map((testimonial, index) => (
-                    <div
+                    <motion.div
                         key={index}
-                        className=" p-6 rounded-lg flex flex-col justify-between items-center text-center gap-10"
+                        className="p-6 rounded-lg flex flex-col justify-between items-center text-center gap-10"
+                        initial={{ opacity: 0, y: 50 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{
+                            duration: 0.8,
+                            ease: 'easeOut',
+                            delay: index * 0.2,
+                        }}
                     >
                         <div className="flex flex-col items-start gap-4 ">
-                            <div className="flex space-x-2 items-center">
+                            <motion.div
+                                className="flex space-x-2 items-center"
+                                initial={{ opacity: 0, scale: 0.8 }}
+                                whileInView={{ opacity: 1, scale: 1 }}
+                                transition={{
+                                    duration: 0.6,
+                                    ease: 'easeOut',
+                                    delay: index * 0.2 + 0.2,
+                                }}
+                                viewport={{ once: true }}
+                            >
                                 <img
                                     src={testimonial.imgSrc}
                                     alt="Customer"
@@ -88,20 +131,39 @@ const TestimonialsCarousel = () => {
                                         {testimonial.role}
                                     </p>
                                 </div>
-                            </div>
-                            <img
+                            </motion.div>
+                            <motion.img
                                 src="/images/testimonialquotes.svg"
                                 alt="icon"
                                 className="mt-4"
+                                initial={{ opacity: 0, scale: 0.5 }}
+                                whileInView={{ opacity: 1, scale: 1 }}
+                                transition={{
+                                    duration: 0.6,
+                                    ease: 'easeOut',
+                                    delay: index * 0.2 + 0.4,
+                                }}
+                                viewport={{ once: true }}
                             />
-                            <p className=" text-gray-700 text-start italic">
+
+                            <motion.p
+                                className="text-gray-700 text-start italic"
+                                initial={{ opacity: 0, x: -50 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                transition={{
+                                    duration: 0.8,
+                                    ease: 'easeOut',
+                                    delay: index * 0.2 + 0.6,
+                                }}
+                                viewport={{ once: true }}
+                            >
                                 {testimonial.text}
-                            </p>
+                            </motion.p>
                         </div>
-                    </div>
+                    </motion.div>
                 ))}
             </Slider>
-        </div>
+        </motion.div>
     );
 };
 

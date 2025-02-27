@@ -61,8 +61,27 @@ const PrivacyPolicy = () => {
             transition: { delay: i * 0.4, duration: 0.6, ease: 'easeOut' },
         }),
     };
+
+    const pageVariants = {
+        initial: { opacity: 0 },
+        in: { opacity: 1 },
+        out: { opacity: 0 },
+    };
+
+    const pageTransition = {
+        type: 'tween',
+        ease: 'anticipate',
+        duration: 1,
+    };
     return (
-        <div className="w-full">
+        <motion.div
+            className="w-full"
+            initial="initial"
+            animate="in"
+            exit="out"
+            variants={pageVariants}
+            transition={pageTransition}
+        >
             <div
                 className="h-auto lg:h-[60vh] w-full bg-no-repeat bg-cover bg-[#001C6A]"
                 style={{ backgroundImage: `url('images/secondaryimage.svg')` }}
@@ -138,7 +157,7 @@ const PrivacyPolicy = () => {
                     </div>
                 </div>
             </div>
-        </div>
+        </motion.div>
     );
 };
 export default PrivacyPolicy;

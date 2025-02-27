@@ -177,9 +177,9 @@ const Header = () => {
                         <div className=" absolute w-full h-10 bg-transparent"></div>
                         {val.dropdown && (
                             <div className="absolute left-0 top-10 mt-2 w-52 bg-white shadow-xl drop-shadow-lg rounded-lg p-2 opacity-0 group-hover:opacity-100 group-hover:visible invisible transition-opacity duration-200">
-                                {val.dropdown.map((item) => (
+                                {val.dropdown.map((item, index) => (
                                     <a
-                                        key={`${val.path}`}
+                                        key={`${val.id}-${index}`}
                                         href={item.path}
                                         className="flex items-center justify-start space-x-2 hover:text-black px-4 py-2 text-[#202124] font-normal hover:bg-gray-200 rounded-md ps-4 text-[15px]"
                                     >

@@ -229,11 +229,11 @@ path {
     animation-delay: 6s;
 }
 
-.green-linear {
+.blue-linear {
     position: absolute;
     top: 0px;
     left: 0px;
-    /* height: 500px; */
+    /* height: 100vh; */
     width: 100%;
     background: linear-gradient(rgba(49, 88, 150, 0) 0%, #0026429e 100%);
 }
