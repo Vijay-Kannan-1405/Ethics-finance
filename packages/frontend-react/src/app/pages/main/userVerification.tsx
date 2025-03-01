@@ -167,7 +167,7 @@ export default () => {
     return (
         <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-2">
-                <p className="text-2xl font-bold text-primary-500">
+                <p className="text-2xl font-bold">
                     {detail?.name}{' '}
                     {/* <span className="text-sm text-gray-500 capitalize">
                             ({detail?.role})
@@ -178,9 +178,7 @@ export default () => {
                 </p>
             </div>
             <div className="flex flex-col gap-2">
-                <p className="text-2xl font-bold text-primary-500">
-                    ID Verification
-                </p>
+                <p className="text-2xl font-bold">ID Verification</p>
                 <p className="text-gray-400 text-sm">
                     Verify customer identity through photos, videos, and
                     documents

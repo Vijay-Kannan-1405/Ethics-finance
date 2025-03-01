@@ -188,7 +188,7 @@ export const FormBuilder = ({
                     />
                 </div>
             ))}
-            <div className="h-5" />
+            {/* <div className="h-5" /> */}
             {formBottom ? (
                 formBottom
             ) : (
@@ -227,12 +227,14 @@ export const FormElements = ({
         return (
             <label className={field.layoutClass}>
                 {field.label}
-                <span
-                    v-show="field.label && field.required"
-                    className="text-red-400 font-bold text-xs"
-                >
-                    *
-                </span>
+                {field.required && (
+                    <span
+                        v-show="field.label && field.required"
+                        className="text-red-400 font-bold text-xs"
+                    >
+                        *
+                    </span>
+                )}
                 {field.icon}
             </label>
         );

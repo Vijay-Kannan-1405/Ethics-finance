@@ -14,12 +14,12 @@ export const FlowStepper = ({
                     className={
                         index + 1 === steps.length
                             ? `flex relative`
-                            : `flex relative w-full after:content-[''] after:w-full after:border-b-4 after:h-1 after:inline-block after:absolute lg:after:top-6 after:top-5 after:left-8 ${index < step ? 'after:border-primary-500 text-white' : ''}`
+                            : `flex relative w-full after:content-[''] after:w-full after:border-b after:border-gray-500 after:border-dashed after:h-1 after:inline-block after:absolute lg:after:top-6 after:top-5 after:left-8 ${index < step ? 'after:border-primary-500' : ''}`
                     }
                 >
-                    <div className="block whitespace-nowrap z-10 capitalize">
+                    <div className="block whitespace-nowrap z-[5] capitalize">
                         <span
-                            className={`w-12 h-12 border p-1 sm:p-1.5 rounded-full flex justify-center items-center mx-auto mb-3 text-sm lg:w-12 lg:h-12 bg-gray-50 ${index === step ? ' border-primary-500 text-primary-500' : index <= step ? 'border-primary-500 !bg-primary-500 text-white' : ''}`}
+                            className={`w-12 h-12 border p-1 sm:p-1.5 rounded-full flex justify-center items-center mx-auto mb-3 text-sm lg:w-12 lg:h-12 bg-gray-50 ${index <= step ? 'border-primary-500 !bg-primary-500 text-white' : ''}`}
                         >
                             <SvgIcon path={status.icon} className="w-6 h-6" />
                         </span>

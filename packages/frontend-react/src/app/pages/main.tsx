@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { routes } from 'services/constants/routes';
 import { logout } from 'services/repository/authentication';
 import { UserContext } from 'src/providers/context';
+import { Logo } from '../components/logo';
 
 //
 export default () => {
@@ -30,7 +31,8 @@ export default () => {
 
     return (
         <div className="flex flex-col gap-5 items-center justify-center h-screen w-screen">
-            <h1 data-testid="INIT" className="text-3xl font-bold">
+            <Logo />
+            <h1 data-testid="INIT" className="text-3xl font-bold text-logo-500">
                 {import.meta.env.VITE_APP_NAME}
             </h1>
             <p>

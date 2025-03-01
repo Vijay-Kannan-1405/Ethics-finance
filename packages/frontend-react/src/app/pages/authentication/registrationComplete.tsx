@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom';
 
 //
 import { routes } from 'services/constants/routes';
-import SvgIcon from 'src/app/components/svg';
+import { Logo } from 'src/app/components/logo';
+// import SvgIcon from 'src/app/components/svg';
 
 //
 export default () => {
@@ -13,57 +14,79 @@ export default () => {
     const handleInstruction = () => setShowInstruction((prev) => !prev);
 
     return (
-        <div className="flex flex-col gap-5 mt-28 items-center h-screen w-screen">
-            <p className="text-3xl font-bold">Registration Complete</p>
-            <div className="max-w-2xl w-full flex flex-col gap-3 app-container">
-                <p className="text-lg font-bold flex gap-1 items-center">
-                    <SvgIcon
-                        path="/icons/svg/app/complete.svg"
-                        className="w-5 h-5 text-green-500"
-                    ></SvgIcon>
-                    Congratulations! Your account is set up.
-                </p>
-                <p className="text-sm text-gray-400">
-                    You`re almost there. The final step is to upload your
-                    mortgage documents.
-                </p>
-                <p className="mt-3">
-                    To ensure a smooth and secure process, please use our mobile
-                    app to upload your mortgage documents.
-                </p>
-                <button className="app-button-fill" onClick={handleInstruction}>
-                    {showInstruction
-                        ? 'Hide instructions'
-                        : 'Show Mobile App Instructions'}
-                </button>
-                {showInstruction && (
-                    <div className="flex flex-col gap-2 rounded-lg bg-gray-100 p-3">
-                        <p className="font-bold">How to upload documents:</p>
-                        <p>
-                            1. Download our mobile app from the App Store or
-                            Google Play
+        <div className="flex flex-col gap-5 mt-28 items-center w-screen">
+            <div className="max-w-4xl w-full h-fit app-container !p-0 overflow-hidden">
+                <div className="flex flex-col gap-2 items-center justify-center p-5 bg-primary-500">
+                    <Logo />
+                    <p className="text-2xl font-bold text-white text-center">
+                        Registration Complete
+                    </p>
+                </div>
+                <div className="flex flex-col sm:flex-row gap-1">
+                    <div className="max-w-4xl w-full flex flex-col gap-3 app-container">
+                        <p className="text-lg font-bold flex gap-1 items-center">
+                            {/* <SvgIcon
+                                path="/icons/svg/app/complete.svg"
+                                className="w-5 h-5 text-green-500"
+                            ></SvgIcon> */}
+                            Congratulations! Your account is set up.
                         </p>
-                        <p>2. Log in with your newly created account</p>
-                        <p>3. Tap on the `Upload Documents` section</p>
-                        <p>4. Select `Mortgage Documents` from the list</p>
                         <p>
-                            5. Use your camera to scan and upload each required
-                            document
+                            You`re almost there. The final step is to upload
+                            your mortgage documents.
                         </p>
-                        <p>6. Confirm and submit your uploads</p>
+                        <button
+                            className="app-button-fill"
+                            onClick={handleInstruction}
+                        >
+                            {showInstruction
+                                ? 'Hide instructions'
+                                : 'Show Mobile App Instructions'}
+                        </button>
+                        <p className="mt-3">
+                            To ensure a smooth and secure process, please use
+                            our mobile app to upload your mortgage documents.
+                        </p>
+                        {showInstruction && (
+                            <div className="flex flex-col gap-2 rounded-lg p-3">
+                                <p className="font-bold">
+                                    How to upload documents:
+                                </p>
+                                <p>
+                                    1. Download our mobile app from the App
+                                    Store or Google Play
+                                </p>
+                                <p>2. Log in with your newly created account</p>
+                                <p>3. Tap on the `Upload Documents` section</p>
+                                <p>
+                                    4. Select `Mortgage Documents` from the list
+                                </p>
+                                <p>
+                                    5. Use your camera to scan and upload each
+                                    required document
+                                </p>
+                                <p>6. Confirm and submit your uploads</p>
+                            </div>
+                        )}
+                        <div className="flex justify-between gap-2">
+                            <button
+                                className="app-button"
+                                onClick={() => navigate(routes.signIn)}
+                            >
+                                Close
+                            </button>
+                            <button className="app-button-fill">
+                                Open Mobile App
+                            </button>
+                        </div>
                     </div>
-                )}
-                <div className="flex justify-between gap-2">
-                    <button
-                        className="app-button"
-                        onClick={() => navigate(routes.signIn)}
-                    >
-                        Close
-                    </button>
-                    <button className="app-button-fill">Open Mobile App</button>
+                    <img
+                        src="/images/mobile_preview.png"
+                        className="max-w-80 self-center"
+                    />
                 </div>
             </div>
-            <p className="text-2xl font-bold">Mobile App Preview</p>
+            {/* <p className="text-2xl font-bold">Mobile App Preview</p>
             <div className="border-4 border-gray-800 rounded-3xl p-4 bg-gray-100 max-w-xs mx-auto">
                 <div className="bg-white rounded-xl p-4 space-y-4">
                     <div className="flex items-center justify-between">
@@ -109,7 +132,7 @@ export default () => {
                         Start Scanning
                     </button>
                 </div>
-            </div>
+            </div> */}
         </div>
     );
 };

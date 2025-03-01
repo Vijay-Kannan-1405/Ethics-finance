@@ -277,7 +277,7 @@ export const TextField = ({
             {label && (
                 <label
                     htmlFor={name}
-                    className="block mb-1 text-sm font-bold text-gray-600 dark:text-white"
+                    className="block mb-1 text-sm text-gray-600 dark:text-white"
                 >
                     {label}
                     {label && required && (
@@ -300,8 +300,7 @@ export const TextField = ({
                             data-testid={name + i + 1}
                             type={type}
                             disabled={disabled}
-                            placeholder={placeHolder}
-                            className={`text-md rounded-md outline-none bg-transparent text-center w-10 h-10 bg-gray-100 dark:bg-none ${size} ${
+                            className={`text-md rounded-[3px] outline-none bg-transparent text-center w-10 h-10 bg-gray-100 dark:bg-none ${size} ${
                                 disabled
                                     ? 'bg-gray-400 text-gray-400 dark:text-gray-300'
                                     : 'border hover:border-gray-500'
@@ -314,12 +313,12 @@ export const TextField = ({
                 </div>
             ) : (
                 <div
-                    className={`flex text-md border hover:border-gray-500 text-md w-full rounded-md relative items-center gap-1 transition-border duration-300 ${layoutClass} ${disabled ? 'bg-gray-200 dark:bg-gray-600 text-gray-400 dark:text-gray-300' : ''}`}
+                    className={`flex text-md border hover:border-gray-500 text-md w-full rounded-[3px] relative items-center gap-1 transition-border duration-300 bg-white ${layoutClass} ${disabled ? 'bg-gray-200 dark:bg-gray-600 text-gray-400 dark:text-gray-300' : ''}`}
                 >
                     {startIcon}
                     {['date', 'datetime-local'].includes(type) && (
                         <SvgIcon
-                            path="/icons/svg/calendar.svg"
+                            path="/icons/svg/new/calendar.svg"
                             className="!w-6 !h-6 m-auto ml-3 !text-current"
                         ></SvgIcon>
                     )}
@@ -336,7 +335,7 @@ export const TextField = ({
                             placeholder={placeHolder}
                             disabled={disabled}
                             rows={rows}
-                            className={`w-full rounded-md outline-none bg-transparent ${size}`}
+                            className={`w-full rounded-[3px] outline-none bg-transparent ${size}`}
                             style={{ resize: 'none' }}
                             onChange={handleInput}
                             value={value}
@@ -357,7 +356,7 @@ export const TextField = ({
                             min={min}
                             max={max}
                             // format={format}
-                            className={`text-md w-full rounded-md outline-none bg-transparent ${size}`}
+                            className={`text-md w-full rounded-[3px] outline-none bg-transparent ${size} ${['autocomplete', 'select'].includes(type) ? '!cursor-pointer' : ''}`}
                             autoComplete="off"
                             onInput={limitInput}
                             onKeyPress={filterNumericInput}
@@ -367,7 +366,8 @@ export const TextField = ({
                             onClick={toggleMenu}
                             onChange={handleInput}
                             value={
-                                ['autocomplete', 'select'].includes(type)
+                                ['autocomplete', 'select'].includes(type) &&
+                                value
                                     ? options.find((o) => o.id === value)?.label
                                     : value
                             }

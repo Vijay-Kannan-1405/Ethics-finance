@@ -100,7 +100,7 @@ export default () => {
     return (
         <div className="flex w-full h-[90dvh] divide-x min-h-full relative">
             <div className="flex flex-col gap-3 px-2 w-[300px] bg-gray-50">
-                <p className="font-bold p-3">Customer Messages</p>
+                <p className="font-bold p-3">Messages</p>
                 <TextField
                     name="filter"
                     type="text"
@@ -146,7 +146,7 @@ export default () => {
                                     </p>
                                 </div>
                                 {messages[user.userId]?.unreadCount ? (
-                                    <span className="self-start min-w-4 min-h-4 rounded-full bg-primary-300 flex items-center justify-center text-white text-xs font-bold cursor-pointer">
+                                    <span className="self-start min-w-4 min-h-4 rounded-full bg-primary-500 flex items-center justify-center text-white text-xs font-bold cursor-pointer">
                                         {messages[user.userId].unreadCount}
                                     </span>
                                 ) : (
@@ -191,7 +191,7 @@ export default () => {
                                 </button>
                             </div> */}
                         </div>
-                        <div className="flex-1 overflow-y-auto p-4 space-y-4 w-full no-scrollbar">
+                        <div className="flex-1 overflow-y-auto p-4 space-y-4 w-full no-scrollbar bg-gray-100">
                             {userMessages.map((m, index) => (
                                 <>
                                     {messages[currentUser.userId]
@@ -258,7 +258,7 @@ export default () => {
                                     accept="image/*,.pdf"
                                 />
                                 {files.length ? (
-                                    <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primary-300 flex items-center justify-center text-white text-xs font-bold cursor-pointer">
+                                    <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primary-500 flex items-center justify-center text-white text-xs font-bold cursor-pointer">
                                         {files.length}
                                     </span>
                                 ) : (
@@ -267,15 +267,18 @@ export default () => {
                             </div>
                             <TextField
                                 name="message"
-                                type="text"
+                                type="textarea"
                                 value={message}
                                 onChange={(field) => setMessage(field.value)}
                                 onKeyPress={(e) =>
-                                    e.key === 'Enter' && sendMessageCall()
+                                    e.key === 'Enter' &&
+                                    !e.shiftKey &&
+                                    sendMessageCall()
                                 }
                                 noError={true}
                                 size="py-2 px-3 flex-1"
-                                placeHolder="Type your message..."
+                                layoutClass="border-none"
+                                placeHolder="Write your message..."
                             />
                             <button
                                 className="app-button-fill flex gap-2 items-center"

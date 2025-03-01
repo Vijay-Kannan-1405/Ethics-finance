@@ -42,8 +42,8 @@ export const Table = ({ data, columns }: ITable) => {
     };
 
     return (
-        <div className="relative overflow-x-auto rounded-md border no-scrollbar flex flex-col bg-white">
-            <table className="w-full text-sm text-left rtl:text-right rounded-md">
+        <div className="relative overflow-x-auto rounded-[4px] border no-scrollbar flex flex-col bg-white">
+            <table className="w-full text-sm text-left rtl:text-right rounded-[4px]">
                 <thead className="bg-primary-200 sticky top-0">
                     <tr>
                         {columns.map((c) => (

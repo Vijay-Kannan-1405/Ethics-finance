@@ -3,11 +3,12 @@ import fs from 'fs';
 //
 import { generateId } from '../../src/utils';
 import { createError } from './error';
-import { IMiddleWare } from './middleware';
+import { IError, IMiddleWare } from './middleware';
 import { getKeysRepo } from '../../src/repository/security';
 
 //
 import messages from '../utils/messages';
+import { logErrorToFile } from './logger';
 
 //
 (global as any).userKeys = {};
@@ -61,27 +62,34 @@ export const inputValidationMiddleware: IMiddleWare = (req, res, next) => {
 
 export const filePathScanner: IMiddleWare = async (req, res, next) => {
     const filePath = req.file?.path;
+    let fileBuffer = req.file?.buffer as ArrayBuffer;
 
-    if (!filePath)
+    if (!filePath && !fileBuffer)
         return next(createError(404, messages.responses.fileNotFound));
 
-    fs.readFile(filePath, async (err, fileBuffer) => {
-        const arrayBuffer = fileBuffer.buffer.slice(
-            fileBuffer.byteOffset,
-            fileBuffer.byteOffset + fileBuffer.byteLength
-        );
+    if (filePath) {
+        fileBuffer = await new Promise((resolve) => {
+            fs.readFile(filePath, async (_, _fileBuffer) => {
+                const arrayBuffer = _fileBuffer.buffer.slice(
+                    _fileBuffer.byteOffset,
+                    _fileBuffer.byteOffset + _fileBuffer.byteLength
+                );
+                resolve(arrayBuffer);
+            });
+        });
+    }
 
-        const hashBuffer = await crypto.subtle.digest('SHA-256', arrayBuffer);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', fileBuffer);
 
-        const hashArray = Array.from(new Uint8Array(hashBuffer));
-        const hashHex = hashArray
-            .map((byte) => byte.toString(16).padStart(2, '0'))
-            .join('');
-        if (req.body.checkSum !== hashHex)
-            return next(createError(400, messages.responses.harmfulFile));
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    const hashHex = hashArray
+        .map((byte) => byte.toString(16).padStart(2, '0'))
+        .join('');
 
-        next();
-    });
+    if (req.body.checkSum !== hashHex)
+        return next(createError(400, messages.responses.harmfulFile));
+
+    next();
 };
 
 export const getPrivateKey = async (clientId: string) => {
@@ -121,12 +129,7 @@ export const decryptPayload: IMiddleWare = async (req, _, next) => {
         const clientId = req.cookies.clientId;
         const privateKey = await getPrivateKey(clientId);
 
-        if (
-            !clientId ||
-            !privateKey ||
-            Date.now() - (global as any).userKeys[clientId]?.createdAt >
-                +process.env.KEY_ROTATION_INTERVAL!
-        ) {
+        if (!clientId || !privateKey) {
             return next(createError(403, messages.responses.keyExpired));
         }
 
@@ -160,7 +163,8 @@ export const decryptPayload: IMiddleWare = async (req, _, next) => {
 
         req.body = JSON.parse(new TextDecoder().decode(decryptedData));
         next();
-    } catch {
+    } catch (e) {
+        logErrorToFile(e as IError);
         next(createError(403, messages.responses.keyExpired));
     }
 };

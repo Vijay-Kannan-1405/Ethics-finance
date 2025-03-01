@@ -44,24 +44,30 @@ export const Message = ({
         <div
             key={message.createdAt}
             className={`flex flex-col gap-1 p-3 rounded-lg w-fit max-w-[70%] ${
-                alter
-                    ? 'bg-blue-100 ml-auto self-end'
-                    : 'bg-gray-200 self-start'
+                alter ? 'ml-auto self-end items-end' : 'self-start'
             }`}
         >
-            {decryptedMessage.files?.map((f, i) => (
-                <img
-                    key={i}
-                    src={f}
-                    className="w-48 h-48 rounded-md cursor-pointer"
-                    alt="Attached file"
-                    onClick={() => setViewFile(f)}
-                />
-            ))}
-            {decryptedMessage.message && (
-                <p className="text-sm">{decryptedMessage.message}</p>
-            )}
-            <p className="text-xs text-gray-500">
+            <div
+                className={`flex flex-col gap-1 p-3 rounded-lg w-fit max-w-[70%] ${
+                    alter
+                        ? 'bg-blue-500 text-white rounded-ee-none'
+                        : 'bg-white self-start rounded-bl-none'
+                }`}
+            >
+                {decryptedMessage.files?.map((f, i) => (
+                    <img
+                        key={i}
+                        src={f}
+                        className="w-48 h-48 rounded-md cursor-pointer"
+                        alt="Attached file"
+                        onClick={() => setViewFile(f)}
+                    />
+                ))}
+                {decryptedMessage.message && (
+                    <p className="text-sm">{decryptedMessage.message}</p>
+                )}
+            </div>
+            <p className="text-xs text-gray-400">
                 {getFriendlyTimestamp(decryptedMessage.createdAt)}
             </p>
         </div>

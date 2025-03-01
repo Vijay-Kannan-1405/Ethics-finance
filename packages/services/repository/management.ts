@@ -180,7 +180,7 @@ export const getDashboardStats = (): Promise<IDashboardData> =>
     Request({
         method: 'get',
         url: `/v1/management/dashboard-stats`,
-    }).then(async (res) => res?.data);
+    }).then(async (res) => res?.data || {});
 
 //
 export interface IUserDetail {

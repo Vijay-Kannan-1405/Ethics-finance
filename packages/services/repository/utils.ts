@@ -356,3 +356,54 @@ export const getMinDob = (): string => {
     const minDob = new Date(today.setFullYear(today.getFullYear() - 18));
     return minDob.toISOString().slice(0, 10); // Returns YYYY-MM-DD
 };
+
+export const urlBase64ToUint8Array = (base64String: string) => {
+    const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+    const base64 = (base64String + padding)
+        .replace(/-/g, '+')
+        .replace(/_/g, '/');
+    const rawData = window.atob(base64);
+    const outputArray = new Uint8Array(rawData.length);
+    for (let i = 0; i < rawData.length; ++i) {
+        outputArray[i] = rawData.charCodeAt(i);
+    }
+    return outputArray;
+};
+
+export const getDeviceToken = async () => {
+    try {
+        // Clear existing registrations
+        // const registrations = await navigator.serviceWorker.getRegistrations();
+        // for (const reg of registrations) {
+        //     await reg.unregister();
+        //     console.log('Unregistered old service worker');
+        // }
+
+        const registration = await navigator.serviceWorker.register(
+            '/sw-notification.js'
+        );
+        console.log('Service Worker registered:', registration);
+
+        const permission = await Notification.requestPermission();
+        if (permission !== 'granted') {
+            console.log('Notification permission denied');
+            return null;
+        }
+
+        const applicationServerKey = urlBase64ToUint8Array(
+            import.meta.env.VITE_FCM_SERVER_KEY
+        );
+        const subscription = await registration.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey,
+        });
+
+        const deviceToken = subscription.endpoint;
+        console.log('New Device Token:', deviceToken);
+
+        return deviceToken;
+    } catch (error) {
+        console.error('Error generating device token:', error);
+        return null;
+    }
+};

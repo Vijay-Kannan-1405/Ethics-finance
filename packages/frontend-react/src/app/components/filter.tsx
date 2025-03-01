@@ -118,7 +118,7 @@ export const Filter = ({
     }, [form]);
 
     return (
-        <div className="flex max-sm:flex-col items-center gap-2 w-fit">
+        <div className="flex max-sm:flex-col items-center gap-2 w-full sm:w-fit">
             {Object.entries(data || {})
                 .filter(([_, field]) => !field.ref)
                 .map(([fieldName, field]) => (

@@ -17,7 +17,11 @@ import {
     IAllMessages,
     INotification,
 } from 'services/repository/authentication';
-import { decryptData, encryptMessage } from 'services/repository/utils';
+import {
+    decryptData,
+    encryptMessage,
+    getDeviceToken,
+} from 'services/repository/utils';
 
 //
 export const SocketProvider = ({ children }: { children: ReactNode }) => {
@@ -79,8 +83,12 @@ export const SocketProvider = ({ children }: { children: ReactNode }) => {
 
         if (user?.userId) {
             getNotifications().then(setNotifications);
-            fetchMessages().then(() => {
-                connect(socketURL, user!.userId!);
+            fetchMessages().then(async () => {
+                const token = await getDeviceToken();
+                connect(socketURL, {
+                    userId: user!.userId!,
+                    token: token || '',
+                });
                 timer = setInterval(() => {
                     ping(count);
                     count++;

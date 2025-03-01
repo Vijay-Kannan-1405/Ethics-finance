@@ -5,7 +5,10 @@ type callback = (...args: ILargeRecord) => void;
 
 export let socket: null | Socket = null;
 
-export const connect = (url: string, userId: string) => {
+export const connect = (
+    url: string,
+    payload: { userId: string; token: string }
+) => {
     if (socket && socket.connected) return;
 
     socket = io(url, {
@@ -15,7 +18,7 @@ export const connect = (url: string, userId: string) => {
         reconnectionDelayMax: 5000,
     });
 
-    socket?.emit('join', { userId });
+    socket?.emit('join', payload);
 
     return socket;
 };

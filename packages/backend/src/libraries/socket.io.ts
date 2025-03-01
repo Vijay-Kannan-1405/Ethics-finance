@@ -11,6 +11,7 @@ import {
     addMessageRepo,
     updateConversationReadRepo,
 } from '../../src/repository/user';
+// import { sendPushNotification } from './aws';
 
 //
 import messages from '../utils/messages';
@@ -33,7 +34,7 @@ export const listener = (
     console.info(`client ${client.id} connected`);
 
     // Handle user joining and mapping userId to socket.id
-    client.on('join', (data: { userId: string }) => {
+    client.on('join', (data: { userId: string; token: string }) => {
         io.emit('user_status', { userId: data.userId, status: 'online' });
         if (data.userId) {
             userSocketMap[data.userId] = client.id;
@@ -45,6 +46,13 @@ export const listener = (
                     status: 'online',
                 });
             }
+
+            // if (data.token) {
+            //     sendPushNotification(
+            //         data.token,
+            //         `Welcome to ${process.env.APP_NAME}`
+            //     );
+            // }
         } else {
             console.warn('Join event received without userId');
         }

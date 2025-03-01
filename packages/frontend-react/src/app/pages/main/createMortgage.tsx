@@ -13,6 +13,7 @@ import { generateKey } from 'services/repository/utils';
 import { FlowStepper } from 'src/app/components/flowStepper';
 import { IFormField } from 'src/app/components/form/form.types';
 import { FormBuilder } from 'src/app/components/form/main';
+import SvgIcon from 'src/app/components/svg';
 import { UserContext } from 'src/providers/context';
 
 //
@@ -66,6 +67,7 @@ export default () => {
                     1: {
                         findAddress: {
                             label: 'Find your address',
+                            placeHolder: 'Find your location here',
                             type: 'autocomplete',
                             options: places.map((p) => ({
                                 id: p.place_id,
@@ -83,6 +85,7 @@ export default () => {
                             required: true,
                             requiredLabel: 'Please find your address here',
                             alignClass: 'col-span-2',
+                            layoutClass: '!bg-gray-100',
                         },
                         doorNo: {
                             label: 'Door No',
@@ -91,6 +94,7 @@ export default () => {
                             required: true,
                             value: data?.doorNo || localAddress?.doorNo || '',
                             requiredLabel: 'Please enter door no',
+                            layoutClass: '!bg-gray-100',
                         },
                         street: {
                             label: 'Address line 2',
@@ -99,6 +103,7 @@ export default () => {
                             required: true,
                             value: data?.street || localAddress?.street || '',
                             requiredLabel: 'Please enter street',
+                            layoutClass: '!bg-gray-100',
                         },
                         city: {
                             label: 'City',
@@ -107,6 +112,7 @@ export default () => {
                             required: true,
                             value: data?.city || localAddress?.city || '',
                             requiredLabel: 'Please enter city',
+                            layoutClass: '!bg-gray-100',
                         },
                         state: {
                             label: 'State',
@@ -115,6 +121,7 @@ export default () => {
                             required: true,
                             value: data?.state || localAddress?.state || '',
                             requiredLabel: 'Please enter state',
+                            layoutClass: '!bg-gray-100',
                         },
                         zipCode: {
                             label: 'Zip code',
@@ -123,6 +130,7 @@ export default () => {
                             required: true,
                             value: data?.zipCode || localAddress?.zipCode || '',
                             requiredLabel: 'Please enter zip code',
+                            layoutClass: '!bg-gray-100',
                         },
                         country: {
                             label: 'Country',
@@ -131,6 +139,7 @@ export default () => {
                             required: true,
                             value: data?.country || localAddress?.country || '',
                             requiredLabel: 'Please enter country',
+                            layoutClass: '!bg-gray-100',
                         },
                         ...(['residential', 'investment'].includes(mortgageType)
                             ? {
@@ -159,6 +168,7 @@ export default () => {
                                       required: true,
                                       requiredLabel:
                                           'Please select property type',
+                                      layoutClass: '!bg-gray-100',
                                   },
                                   bedRooms: {
                                       label: 'Number of Bedrooms',
@@ -174,6 +184,7 @@ export default () => {
                                       required: true,
                                       requiredLabel:
                                           'Please select number of bedrooms',
+                                      layoutClass: '!bg-gray-100',
                                   },
                                   propertyValue: {
                                       label: 'Property Value',
@@ -187,6 +198,7 @@ export default () => {
                                               {user?.currency}
                                           </p>
                                       ),
+                                      layoutClass: '!bg-gray-100',
                                   },
                               }
                             : mortgageType === 'commercial'
@@ -208,6 +220,7 @@ export default () => {
                                         required: true,
                                         requiredLabel:
                                             'Please select commercial type',
+                                        layoutClass: '!bg-gray-100',
                                     },
                                     propertyValue: {
                                         label: 'Property Value',
@@ -221,6 +234,7 @@ export default () => {
                                                 {user?.currency}
                                             </p>
                                         ),
+                                        layoutClass: '!bg-gray-100',
                                     },
                                 }
                               : {}),
@@ -233,6 +247,7 @@ export default () => {
                             required: true,
                             requiredLabel: 'Please enter mortgage amount',
                             startIcon: <p className="ml-4">{user?.currency}</p>,
+                            layoutClass: '!bg-gray-100',
                         },
                         interest: {
                             label: 'Interest Rate',
@@ -241,6 +256,7 @@ export default () => {
                             required: true,
                             requiredLabel: 'Please enter interest rate',
                             endIcon: <p className="mr-4">%</p>,
+                            layoutClass: '!bg-gray-100',
                         },
                         provider: {
                             label: 'Mortgage Provider',
@@ -256,6 +272,7 @@ export default () => {
                             value: data?.provider || '',
                             required: true,
                             requiredLabel: 'Please select mortgage provider',
+                            layoutClass: '!bg-gray-100',
                         },
                         years: {
                             label: 'Term (Years)',
@@ -269,6 +286,7 @@ export default () => {
                             value: data?.year || '',
                             required: true,
                             requiredLabel: 'Please enter term',
+                            layoutClass: '!bg-gray-100',
                         },
                         months: {
                             label: 'Months',
@@ -282,6 +300,7 @@ export default () => {
                             value: data?.months || '',
                             required: true,
                             requiredLabel: 'Please select month',
+                            layoutClass: '!bg-gray-100',
                         },
                         renewalDate: {
                             label: 'Product Renewal Date',
@@ -290,6 +309,7 @@ export default () => {
                             required: true,
                             requiredLabel: 'Please select renewal date',
                             min: new Date().toISOString().slice(0, 10),
+                            layoutClass: '!bg-gray-100',
                         },
                     },
                 }) as Record<string, Record<string, IFormField>>
@@ -436,40 +456,47 @@ export default () => {
                     },
                 ]}
             />
-            <div className="w-full flex flex-col gap-2 app-container">
-                <p className="text-xl font-bold">
+            <p className="text-2xl font-bold">
+                {
                     {
-                        {
-                            0: 'Select Mortgage Type',
-                            1: 'Property Details',
-                            2: 'Mortgage Details',
-                            3: 'Review Your Application',
-                        }[step]
-                    }
-                </p>
-                <p className="text-gray-500 text-sm mb-5">
+                        0: 'Select Mortgage Type',
+                        1: 'Property Details',
+                        2: 'Mortgage Details',
+                        3: 'Review Your Application',
+                    }[step]
+                }
+            </p>
+            <p className="text-gray-500 mb-5">
+                {
                     {
-                        {
-                            0: 'Choose the type of mortgage that best suits your needs',
-                            1: 'Enter the details of the property you wish to mortgage',
-                            2: 'Configure your mortgage terms and conditions',
-                            3: 'Please review all details before submitting',
-                        }[step]
-                    }
-                </p>
+                        0: 'Choose the type of mortgage that best suits your needs',
+                        1: 'Enter the details of the property you wish to mortgage',
+                        2: 'Configure your mortgage terms and conditions',
+                        3: 'Please review all details before submitting',
+                    }[step]
+                }
+            </p>
+            <div
+                className={`w-full flex flex-col max-w-screen-xl gap-2 ${step ? 'app-container' : ''}`}
+            >
                 {step === 0 ? (
                     <div className="grid grid-cols-2 gap-5">
                         {mortgageTypes.map((type) => (
                             <div
                                 key={`mortgage-${generateKey()}`}
-                                className={`app-container border-2 flex flex-col md:flex-row items-center gap-3 !p-4 !py-8 hover:bg-blue-50 cursor-pointer ${type.key === mortgageType ? 'border-primary-500' : ''}`}
+                                className={`app-container !rounded-xl border flex flex-col md:flex-row items-center gap-3 !p-4 !py-6 hover:bg-blue-50 cursor-pointer ${type.key === mortgageType ? 'border-primary-500' : ''}`}
                                 onClick={() => setMortgageType(type.key)}
                             >
-                                <div className="bg-gray-200 rounded-full w-12 h-12 flex justify-center items-center">
-                                    <img src={type.icon} className="w-6 h-6" />
+                                <div
+                                    className={`bg-gray-200 rounded-full min-w-12 min-h-12 flex justify-center items-center ${type.key === mortgageType ? 'bg-primary-500 text-white' : 'text-primary-500'}`}
+                                >
+                                    <SvgIcon
+                                        path={type.icon}
+                                        className="w-6 h-6"
+                                    />
                                 </div>
                                 <div className="flex flex-col gap-2">
-                                    <p className="text-lg font-bold">
+                                    <p className="text-lg font-bold text-primary-500">
                                         {type.title}
                                     </p>
                                     <p className="text-sm text-gray-500">
@@ -525,16 +552,16 @@ export default () => {
                     buttonClass="self-end ml-auto app-button-fill"
                     layoutClass="gap-1 grid grid-cols-2"
                     formBottom={
-                        <div className="flex justify-between gap-2 my-3 col-span-2">
+                        <div className="flex justify-end gap-2 my-3 col-span-2">
                             <button
-                                className="app-button"
+                                className="app-button border-current min-w-28"
                                 type="button"
                                 onClick={previous}
                             >
                                 Previous
                             </button>
                             <button
-                                className="app-button-fill ml-auto"
+                                className="app-button-fill min-w-28"
                                 data-testid="SUBMIT"
                                 type="submit"
                             >

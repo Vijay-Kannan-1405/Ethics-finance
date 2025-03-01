@@ -25,6 +25,7 @@ export const Request = async (
     data?: object,
     headers?: Axios.RawAxiosRequestHeaders
 ): Promise<ILargeRecord & { error: boolean }> => {
+    let reTriggered = false;
     const _call = async () => {
         const encryptedData =
             headers?.['Content-Type'] === 'multipart/form-data'
@@ -75,7 +76,8 @@ export const Request = async (
                 };
             });
 
-        if (response.message === 'KEY_EXPIRED') {
+        if (response.message === 'KEY_EXPIRED' && !reTriggered) {
+            reTriggered = true;
             await updatePublicKey();
             return await _call();
         }

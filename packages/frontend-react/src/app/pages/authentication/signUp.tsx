@@ -24,6 +24,7 @@ import { IFormField } from 'src/app/components/form/form.types';
 import { FormBuilder } from 'src/app/components/form/main';
 import { countryCode } from 'services/constants';
 import { getMinDob } from 'services/repository/utils';
+import { Logo } from 'src/app/components/logo';
 
 //
 export default () => {
@@ -130,10 +131,17 @@ export default () => {
                         },
                     },
                     2: {
+                        label: {
+                            type: 'label',
+                            label: `We send a code to ${data.email} and ${countryCode}${data.phoneNumber}`,
+                            alignClass: 'text-center text-gray-500 mx-auto',
+                        },
                         emailOTP: {
-                            label: 'Email verification code',
+                            label: 'Email OTP',
                             placeHolder: 'Enter email OTP',
-                            type: 'number',
+                            type: 'otp',
+                            length: 6,
+                            layoutClass: 'w-fit mx-auto',
                             required: true,
                             value: data?.emailOTP || '',
                             requiredLabel: 'Please enter your email OTP',
@@ -150,8 +158,10 @@ export default () => {
                         },
                         phoneOTP: {
                             label: 'Phone number verification code',
-                            placeHolder: 'Enter phone OTP',
-                            type: 'number',
+                            placeHolder: 'Phone Number OTP',
+                            type: 'otp',
+                            length: 6,
+                            layoutClass: 'w-fit mx-auto',
                             required: true,
                             value: data?.phoneOTP || '',
                             requiredLabel: 'Please enter your phone OTP',
@@ -407,96 +417,107 @@ export default () => {
 
     return (
         <div className="flex flex-col gap-5 items-center justify-center h-screen w-screen">
-            <p className="text-4xl font-bold">Customer Registration</p>
-            <div className="max-w-2xl w-full bg-gray-200 rounded-full h-2.5 dark:bg-gray-700">
-                <div
-                    className="bg-blue-600 h-2.5 rounded-full"
-                    style={{ width: `${step * 20}%` }}
-                ></div>
-            </div>
-            <div className="max-w-2xl w-full flex flex-col gap-2 app-container">
-                <p className="text-2xl font-bold">
-                    {
+            <div className="max-w-lg w-full flex flex-col gap-2 app-container !p-0 overflow-hidden">
+                <div className="flex flex-col gap-2 items-center justify-center p-5 bg-primary-500 text-white">
+                    <Logo />
+                    <p className="text-2xl">
                         {
-                            0: 'Personal Information',
-                            1: 'Contact Details',
-                            2: 'Contact Verification',
-                            3: 'Address',
-                            4: 'Additional Account Setup',
-                        }[step]
-                    }
-                </p>
-                {step === 5 ? (
-                    <div className="flex flex-col gap-2">
-                        <p className="text-xl font-bold">
-                            Review Your Information
-                        </p>
-                        <p>
-                            <b>Name</b> : {`${data.firstName} ${data.lastName}`}
-                        </p>
-                        <p>
-                            <b>Date of birth</b> : {data.dob}
-                        </p>
-                        <p>
-                            <b>Email</b> : {data.email}
-                        </p>
-                        <p>
-                            <b>Phone</b> : {data.phoneNumber}
-                        </p>
-                        <p>
-                            <b>Address</b> :{' '}
-                            {[
-                                data.doorNo,
-                                data.street,
-                                data.city,
-                                data.zipCode,
-                                data.country,
-                            ].join(', ')}
-                        </p>
-                        <p>
-                            <b>Gas Expiry</b> : {data.gasExp || '-'}
-                        </p>
-                        <p>
-                            <b>Building Insurance Expiry</b> :{' '}
-                            {data.buildingInsuranceExp || '-'}
-                        </p>
-                        <p>
-                            <b>E certificate Expiry</b> :{' '}
-                            {data.eCertificateExp || '-'}
-                        </p>
-                        <p>
-                            <b>EPC Expiry</b> : {data.epcExp || '-'}
-                        </p>
-                    </div>
-                ) : (
-                    <></>
-                )}
-                <FormBuilder
-                    form={form}
-                    call={call}
-                    buttonClass="self-end ml-auto app-button-fill"
-                    layoutClass="gap-1"
-                    formBottom={
-                        <div
-                            className={`flex justify-between gap-2 my-3 ${step === 3 ? 'col-span-2' : ''}`}
-                        >
-                            <button
-                                className="app-button"
-                                type="button"
-                                onClick={previous}
-                            >
-                                Previous
-                            </button>
-                            <button
-                                className="app-button-fill ml-auto"
-                                data-testid="SUBMIT"
-                                type="submit"
-                            >
-                                {step === 5 ? 'Complete Registration' : 'Next'}
-                            </button>
+                            {
+                                0: 'Personal Information',
+                                1: 'Contact Details',
+                                2: 'Contact Verification',
+                                3: 'Address',
+                                4: 'Additional Account Setup',
+                                5: 'Review Your Information',
+                            }[step]
+                        }
+                    </p>
+                </div>
+                <div className="flex flex-col gap-2 app-container">
+                    {step === 5 ? (
+                        <div className="flex flex-col gap-2 divide-y-1 divide-dashed bg-gray-50 p-2 px-4 rounded-md">
+                            <p className="text-gray-500 pt-2">
+                                <span className="text-black">Name</span> :{' '}
+                                {`${data.firstName} ${data.lastName}`}
+                            </p>
+                            <p className="text-gray-500 pt-2">
+                                <span className="text-black">
+                                    Date of birth
+                                </span>{' '}
+                                : {data.dob}
+                            </p>
+                            <p className="text-gray-500 pt-2">
+                                <span className="text-black">Email</span> :{' '}
+                                {data.email}
+                            </p>
+                            <p className="text-gray-500 pt-2">
+                                <span className="text-black">Phone</span> :{' '}
+                                {countryCode}
+                                {data.phoneNumber}
+                            </p>
+                            <p className="text-gray-500 pt-2">
+                                <span className="text-black">Address</span> :{' '}
+                                {[
+                                    data.doorNo,
+                                    data.street,
+                                    data.city,
+                                    data.zipCode,
+                                    data.country,
+                                ].join(', ')}
+                            </p>
+                            <p className="text-gray-500 pt-2">
+                                <span className="text-black">Gas Expiry</span> :{' '}
+                                {data.gasExp || '-'}
+                            </p>
+                            <p className="text-gray-500 pt-2">
+                                <span className="text-black">
+                                    Building Insurance Expiry
+                                </span>{' '}
+                                : {data.buildingInsuranceExp || '-'}
+                            </p>
+                            <p className="text-gray-500 pt-2">
+                                <span className="text-black">
+                                    E certificate Expiry
+                                </span>{' '}
+                                : {data.eCertificateExp || '-'}
+                            </p>
+                            <p className="text-gray-500 pt-2">
+                                <span className="text-black">EPC Expiry</span> :{' '}
+                                {data.epcExp || '-'}
+                            </p>
                         </div>
-                    }
-                />
+                    ) : (
+                        <></>
+                    )}
+                    <FormBuilder
+                        form={form}
+                        call={call}
+                        buttonClass="self-end ml-auto app-button-fill"
+                        layoutClass="gap-1"
+                        formBottom={
+                            <div
+                                className={`flex justify-between gap-2 my-3 ${step === 3 ? 'col-span-2' : ''}`}
+                            >
+                                <button
+                                    className="app-button"
+                                    type="button"
+                                    onClick={previous}
+                                >
+                                    Previous
+                                </button>
+                                <button
+                                    className="app-button-fill ml-auto"
+                                    data-testid="SUBMIT"
+                                    type="submit"
+                                >
+                                    {step === 5
+                                        ? 'Complete Registration'
+                                        : 'Next'}
+                                </button>
+                            </div>
+                        }
+                    />
+                </div>
             </div>
         </div>
     );

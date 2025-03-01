@@ -34,3 +34,21 @@ export const fileUpload = multer({
         }
     },
 }).single('file');
+
+// export const fileUpload = multer({
+//     storage: multer.memoryStorage(),
+//     fileFilter: async (req, file, cb) => {
+//         req.headers['content-type'] = 'application/json';
+//         const filetypes = /jpg|jpeg|png|mp4|webm|ogg|pdf/;
+//         const extname = filetypes.test(
+//             path.extname(file.originalname).toLowerCase()
+//         );
+//         const mimetype = filetypes.test(file.mimetype);
+
+//         if (mimetype && extname) {
+//             return cb(null, true);
+//         } else {
+//             cb(new Error('Unsupported file'));
+//         }
+//     },
+// }).single('file');

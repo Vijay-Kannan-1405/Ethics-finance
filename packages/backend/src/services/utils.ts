@@ -12,8 +12,15 @@ import { generateId } from '../../src/utils';
 
 //
 import messages from '../utils/messages';
+import { uploadFileToS3 } from '../../src/libraries/aws';
 
 //
+export const uploadFileService: IService<string> = async (data) => {
+    const result = await uploadFileToS3(data.file);
+
+    return result;
+};
+
 export const getAvailableNotificationService: IService<string> = async (
     data
 ) => {

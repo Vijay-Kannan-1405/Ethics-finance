@@ -7,6 +7,7 @@ import { routes } from 'services/constants/routes';
 import { login } from 'services/repository/authentication';
 import { IFormField } from 'src/app/components/form/form.types';
 import { FormBuilder } from 'src/app/components/form/main';
+import { Logo } from 'src/app/components/logo';
 import { UserContext } from 'src/providers/context';
 
 //
@@ -54,47 +55,57 @@ export default () => {
 
     return (
         <div className="flex flex-col items-center justify-center h-screen w-screen">
-            <div className="max-w-sm w-full flex flex-col gap-3 app-container">
-                <p className="text-4xl font-bold text-center text-primary-500">
-                    Welcome back
-                </p>
-                <p className="text-gray-400 text-center mb-5">
-                    Sign in to your account to continue
-                </p>
-                <FormBuilder
-                    form={form}
-                    call={call}
-                    buttonText="Sign In"
-                    buttonClass="self-end ml-auto app-button-fill"
-                    layoutClass="gap-1"
-                    formBottom={
-                        <>
-                            <a
-                                onClick={() => navigate(routes.forgotPassword)}
-                                className="text-md text-primary-500 hover:text-current cursor-pointer"
-                            >
-                                Forgot password?
-                            </a>
-                            <button
-                                className="app-button-fill ml-auto !w-full my-3"
-                                data-testid="SUBMIT"
-                                type="submit"
-                            >
-                                Sign in
-                            </button>
-                        </>
-                    }
-                />
-                <div className="w-full border-t"></div>
-                <p className="flex flex-row justify-center gap-1 text-sm">
-                    Don't have an account?
-                    <span
-                        onClick={() => navigate(routes.signUp)}
-                        className="text-gray-400 hover:text-current cursor-pointer"
-                    >
-                        Sign up
-                    </span>
-                </p>
+            <div className="max-w-lg w-full  app-container !p-0 overflow-hidden">
+                <div className="flex flex-col gap-2 items-center justify-center p-5 bg-primary-500">
+                    <Logo />
+                    <p className="text-2xl text-logo-500 text-center uppercase">
+                        {import.meta.env.VITE_APP_NAME}
+                    </p>
+                </div>
+                <div className="flex flex-col gap-2 app-container">
+                    <p className="text-2xl font-bold text-center text-primary-500">
+                        Welcome back
+                    </p>
+                    <p className="text-gray-400 text-center mb-3">
+                        Sign in to your account to continue
+                    </p>
+                    <FormBuilder
+                        form={form}
+                        call={call}
+                        buttonText="Sign In"
+                        buttonClass="self-end ml-auto app-button-fill mb-0"
+                        layoutClass="gap-1"
+                        formBottom={
+                            <>
+                                <a
+                                    onClick={() =>
+                                        navigate(routes.forgotPassword)
+                                    }
+                                    className="text-md text-primary-500 hover:text-current cursor-pointer ml-auto"
+                                >
+                                    Forgot password?
+                                </a>
+                                <button
+                                    className="app-button-fill ml-auto !w-full my-3"
+                                    data-testid="SUBMIT"
+                                    type="submit"
+                                >
+                                    Sign In
+                                </button>
+                            </>
+                        }
+                    />
+                    <div className="w-full border-t"></div>
+                    <p className="flex flex-row justify-center gap-1 text-sm">
+                        Don't have an account?
+                        <span
+                            onClick={() => navigate(routes.signUp)}
+                            className="text-gray-400 hover:text-current cursor-pointer"
+                        >
+                            Sign up
+                        </span>
+                    </p>
+                </div>
             </div>
         </div>
     );

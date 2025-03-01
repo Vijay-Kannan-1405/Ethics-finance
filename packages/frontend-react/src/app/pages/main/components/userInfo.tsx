@@ -79,7 +79,7 @@ export const UserInfo = () => {
     return (
         <>
             <p className="text-lg font-bold flex items-center gap-2 border-b pb-4">
-                <SvgIcon path="/icons/svg/app/user.svg" className="w-5 h-5" />{' '}
+                <SvgIcon path="/icons/svg/new/user.svg" className="w-5 h-5" />{' '}
                 Profile
             </p>
             <p className="text-md text-gray-400">

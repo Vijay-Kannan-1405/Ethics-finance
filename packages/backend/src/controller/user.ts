@@ -1,4 +1,4 @@
-import { updateIsReadService } from 'src/services/utils';
+import { updateIsReadService } from '../../src/services/utils';
 import type { IError, IMiddleWare } from '../../src/handler/middleware';
 import {
     addressListService,

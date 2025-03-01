@@ -8,7 +8,7 @@ import {
     uploadFileController,
 } from '../../src/controller/utils';
 import { tokenChecker } from '../../src/handler/tokenVerification';
-import { updateIsReadController } from 'src/controller/user';
+import { updateIsReadController } from '../../src/controller/user';
 
 //
 const router = express.Router();

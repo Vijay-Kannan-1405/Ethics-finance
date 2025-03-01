@@ -361,7 +361,7 @@ export const updateDocumentRepo = async (
         url: string;
     }
 ) => {
-    const query = `INSERT INTO users_document (docId, userId, uploadedBy, docType, url) VALUES (?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE url = VALUES(url), status='pending'`;
+    const query = `INSERT INTO users_document (docId, userId, uploadedBy, docType, url) VALUES (?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE url = VALUES(url), status='pending'`;
 
     const queryResponse = await executeQuery(query, [
         docId,
@@ -369,7 +369,6 @@ export const updateDocumentRepo = async (
         uploadedBy,
         docType,
         url,
-        userId,
     ]);
 
     return queryResponse;

@@ -169,13 +169,16 @@ module.exports = {
             fuchsia: colors.fuchsia,
             pink: colors.pink,
             rose: colors.rose,
+            logo: {
+                500: '#F5B426',
+            },
             primary: {
                 50: '#A3FA8826',
-                100: '#DDFA88B2',
-                200: '#ddfa88',
+                100: '#DDE0E8',
+                200: '#DDE0E8',
                 300: '#267f4c',
                 400: '#316c58',
-                500: '#00482F',
+                500: '#001C6A',
             },
         }),
         columns: {
@@ -1098,7 +1101,7 @@ module.exports = {
                         {},
                 },
                 '.app-button-fill': {
-                    '@apply px-4 py-1.5 rounded-md w-fit h-fit flex items-center border border-primary-400 justify-center bg-primary-400 text-white dark:bg-white dark:text-black hover:shadow-[0_0_8px_3px_#00000020] dark:hover:shadow-[0_0_10px_5px_#ffffff50] transition-all duration-300':
+                    '@apply px-4 py-1.5 rounded-md w-fit h-fit flex items-center border border-primary-500 justify-center bg-primary-500 text-white dark:bg-white dark:text-black hover:shadow-[0_0_8px_3px_#00000020] dark:hover:shadow-[0_0_10px_5px_#ffffff50] transition-all duration-300':
                         {},
                 },
                 '.app-button-gradient': {

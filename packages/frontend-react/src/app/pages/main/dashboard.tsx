@@ -15,6 +15,7 @@ import {
     IDashboardData,
 } from 'services/repository/management';
 import { UserContext } from 'src/providers/context';
+import { Loading } from 'src/app/components/loading';
 
 //
 export default () => {
@@ -28,43 +29,50 @@ export default () => {
                 label: 'Referrals',
                 value: data?.infoCards?.referrals,
                 subTitle: '+2 from last month',
-                color: 'bg-blue-500',
+                color: 'text-emerald-500',
+                icon: '/icons/svg/new/referrals.svg',
             },
             {
                 label: 'Mortgage Enquiries',
                 value: data?.infoCards?.mortgageEnquiries,
                 subTitle: '+5 from last month',
-                color: 'bg-purple-500',
+                color: 'text-yellow-600',
+                icon: '/icons/svg/new/mortgage.svg',
             },
             {
                 label: 'Mortgage Certificates',
                 value: data?.infoCards?.mortgageCertificates,
                 subTitle: '+3 from last month',
-                color: 'bg-green-500',
+                color: 'text-green-600',
+                icon: '/icons/svg/new/certificates.svg',
             },
             {
                 label: 'Applications Submitted',
                 value: data?.infoCards?.applicationsSubmitted,
                 subTitle: '+1 from last month',
-                color: 'bg-orange-500',
+                color: 'text-blue-600',
+                icon: '/icons/svg/new/application.svg',
             },
             {
                 label: 'Offer Issued',
                 value: data?.infoCards?.offerIssued,
                 subTitle: '0 from last month',
-                color: 'bg-red-500',
+                color: 'text-red-600',
+                icon: '/icons/svg/new/offers.svg',
             },
             {
                 label: 'Completed Cases',
                 value: data?.infoCards?.completedCases,
                 subTitle: '0 from last month',
-                color: 'bg-red-500',
+                color: 'text-green-500',
+                icon: '/icons/svg/new/completedCases.svg',
             },
             {
                 label: 'Mortgage Renewals',
                 value: data?.infoCards?.mortgageRenewals,
                 subTitle: '0 from last month',
-                color: 'bg-red-500',
+                color: 'text-purple-600',
+                icon: '/icons/svg/new/mortgage.svg',
             },
         ],
         [data?.infoCards]
@@ -187,7 +195,9 @@ export default () => {
         getDashboardStats().then(setData);
     }, []);
 
-    return (
+    return data === undefined ? (
+        <Loading />
+    ) : (
         <>
             <p className="text-2xl font-bold">Dashboard</p>
             <p className="text-gray-500">
@@ -201,7 +211,8 @@ export default () => {
                             label={info.label}
                             value={info.value}
                             // subTitle={info.subTitle}
-                            // color={info.color}
+                            color={info.color}
+                            icon={info.icon}
                         />
                     ))}
                 </div>

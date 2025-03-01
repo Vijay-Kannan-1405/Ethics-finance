@@ -74,7 +74,7 @@ export const Sidebar = () => {
             {navigation.map((menu) => (
                 <div
                     key={`nav-${generateKey()}`}
-                    className={`flex gap-2 items-center py-3 px-4 rounded-md cursor-pointer text-white truncate ${pathname === menu.path ? 'bg-gradient-to-r from-50% from-primary-300 to-primary-200 text-opacity-100' : 'text-opacity-80'}`}
+                    className={`flex gap-2 items-center py-3 px-4 rounded-md cursor-pointer text-white truncate ${pathname === menu.path ? 'bg-yellow-500 text-opacity-100 !text-current' : 'text-opacity-80'}`}
                     onClick={() => navigate(menu.path)}
                 >
                     <SvgIcon path={menu.icon} className="w-5 h-5" />

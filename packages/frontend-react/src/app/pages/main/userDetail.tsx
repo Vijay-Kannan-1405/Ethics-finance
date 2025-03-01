@@ -35,7 +35,7 @@ import { UserContext } from 'src/providers/context';
 const filterForm = {
     filter: {
         type: 'text',
-        className: 'max-w-[250px]',
+        className: 'max-w-[350px]',
         size: 'p-2 px-3',
         placeHolder: 'Search...',
         startIcon: (
@@ -353,7 +353,7 @@ export default () => {
             header: '',
             cell: (params) => (
                 <button
-                    className="app-button !rounded-full !text-xs !py-1.5"
+                    className="app-button-fill !rounded-full !text-sm !py-1.5"
                     onClick={() =>
                         navigate(routes.userDetail, {
                             state: {
@@ -419,7 +419,7 @@ export default () => {
                         placeHolder: 'Select role',
                         type: 'select',
                         options: [
-                            { id: 'admin', label: 'Admin' },
+                            // { id: 'admin', label: 'Admin' },
                             {
                                 id: 'introducer',
                                 label: 'Introducer',
@@ -721,7 +721,7 @@ export default () => {
         <div className="flex flex-col gap-6">
             <div className="flex max-sm:flex-col md:items-center justify-between gap-2">
                 <div className="flex flex-col gap-2">
-                    <p className="text-2xl font-bold text-primary-500">
+                    <p className="text-2xl font-bold">
                         {detail?.name}{' '}
                         {/* <span className="text-sm text-gray-500 capitalize">
                             ({detail?.role})
@@ -733,7 +733,7 @@ export default () => {
                 </div>
                 <div className="flex gap-2 self-end">
                     <button
-                        className="app-button flex items-center gap-2"
+                        className="app-button-fill flex items-center gap-2 !bg-black"
                         onClick={() =>
                             navigate(routes.messages, {
                                 state: {
@@ -743,7 +743,7 @@ export default () => {
                         }
                     >
                         <SvgIcon
-                            path="/icons/svg/app/chat.svg"
+                            path="/icons/svg/app/message.svg"
                             className="w-4 h-4 -ml-1"
                         />
                         Chat
@@ -751,123 +751,141 @@ export default () => {
                 </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div className="app-container flex flex-col gap-3 !p-4 !text-sm">
-                    <div className="flex gap-2 justify-between">
-                        <p className="font-bold mb-2 text-base">
+                <div className="app-container flex flex-col gap-3 !p-0 !text-sm overflow-hidden">
+                    <div className="bg-primary-100 px-4 py-3 flex justify-between items-center">
+                        <p className="font-bold text-base text-primary-500">
                             Personal Information
                         </p>
                         {user?.role !== 'introducer' && (
                             <button
-                                className="p-2 text-primary-500 font-bold"
+                                className="p-2 text-primary-500 flex gap-1 items-center"
                                 onClick={() => handleEditOpen('userInfo')}
                             >
+                                <SvgIcon
+                                    path="/icons/svg/new/edit.svg"
+                                    className="w-4 h-4"
+                                />
                                 Edit
                             </button>
                         )}
                     </div>
-                    {[
-                        {
-                            title: 'Created At',
-                            value: detail?.createdAt
-                                ? new Date(detail.createdAt)
-                                      .toLocaleDateString()
-                                      .split('/')
-                                      .reverse()
-                                      .join('-')
-                                : '-',
-                        },
-                        {
-                            title: 'Status',
-                            value: (
-                                <span className="font-bold text-white text-xs bg-black p-1 px-2 rounded-md capitalize">
-                                    {detail?.progress}
-                                </span>
-                            ),
-                        },
-                        {
-                            icon: (
-                                <SvgIcon
-                                    path="/icons/svg/app/calendar.svg"
-                                    className="w-4 h-4 text-gray-500"
-                                />
-                            ),
-                            title: 'Date of Birth',
-                            value: detail?.dob,
-                        },
-                        {
-                            icon: (
-                                <SvgIcon
-                                    path="/icons/svg/app/call.svg"
-                                    className="w-4 h-4 text-gray-500"
-                                />
-                            ),
-                            title: 'Phone',
-                            value: detail?.phoneNumber,
-                        },
-                        {
-                            icon: (
-                                <SvgIcon
-                                    path="/icons/svg/app/mail.svg"
-                                    className="w-4 h-4 text-gray-500"
-                                />
-                            ),
-                            title: 'Email',
-                            value: detail?.email,
-                        },
-                    ].map((d) => (
+                    <div className="p-4 flex flex-col gap-5">
+                        {[
+                            {
+                                title: 'Created At',
+                                value: detail?.createdAt
+                                    ? new Date(detail.createdAt)
+                                          .toLocaleDateString()
+                                          .split('/')
+                                          .reverse()
+                                          .join('-')
+                                    : '-',
+                            },
+                            {
+                                title: 'Status',
+                                value: (
+                                    <span className="font-bold text-white text-xs bg-black p-1 px-2 rounded-md capitalize">
+                                        {detail?.progress}
+                                    </span>
+                                ),
+                            },
+                            {
+                                icon: (
+                                    <SvgIcon
+                                        path="/icons/svg/app/calendar.svg"
+                                        className="w-4 h-4 text-gray-500"
+                                    />
+                                ),
+                                title: 'Date of Birth',
+                                value: detail?.dob,
+                            },
+                            {
+                                icon: (
+                                    <SvgIcon
+                                        path="/icons/svg/app/call.svg"
+                                        className="w-4 h-4 text-gray-500"
+                                    />
+                                ),
+                                title: 'Phone',
+                                value: detail?.phoneNumber,
+                            },
+                            {
+                                icon: (
+                                    <SvgIcon
+                                        path="/icons/svg/app/mail.svg"
+                                        className="w-4 h-4 text-gray-500"
+                                    />
+                                ),
+                                title: 'Email',
+                                value: detail?.email,
+                            },
+                        ].map((d) => (
+                            <div className="flex gap-2 items-center justify-between">
+                                <p className="text-gray-500">{d.title}</p>
+                                <p className="text-right max-w-sm">
+                                    {d.value || 'None'}
+                                </p>
+                            </div>
+                        ))}
                         <div className="flex gap-2 items-center justify-between">
-                            <p className="text-gray-500">{d.title}</p>
-                            <p className="text-right max-w-sm">
-                                {d.value || 'None'}
-                            </p>
-                        </div>
-                    ))}
-                    <div className="flex gap-2 items-center justify-between">
-                        <p className="text-gray-500">Address</p>
-                        <div className="flex gap-2">
-                            <p className="text-right max-w-sm">
-                                {[
-                                    detail?.doorNo,
-                                    detail?.street,
-                                    detail?.city,
-                                    detail?.state,
-                                    detail?.country,
-                                    detail?.zipCode,
-                                ].join(', ')}
-                            </p>
-                            {user?.role !== 'introducer' && (
-                                <button
-                                    className="p-2 text-primary-500 font-bold"
-                                    onClick={() => handleEditOpen('address')}
-                                >
-                                    Edit
-                                </button>
-                            )}
+                            <p className="text-gray-500">Address</p>
+                            <div className="flex gap-2">
+                                <p className="text-right max-w-sm">
+                                    {[
+                                        detail?.doorNo,
+                                        detail?.street,
+                                        detail?.city,
+                                        detail?.state,
+                                        detail?.country,
+                                        detail?.zipCode,
+                                    ].join(', ')}
+                                </p>
+                                {user?.role !== 'introducer' && (
+                                    <button
+                                        className="p-2 text-primary-500 flex gap-1 items-center"
+                                        onClick={() =>
+                                            handleEditOpen('address')
+                                        }
+                                    >
+                                        <SvgIcon
+                                            path="/icons/svg/new/edit.svg"
+                                            className="w-4 h-4"
+                                        />
+                                        Edit
+                                    </button>
+                                )}
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div className="app-container flex flex-col gap-3 !p-4 !text-sm">
-                    <div className="flex gap-2 justify-between">
-                        <p className="font-bold mb-2 text-base">
+                <div className="app-container flex flex-col gap-3 !p-0 !text-sm overflow-hidden">
+                    <div className="bg-primary-100 px-4 py-3 flex justify-between items-center">
+                        <p className="font-bold mb-2 text-base text-primary-500">
                             Additional Details
                         </p>
                         {user?.role !== 'introducer' && (
                             <button
-                                className="p-2 text-primary-500 font-bold"
+                                className="p-2 text-primary-500 flex gap-1 items-center"
                                 onClick={() => handleEditOpen('service')}
                             >
+                                <SvgIcon
+                                    path="/icons/svg/new/edit.svg"
+                                    className="w-4 h-4"
+                                />
                                 Edit
                             </button>
                         )}
                     </div>
-                    {detail?.services?.map((service) => (
-                        <div className="flex gap-2 items-center justify-between">
-                            <p className="text-gray-500">{`${service?.serviceName} service ${service.isActive ? 'expired' : 'will expiry'} at`}</p>
-                            <p className="text-right max-w-sm">
-                                {service.expiryAt}
-                            </p>
-                        </div>
-                    ))}
+                    <div className="p-4 flex flex-col gap-5">
+                        {detail?.services?.map((service) => (
+                            <div className="flex gap-2 items-center justify-between">
+                                <p className="text-gray-500">{`${service?.serviceName} service ${service.isActive ? 'expired' : 'will expiry'} at`}</p>
+                                <p className="text-right max-w-sm">
+                                    {service.expiryAt}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </div>
             {user?.role !== 'introducer' &&

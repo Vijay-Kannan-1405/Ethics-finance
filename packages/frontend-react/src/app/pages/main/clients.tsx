@@ -215,7 +215,7 @@ export default () => {
                 header: '',
                 cell: (params) => (
                     <button
-                        className="app-button !rounded-full !text-xs !py-1.5"
+                        className="app-button-fill !rounded-full !text-sm !py-1.5"
                         onClick={() => {
                             navigate(routes.userDetail, {
                                 state: {
@@ -237,7 +237,7 @@ export default () => {
             ({
                 filter: {
                     type: 'text',
-                    className: 'max-w-[250px]',
+                    className: 'max-w-[350px]',
                     size: 'p-2 px-3',
                     placeHolder: 'Search...',
                     startIcon: (
@@ -250,11 +250,12 @@ export default () => {
                 },
                 progress: {
                     type: 'select',
-                    className: 'max-w-[250px]',
+                    className: 'sm:max-w-[250px]',
                     size: 'p-2 px-3',
                     placeHolder: 'Status',
+                    value: '',
                     options: [
-                        { id: '', label: 'All' },
+                        { id: '', label: 'All status' },
                         {
                             id: 'unActivated',
                             label: 'Unactivated',
@@ -290,24 +291,37 @@ export default () => {
         [tab]
     );
 
-    const handleConfirmation = (type = '') => setConfirmation(type);
+    const handleConfirmation = (type = '') => {
+        setConfirmation(type);
+        if (!type) {
+            setCaseWorkerID('');
+            setRole('');
+            setProgress('');
+        }
+    };
 
-    const handleUpdate = async (type: 'assignee' | 'role' | 'progress') => {
+    const handleUpdate = async (
+        type: 'assignee' | 'role' | 'progress',
+        value: string
+    ) => {
         if (
-            (!caseWorkerID && type === 'assignee') ||
-            (!role && type === 'role') ||
-            (!progress && type === 'progress')
-        )
+            (!value && type === 'assignee') ||
+            (!value && type === 'role') ||
+            (!value && type === 'progress')
+        ) {
             window.showToast({
                 type: 'error',
                 message: `Please select ${{ assignee: 'case worker to assign', role: 'role to change', progress: 'status to update' }[type]}`,
             });
-        else if (!selectedIDs.length)
+        } else if (!selectedIDs.length) {
             window.showToast({
                 type: 'error',
                 message: 'Please select users',
             });
-        else setConfirmation(type);
+            setCaseWorkerID('');
+            setRole('');
+            setProgress('');
+        } else setConfirmation(type);
     };
 
     const confirmCall = async () => {
@@ -334,6 +348,9 @@ export default () => {
             getUsersList(``).then(setData);
         }
         selectIDs([]);
+        setCaseWorkerID('');
+        setRole('');
+        setProgress('');
         handleConfirmation();
     };
 
@@ -344,157 +361,14 @@ export default () => {
     return (
         <>
             <div className="flex gap-2 w-full flex-col md:flex-row items-center">
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-2 self-start">
                     <p className="text-2xl font-bold">Clients</p>
                     <p className="text-gray-500 my-2">
                         Manage and view all mortgage client details
                     </p>
                 </div>
-                {user?.role === 'admin' ? (
-                    <div className="flex gap-2 mb-4 max-sm:flex-col items-center ml-auto">
-                        <TextField
-                            name="caseWorker"
-                            type="autocomplete"
-                            placeHolder="Select caseworker"
-                            options={caseWorkers.map((c) => ({
-                                id: c.userId,
-                                label: c.name,
-                            }))}
-                            onChange={(field) => {
-                                setCaseWorkerID(field.value);
-                            }}
-                            value={caseWorkerID}
-                            size="p-2"
-                            layoutClass="max-w-40"
-                            className="!w-fit ml-auto"
-                            noError={true}
-                        />
-                        <button
-                            className="app-button-fill gap-2"
-                            onClick={() => handleUpdate('assignee')}
-                        >
-                            <SvgIcon
-                                path="/icons/svg/app/user.svg"
-                                className="w-4 h-4"
-                            />
-                            Assign Caseworker
-                        </button>
-                        <TextField
-                            name="role"
-                            type="select"
-                            placeHolder="Select role"
-                            options={[
-                                { id: 'admin', label: 'Admin' },
-                                {
-                                    id: 'introducer',
-                                    label: 'Introducer',
-                                },
-                                {
-                                    id: 'caseWorker',
-                                    label: 'Case Worker',
-                                },
-                                // {
-                                //     id: 'user',
-                                //     label: 'Client',
-                                // },
-                            ]}
-                            onChange={(field) => {
-                                setRole(field.value);
-                            }}
-                            value={role}
-                            size="p-2"
-                            layoutClass="max-w-40"
-                            className="!w-fit"
-                            noError={true}
-                        />
-                        <button
-                            className="app-button-fill gap-2"
-                            onClick={() => handleUpdate('role')}
-                        >
-                            Change Role
-                        </button>
-                        <TextField
-                            name="status"
-                            type="select"
-                            placeHolder="Select status"
-                            options={[
-                                // { id: 'admin', label: 'Admin' },
-                                {
-                                    id: 'unActivated',
-                                    label: 'Unactivated',
-                                },
-                                {
-                                    id: 'mortgageEnquiry',
-                                    label: 'Mortgage Enquiry',
-                                },
-                                {
-                                    id: 'mortgageCertificateSent',
-                                    label: 'Mortgage Certificate Sent',
-                                },
-                                {
-                                    id: 'applicationSubmitted',
-                                    label: 'Application Submitted',
-                                },
-                                {
-                                    id: 'valuation&Survey',
-                                    label: 'Valuation & Survey',
-                                },
-                                {
-                                    id: 'offerIssued',
-                                    label: 'Offer Issued',
-                                },
-                                {
-                                    id: 'exchangeContracts',
-                                    label: 'Exchange Contracts',
-                                },
-                            ]}
-                            onChange={(field) => {
-                                setProgress(field.value);
-                            }}
-                            value={progress}
-                            size="p-2"
-                            layoutClass="max-w-40"
-                            className="!w-fit"
-                            noError={true}
-                        />
-                        <button
-                            className="app-button-fill gap-2"
-                            onClick={() => handleUpdate('progress')}
-                        >
-                            Change Status
-                        </button>
-                    </div>
-                ) : (
-                    <></>
-                )}
-            </div>
-            <div className="flex gap-2 border-b border-gray-400 mb-5">
-                {tabs.map((_tab) => (
-                    <p
-                        key={`tab-${generateKey()}`}
-                        className={`cursor-pointer px-6 py-3 border-b-[3px] ${_tab.key === tab ? 'border-primary-400 text-primary-400' : 'border-transparent'}`}
-                        onClick={() => {
-                            setTab(_tab.key);
-                        }}
-                    >
-                        {_tab.label}
-                    </p>
-                ))}
-            </div>
-            <div className="flex gap-2 mb-4 max-sm:flex-col items-center">
-                <Filter
-                    form={filterForm}
-                    call={(filter) =>
-                        getUsersList(
-                            tab !== 'all'
-                                ? `status=${tab}&${filter}`
-                                : `${filter}`
-                        )
-                    }
-                    setData={setData}
-                />
                 <button
-                    className="app-button-fill gap-2"
+                    className="app-button-fill gap-2 ml-auto"
                     onClick={() => navigate(routes.signUp)}
                 >
                     <SvgIcon
@@ -504,6 +378,151 @@ export default () => {
                     Add New Client
                 </button>
             </div>
+            {user?.role === 'admin' ? (
+                <div className="flex gap-2 mb-4 max-sm:flex-col items-center">
+                    <TextField
+                        name="caseWorker"
+                        type="autocomplete"
+                        label="Assign Caseworker"
+                        placeHolder="Select Caseworker"
+                        options={caseWorkers.map((c) => ({
+                            id: c.userId,
+                            label: c.name,
+                        }))}
+                        onChange={(field) => {
+                            setCaseWorkerID(field.value);
+                            handleUpdate('assignee', field.value);
+                        }}
+                        value={caseWorkerID}
+                        size="p-2"
+                        layoutClass="sm:max-w-52"
+                        className="sm:!w-fit"
+                        noError={true}
+                    />
+                    {/* <button
+                        className="app-button-fill gap-2"
+                        onClick={() => handleUpdate('assignee')}
+                    >
+                        <SvgIcon
+                            path="/icons/svg/app/user.svg"
+                            className="w-4 h-4"
+                        />
+                        Assign Caseworker
+                    </button> */}
+                    <TextField
+                        name="role"
+                        type="select"
+                        label="Change Role"
+                        placeHolder="Select Role"
+                        options={[
+                            // { id: 'admin', label: 'Admin' },
+                            {
+                                id: 'introducer',
+                                label: 'Introducer',
+                            },
+                            {
+                                id: 'caseWorker',
+                                label: 'Case Worker',
+                            },
+                            // {
+                            //     id: 'user',
+                            //     label: 'Client',
+                            // },
+                        ]}
+                        onChange={(field) => {
+                            setRole(field.value);
+                            handleUpdate('role', field.value);
+                        }}
+                        value={role}
+                        size="p-2"
+                        layoutClass="sm:max-w-52"
+                        className="sm:!w-fit"
+                        noError={true}
+                    />
+                    {/* <button
+                        className="app-button-fill gap-2"
+                        onClick={() => handleUpdate('role')}
+                    >
+                        Change Role
+                    </button> */}
+                    <TextField
+                        name="status"
+                        type="select"
+                        label="Change Status"
+                        placeHolder="Select Status"
+                        options={[
+                            // { id: 'admin', label: 'Admin' },
+                            {
+                                id: 'unActivated',
+                                label: 'Unactivated',
+                            },
+                            {
+                                id: 'mortgageEnquiry',
+                                label: 'Mortgage Enquiry',
+                            },
+                            {
+                                id: 'mortgageCertificateSent',
+                                label: 'Mortgage Certificate Sent',
+                            },
+                            {
+                                id: 'applicationSubmitted',
+                                label: 'Application Submitted',
+                            },
+                            {
+                                id: 'valuation&Survey',
+                                label: 'Valuation & Survey',
+                            },
+                            {
+                                id: 'offerIssued',
+                                label: 'Offer Issued',
+                            },
+                            {
+                                id: 'exchangeContracts',
+                                label: 'Exchange Contracts',
+                            },
+                        ]}
+                        onChange={(field) => {
+                            setProgress(field.value);
+                            handleUpdate('progress', field.value);
+                        }}
+                        value={progress}
+                        size="p-2"
+                        layoutClass="sm:max-w-52"
+                        className="sm:!w-fit"
+                        noError={true}
+                    />
+                    {/* <button
+                        className="app-button-fill gap-2"
+                        onClick={() => handleUpdate('progress')}
+                    >
+                        Change Status
+                    </button> */}
+                </div>
+            ) : (
+                <></>
+            )}
+            <div className="flex gap-2 border-b border-gray-400 mb-5">
+                {tabs.map((_tab) => (
+                    <p
+                        key={`tab-${generateKey()}`}
+                        className={`cursor-pointer px-3 py-2 sm:px-6 sm:py-3 border-b-[3px] ${_tab.key === tab ? 'border-primary-500 text-primary-500' : 'border-transparent'}`}
+                        onClick={() => {
+                            setTab(_tab.key);
+                        }}
+                    >
+                        {_tab.label}
+                    </p>
+                ))}
+            </div>
+            <Filter
+                form={filterForm}
+                call={(filter) =>
+                    getUsersList(
+                        tab !== 'all' ? `status=${tab}&${filter}` : `${filter}`
+                    )
+                }
+                setData={setData}
+            />
             <Table columns={columns} data={data} />
             <DialogView open={!!confirmation} close={handleConfirmation}>
                 <div className="flex flex-col gap-2 p-5 max-w-sm w-[400px] items-center">

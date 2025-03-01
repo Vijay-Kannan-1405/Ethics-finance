@@ -37,7 +37,7 @@ import {
     generatePassword,
 } from '../../src/utils';
 import { sendMail } from '../../src/utils/mail';
-// import { sendOTP } from '../../src/libraries/otp';
+// import { sendOTP } from '../../src/libraries/aws';
 
 //
 import messages from '../utils/messages';
@@ -168,7 +168,7 @@ export const createUserService: IService<string> = async (data) => {
         senderId: data.userId || userId,
         receiverId: JSON.stringify(receivers),
         type: 'newClient',
-        message: `${data.name} joined`,
+        message: `${data.firstName} ${data.lastName} joined`,
         relatedId: userId,
     });
 

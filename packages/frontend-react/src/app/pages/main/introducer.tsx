@@ -14,7 +14,7 @@ import { ITable, Table } from 'src/app/components/table';
 const filterForm = {
     filter: {
         type: 'text',
-        className: 'max-w-[250px]',
+        className: 'max-w-[350px]',
         size: 'p-2 px-3',
         placeHolder: 'Search...',
         startIcon: (
@@ -27,7 +27,7 @@ const filterForm = {
     },
     status: {
         type: 'select',
-        className: 'max-w-[250px]',
+        className: 'sm:max-w-[250px]',
         size: 'p-2 px-3',
         placeHolder: 'Status',
         options: [
@@ -84,7 +84,7 @@ export default () => {
             header: '',
             cell: (params) => (
                 <button
-                    className="app-button !rounded-full !text-xs !py-1.5"
+                    className="app-button-fill !rounded-full !text-sm !py-1.5"
                     onClick={() =>
                         navigate(routes.userDetail, {
                             state: {
@@ -101,18 +101,15 @@ export default () => {
 
     return (
         <>
-            <p className="text-2xl font-bold">Introducers</p>
-            <p className="text-gray-500 my-2">
-                Manage and view all introducers
-            </p>
-            <div className="flex gap-2 mb-4 max-sm:flex-col items-center">
-                <Filter
-                    form={filterForm}
-                    call={(filter) => getUsersList(`role=introducer&${filter}`)}
-                    setData={setData}
-                />
+            <div className="flex gap-2 w-full flex-col md:flex-row items-center">
+                <div className="flex flex-col gap-2 self-start">
+                    <p className="text-2xl font-bold">Introducers</p>
+                    <p className="text-gray-500 my-2">
+                        Manage and view all introducers
+                    </p>
+                </div>
                 <button
-                    className="app-button-fill gap-2"
+                    className="app-button-fill gap-2 ml-auto"
                     onClick={() => navigate(routes.signUp)}
                 >
                     <SvgIcon
@@ -122,6 +119,11 @@ export default () => {
                     Add Introducer
                 </button>
             </div>
+            <Filter
+                form={filterForm}
+                call={(filter) => getUsersList(`role=introducer&${filter}`)}
+                setData={setData}
+            />
             <Table columns={columns} data={data} />
         </>
     );

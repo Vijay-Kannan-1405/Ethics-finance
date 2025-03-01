@@ -1,15 +1,15 @@
 import { useContext, useState, useMemo } from 'react';
 
 //
-import { SocketContext, UserContext } from 'src/providers/context';
+import { SocketContext } from 'src/providers/context';
 import { TextField } from 'src/app/components/form/textField';
 import SvgIcon from 'src/app/components/svg';
-import { updateIsRead } from 'services/libraries/socket';
+// import { updateIsRead } from 'services/libraries/socket';
 import { generateKey, getFriendlyTimestamp } from 'services/repository/utils';
 
 export default () => {
     const [filter, setFilter] = useState('');
-    const loggedUser = useContext(UserContext);
+    // const loggedUser = useContext(UserContext);
     // const notifications = {};
     const { notifications } = useContext(SocketContext); // Assuming notifications are provided here
 
@@ -38,7 +38,7 @@ export default () => {
             <div className="flex gap-3 items-center p-3 bg-gray-50 border-b">
                 <p className="font-bold text-lg">Notifications</p>
                 {/* {unreadCount > 0 && (
-                    <span className="min-w-6 min-h-6 rounded-full bg-primary-300 flex items-center justify-center text-white text-sm font-bold">
+                    <span className="min-w-6 min-h-6 rounded-full bg-primary-500 flex items-center justify-center text-white text-sm font-bold">
                         {unreadCount}
                     </span>
                 )} */}
