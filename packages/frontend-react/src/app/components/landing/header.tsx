@@ -153,9 +153,9 @@ const Header = () => {
     };
 
     return (
-        <header className="h-[100px] w-full flex items-center justify-between px-6 md:px-20 sticky top-0 bg-[#001C6A] z-50 shadow-md">
+        <header className="h-[100px] w-full flex items-center justify-between px-6 md:px-10 xl:px-20 sticky top-0 bg-[#001C6A] z-50 shadow-md">
             {/* Logo */}
-            <img src="images/ethicslogo.svg" alt="logo" className="w-36" />
+            <img src="images/ethicslogo.svg" alt="logo" className="w-32" />
 
             {/* Navigation */}
             <nav className="hidden lg:flex items-center gap-10 ">
@@ -261,17 +261,12 @@ const Header = () => {
                                             <a
                                                 key={item.path}
                                                 href={item.path}
-                                                className="flex items-center  justify-between text-white  space-x-2 hover:text-[#F0B72C] px-2 py-2 font-normal hover:bg-gray-200  w-full"
+                                                className="flex  text-white  space-x-2 hover:text-[#F0B72C] px-2 py-2 font-normal hover:bg-gray-200  w-full"
                                                 onClick={() =>
                                                     setIsMenuOpen(false)
                                                 }
                                             >
-                                                <span>{item.name}</span>{' '}
-                                                {/* <img
-                                                    src={item.image}
-                                                    alt={item.image}
-                                                    className="pe-20"
-                                                /> */}
+                                                {item.name}
                                             </a>
                                         ))}
                                     </div>
@@ -281,7 +276,7 @@ const Header = () => {
                     </nav>
 
                     <div className="flex flex-col items-start gap-4 py-4 ps-5">
-                        <div id="google_translate_element"></div>
+                        {/* <div id="google_translate_element"></div> */}
                         <button className="app-button w-3/4 !text-[#F0B72C] !border-[#F0B72C]">
                             Login
                         </button>

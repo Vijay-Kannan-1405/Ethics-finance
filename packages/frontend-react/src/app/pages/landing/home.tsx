@@ -1,12 +1,11 @@
-import { AnimatePresence, motion, spring } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
-import { FaChevronLeft, FaChevronRight } from 'react-icons/fa6';
-import { useNavigate } from 'react-router-dom';
+import { TiMediaPlay, TiMediaPlayReverse } from 'react-icons/ti';
+import HomeHero from 'src/app/components/homeHero';
+import ParallexContent from 'src/app/components/parallexContent';
 import TestimonialsCarousel from 'src/app/components/testimonals';
 
 const Home = () => {
-    const navigate = useNavigate();
-
     type Category = 'Residential' | 'Commercial' | 'Protection';
     const categories = ['Residential', 'Commercial', 'Protection'];
     const [direction, setDirection] = useState<'left' | 'right'>('right');
@@ -129,15 +128,6 @@ const Home = () => {
         ],
     };
 
-    const textVariants = {
-        hidden: { opacity: 0, x: -2000 },
-        visible: (i: any) => ({
-            opacity: 1,
-            x: 0,
-            transition: { delay: i * 0.4, duration: 0.6, ease: 'easeOut' },
-        }),
-    };
-
     const [startIndex, setStartIndex] = useState(0);
     const [visibleItems, setVisibleItems] = useState(1);
 
@@ -216,46 +206,7 @@ const Home = () => {
             className="w-full overflow-hidden"
         >
             {/* Hero Section */}
-            <motion.div
-                className="h-auto lg:h-[100vh] w-full bg-no-repeat bg-cover"
-                style={{ backgroundImage: `url('images/homepageimage.svg')` }}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 1 }}
-            >
-                <div className="px-5 py-12 lg:px-20 lg:pt-20 z-10">
-                    <div className="flex flex-col gap-6 md:gap-12 w-full md:w-1/2">
-                        <motion.p
-                            className="text-4xl md:text-[72px]/[82px] font-normal text-white"
-                            variants={textVariants}
-                            initial="hidden"
-                            animate="visible"
-                        >
-                            Master Your Finances with Smart Strategies
-                        </motion.p>
-
-                        <motion.p
-                            className="text-sm md:text-lg font-normal text-white w-full "
-                            variants={textVariants}
-                            initial="hidden"
-                            animate="visible"
-                        >
-                            Take control of your financial future with smart
-                            money management strategies. From budgeting to
-                            investing, learning how to optimize your finances
-                            can help you achieve long-term stability and wealth.
-                        </motion.p>
-
-                        <motion.button
-                            className="app-secondary-button-fill !bg-[#F0B72C] h-12 w-fit"
-                            onClick={() => navigate('/contact')}
-                        >
-                            Discover More
-                        </motion.button>
-                    </div>
-                </div>
-            </motion.div>
-
+            <HomeHero />
             {/* Content Section */}
             <motion.div
                 className="p-6 md:px-10 lg:p-16"
@@ -291,7 +242,7 @@ const Home = () => {
                             </div>
                             <div className="flex flex-col gap-4 text-[#4B5563]">
                                 <motion.p
-                                    className="font-medium text-sm md:text-base animated-text"
+                                    className="font-medium text-sm md:text-lg animated-text"
                                     initial={{ opacity: 0 }}
                                     whileInView={{ opacity: 1 }}
                                     transition={{ duration: 1 }}
@@ -301,7 +252,7 @@ const Home = () => {
                                     services to its clients.
                                 </motion.p>
                                 <motion.p
-                                    className="font-medium text-sm md:text-base animated-text"
+                                    className="font-medium text-sm md:text-lg animated-text"
                                     initial={{ opacity: 0 }}
                                     whileInView={{
                                         opacity: 1,
@@ -313,7 +264,7 @@ const Home = () => {
                                     various financial services.
                                 </motion.p>
                                 <motion.p
-                                    className="font-medium text-sm md:text-base animated-text"
+                                    className="font-medium text-sm md:text-lg animated-text"
                                     initial={{ opacity: 0 }}
                                     whileInView={{
                                         opacity: 1,
@@ -334,8 +285,12 @@ const Home = () => {
                             src="https://img.freepik.com/premium-photo/business-people-laptop-celebration-winning-promotion-bonus-teamwork-office-group-excited-happy-employees-team-victory-achievement-meeting-success-by-computer_590464-162151.jpg"
                             alt="Images for Home"
                             className="rounded-xl"
-                            // whileHover={{ scale: 1.05 }}
-                            // transition={{ type: "spring", stiffness: 100, damping: 10 }}
+                            whileHover={{ scale: 1.02 }}
+                            transition={{
+                                type: 'spring',
+                                stiffness: 100,
+                                damping: 10,
+                            }}
                         />
                     </div>
                 </div>
@@ -362,7 +317,6 @@ const Home = () => {
                         <motion.div
                             key={index}
                             className="p-5 bg-[#001C6A] rounded-md space-y-2"
-                            // whileHover={{ scale: 1.02 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             initial={{ opacity: 0, y: 50 }}
                             transition={{
@@ -373,7 +327,13 @@ const Home = () => {
                             }}
                             viewport={{ once: true, amount: 0.2 }}
                         >
-                            <img
+                            <motion.img
+                                whileHover={{ scale: 1.08 }}
+                                transition={{
+                                    type: 'spring',
+                                    stiffness: 100,
+                                    damping: 10,
+                                }}
                                 src={item.img}
                                 alt="icon"
                                 className="size-16"
@@ -409,119 +369,12 @@ const Home = () => {
                         count on
                     </motion.p>
                 </div>
-
-                <div className="relative">
-                    {/* Background Section */}
-                    <motion.div
-                        className="h-[100vh] w-full bg-no-repeat bg-cover bg-center flex bg-fixed"
-                        style={{
-                            backgroundImage: `url('images/layout_two.svg')`,
-                        }}
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 1.2, ease: 'easeOut' }}
-                        viewport={{ once: true }}
-                    >
-                        <div className="container m-auto px-4 z-10">
-                            <div className="flex flex-col items-center lg:flex-row lg:items-start">
-                                {/* Left Section */}
-                                <motion.div
-                                    className="text-white w-full lg:w-[60%] text-center lg:text-left mb-6 lg:mb-0 px-4"
-                                    initial={{ opacity: 0, x: -100 }}
-                                    whileInView={{ opacity: 1, x: 0 }}
-                                    transition={{
-                                        type: 'spring',
-                                        stiffness: 80,
-                                        damping: 10,
-                                    }}
-                                    viewport={{ once: true }}
-                                >
-                                    <h1 className="text-3xl sm:text-4xl md:text-[48px]/[60px] font-medium mb-4">
-                                        Mission is to provide <br /> the best
-                                        service & <br />
-                                        much more
-                                    </h1>
-                                    <div className="flex items-center justify-center md:justify-start">
-                                        <motion.button
-                                            className="app-secondary-button-fill text-center h-12 w-fit !bg-white hover:!bg-black mt-6 sm:mt-12 px-6"
-                                            whileHover={{ scale: 1.05 }}
-                                            whileTap={{ scale: 0.95 }}
-                                            initial={{ opacity: 0, y: 30 }}
-                                            whileInView={{ opacity: 1, y: 0 }}
-                                            transition={{
-                                                delay: 0.3,
-                                                duration: 0.5,
-                                            }}
-                                            viewport={{ once: true }}
-                                        >
-                                            Discover More
-                                        </motion.button>
-                                    </div>
-                                </motion.div>
-
-                                {/* Right Section  */}
-                                <motion.div
-                                    className="w-full lg:w-[40%] flex flex-col items-center lg:items-start mt-6 lg:mt-0"
-                                    initial={{ opacity: 0, y: 50 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    transition={{
-                                        duration: 0.8,
-                                        ease: 'easeOut',
-                                    }}
-                                    viewport={{ once: true }}
-                                >
-                                    <h2 className="text-4xl sm:text-5xl text-white font-medium mb-6">
-                                        How we work
-                                    </h2>
-                                    <ul className="space-y-3 sm:space-y-4 lg:space-y-6 px-4">
-                                        {[
-                                            {
-                                                img: 'images/consult.svg',
-                                                text: 'Consult with Team',
-                                            },
-                                            {
-                                                img: 'images/plan.svg',
-                                                text: 'We Make a Plan',
-                                            },
-                                            {
-                                                img: 'images/success.svg',
-                                                text: 'Enjoy the Success',
-                                            },
-                                        ].map((item, index) => (
-                                            <motion.li
-                                                key={index}
-                                                className="flex items-center text-white"
-                                                initial={{ opacity: 0, x: 50 }}
-                                                whileInView={{
-                                                    opacity: 1,
-                                                    x: 0,
-                                                }}
-                                                transition={{
-                                                    delay: index * 0.2,
-                                                    duration: 0.5,
-                                                }}
-                                                viewport={{ once: true }}
-                                            >
-                                                <img
-                                                    src={item.img}
-                                                    alt="icon"
-                                                    className="w-8 h-8 mr-3 sm:mr-4"
-                                                />
-                                                <span className="text-lg sm:text-xl font-medium">
-                                                    {item.text}
-                                                </span>
-                                            </motion.li>
-                                        ))}
-                                    </ul>
-                                </motion.div>
-                            </div>
-                        </div>
-                    </motion.div>
-                    {/* color for the image */}
-                    <div className="blue-linear h-[100vh]" />
-                </div>
             </motion.div>
 
+            <ParallexContent
+                title="Mission is to provide  the best service & much more"
+                button="Discover More"
+            />
             <motion.div
                 className="px-4 md:px-10 lg:px-20 py-10"
                 initial={{ opacity: 0, y: 50 }}
@@ -573,7 +426,10 @@ const Home = () => {
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
                     >
-                        <FaChevronLeft size={28} className="text-[#001C6A]" />
+                        <TiMediaPlayReverse
+                            size={25}
+                            className="text-[#001C6A]"
+                        />
                     </motion.button>
 
                     {/* Animated Service Cards */}
@@ -649,7 +505,7 @@ const Home = () => {
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
                     >
-                        <FaChevronRight size={28} className="text-[#001C6A]" />
+                        <TiMediaPlay size={25} className="text-[#001C6A]" />
                     </motion.button>
                 </div>
             </motion.div>
@@ -692,7 +548,7 @@ const Home = () => {
                             }}
                             viewport={{ once: true }}
                         >
-                            <h2 className="text-5xl font-normal text-[#002642]">
+                            <h2 className="text-5xl font-normal text-[#002642] animate-pulse">
                                 {stat.title}
                             </h2>
                             <p className="text-2xl mt-2 text-[#002642]">

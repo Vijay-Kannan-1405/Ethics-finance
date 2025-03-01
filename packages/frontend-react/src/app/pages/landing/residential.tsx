@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import TestimonialsCarousel from 'src/app/components/testimonals';
-// import { useNavigate } from 'react-router-dom';
+import ParallexContent from 'src/app/components/parallexContent';
+import { FiPlus } from 'react-icons/fi';
+import Heroimage from 'src/app/components/heroImage';
 
 type MortgageCategory = {
     name: string;
@@ -21,11 +23,9 @@ type MortgageCategory = {
 };
 
 const Residential = () => {
-    // const navigate = useNavigate();
     const [activeTab, setActiveTab] = useState<any>('mortgages');
     const [activeIndex, setActiveIndex] = useState(null);
     const [showMore, setShowMore] = useState(false);
-
     useEffect(() => {
         const params = new URLSearchParams(location.search);
         const tabFromURL = params.get('tab');
@@ -227,14 +227,6 @@ const Residential = () => {
     const toggleFAQ = (index: any) => {
         setActiveIndex(index === activeIndex ? null : index);
     };
-    const textVariants = {
-        hidden: { opacity: 0, x: -2000 },
-        visible: (i: any) => ({
-            opacity: 1,
-            x: 0,
-            transition: { delay: i * 0.4, duration: 0.6, ease: 'easeOut' },
-        }),
-    };
 
     const pageVariants = {
         initial: { opacity: 0 },
@@ -250,54 +242,18 @@ const Residential = () => {
 
     return (
         <motion.div
-            className="w-full"
+            className="w-full overflow-hidden"
             initial="initial"
             animate="in"
             exit="out"
             variants={pageVariants}
             transition={pageTransition}
         >
-            <div
-                className="h-auto  w-full bg-no-repeat bg-cover bg-[#001C6A]"
-                style={{ backgroundImage: `url('images/secondaryimage.svg')` }}
-            >
-                <div className="px-5 py-12 lg:px-20 lg:pt-20">
-                    <div className="flex flex-col gap-6 md:gap-12 sm:w-full md:w-full">
-                        <div className="flex">
-                            <p className="text-base md:text-xl text-white font-medium">
-                                Home
-                            </p>
-                            <p className="text-base md:text-xl text-white font-medium mx-4">
-                                |
-                            </p>
-                            <p className="text-base md:text-xl text-white font-medium">
-                                Residential
-                            </p>
-                            <p className="text-base md:text-xl text-white font-medium mx-4">
-                                |
-                            </p>
-                            <p className="text-base md:text-xl text-white font-medium ">
-                                {residentialType?.[activeTab]?.name}
-                            </p>
-                        </div>
-                        <motion.p
-                            className="text-4xl md:text-6xl font-medium text-white"
-                            variants={textVariants}
-                            initial="hidden"
-                            animate="visible"
-                        >
-                            Residential {residentialType?.[activeTab]?.name}
-                        </motion.p>
-
-                        <a
-                            href="/contact"
-                            className="app-secondary-button-fill h-12 w-fit !text-black !bg-[#F0B72C]"
-                        >
-                            Contact Us
-                        </a>
-                    </div>
-                </div>
-            </div>
+            <Heroimage
+                typeName="Residential"
+                propertyTypes={residentialType}
+                activeTab={activeTab}
+            />
             <div className="px-4 md:px-10 lg:px-20">
                 <div className="w-full">
                     {/* Tabs */}
@@ -371,7 +327,7 @@ const Residential = () => {
                                         whileHover={{ scale: 1.05 }}
                                         onClick={() => setShowMore(!showMore)}
                                     >
-                                        Leaarn More
+                                        Learn More
                                     </motion.button>
                                 )}
                             </motion.div>
@@ -398,7 +354,7 @@ const Residential = () => {
 
             <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
                 {/* Card 1 */}
-                <div className="p-8 bg-[#EDF0FF] lg:h-52 relative overflow-hidden">
+                <div className="p-8 bg-[#EDF0FF] lg:h-auto relative overflow-hidden">
                     <motion.img
                         src={residentialType?.[activeTab]?.card1Image}
                         alt="House in hands"
@@ -414,7 +370,7 @@ const Residential = () => {
                     />
                     <motion.p
                         className="text-[18px] font-normal"
-                        initial={{ opacity: 0, y: 100 }}
+                        initial={{ opacity: 0, y: 50 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{
@@ -431,7 +387,7 @@ const Residential = () => {
                 </div>
 
                 {/* Card 2 */}
-                <div className="p-8 bg-[#EDF0FF] lg:h-52 relative overflow-hidden">
+                <div className="p-8 bg-[#EDF0FF] lg:h-auto relative overflow-hidden">
                     <motion.img
                         src={residentialType?.[activeTab]?.card2Image}
                         alt="House in hands"
@@ -447,7 +403,7 @@ const Residential = () => {
                     />
                     <motion.p
                         className="text-[18px] font-normal"
-                        initial={{ opacity: 0, y: 100 }}
+                        initial={{ opacity: 0, y: 50 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{
@@ -467,53 +423,36 @@ const Residential = () => {
                 <p>{residentialType?.[activeTab]?.description}</p>
             </div>
             <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
+                <motion.div
+                    initial={{ opacity: 0, x: -200 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.8, ease: 'easeOut' }}
+                    viewport={{ once: true, amount: 0.3 }}
+                >
                     <img
                         src={residentialType?.[activeTab]?.image1}
                         alt="House in hands"
                         className="w-full"
                     />
-                </div>
-                <div>
+                </motion.div>
+
+                <motion.div
+                    initial={{ opacity: 0, x: 200 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.8, ease: 'easeOut' }}
+                    viewport={{ once: true, amount: 0.3 }}
+                >
                     <img
                         src={residentialType?.[activeTab]?.image2}
                         alt="House in hands"
                         className="w-full"
                     />
-                </div>
+                </motion.div>
             </div>
-            <div className="relative">
-                <div
-                    className="h-[300px] sm:h-[285px] md:h-[285px] w-full bg-no-repeat bg-cover flex"
-                    style={{
-                        backgroundImage: `url('images/layout_two.svg')`,
-                    }}
-                >
-                    <div className="container m-auto px-4 z-10">
-                        <div className="flex flex-col lg:flex-row items-center lg:items-start">
-                            {/* Left Section */}
-                            <div className="text-white lg:w-[50%] text-center lg:text-left mb-8 lg:mb-0">
-                                <h1 className="text-4xl lg:text-5xl font-medium mb-4">
-                                    We`re delivering the best customer
-                                    experience
-                                </h1>
-                            </div>
-
-                            {/* Right Section */}
-                            <div className="lg:w-[50%] flex items-center justify-center">
-                                <a
-                                    href="/contact"
-                                    className="app-secondary-button-fill h-12 w-fit !bg-white hover:!bg-black mt-12"
-                                    // className="mt-4 px-6 py-2 bg-white text-green-700 font-semibold  rounded font-semibold-lg shadow-lg hover:bg-gray-200"
-                                >
-                                    Contact us
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div className="blue-linear h-[300px] sm:h-[285px] md:h-[285px]" />
-            </div>
+            <ParallexContent
+                title="We`re delivering the best customer experience"
+                button="Contact us"
+            />
             <div className="bg-[#1C1C1C] text-white flex flex-col py-16 px-4 md:px-10 lg:px-20">
                 <motion.h1
                     className="text-3xl sm:text-4xl md:text-[34px] font-medium mb-12 md:mb-14"
@@ -552,19 +491,7 @@ const Residential = () => {
                                     }}
                                     transition={{ duration: 0.3 }}
                                 >
-                                    <img
-                                        src={
-                                            index === activeIndex
-                                                ? 'icons/svg/close.svg'
-                                                : 'icons/svg/add.svg'
-                                        }
-                                        alt={
-                                            index === activeIndex
-                                                ? 'close'
-                                                : 'add'
-                                        }
-                                        className="w-5 h-5 sm:w-6 sm:h-6"
-                                    />
+                                    <FiPlus size={20} />
                                 </motion.button>
                             </div>
                             {index === activeIndex && (

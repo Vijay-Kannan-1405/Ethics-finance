@@ -1,15 +1,10 @@
 import { motion } from 'framer-motion';
+import Heroimage from 'src/app/components/heroImage';
+import ParallexContent from 'src/app/components/parallexContent';
 import TestimonialsCarousel from 'src/app/components/testimonals';
 
 const Contact = () => {
-    const textVariants = {
-        hidden: { opacity: 0, x: -200 },
-        visible: (i: any) => ({
-            opacity: 1,
-            x: 0,
-            transition: { delay: i * 0.3, duration: 0.6, ease: 'easeOut' },
-        }),
-    };
+    const fakeType = {};
 
     const pageVariants = {
         initial: { opacity: 0 },
@@ -25,7 +20,7 @@ const Contact = () => {
 
     return (
         <motion.div
-            className="w-full"
+            className="w-full overflow-hidden"
             initial="initial"
             animate="in"
             exit="out"
@@ -33,40 +28,23 @@ const Contact = () => {
             transition={pageTransition}
         >
             {/* Hero Section */}
-            <div
-                className="h-auto w-full bg-no-repeat bg-cover flex items-center bg-[#001C6A]"
-                style={{ backgroundImage: `url('images/secondaryimage.svg')` }}
-            >
-                <div className="px-5 py-12 lg:px-20 lg:pt-20 w-full">
-                    <div className="flex flex-col gap-6 md:gap-12">
-                        <div className="flex text-white font-medium text-sm md:text-xl">
-                            <p>Home</p>
-                            <p className="mx-2 md:mx-4">|</p>
-                            <p>Contact</p>
-                        </div>
-                        <motion.p
-                            className="text-4xl md:text-6xl font-medium text-white"
-                            variants={textVariants}
-                            initial="hidden"
-                            animate="visible"
-                        >
-                            Contact Us
-                        </motion.p>
-                    </div>
-                </div>
-            </div>
+            <Heroimage
+                typeName="Contact Us"
+                propertyTypes={fakeType}
+                activeTab={''}
+            />
 
             <div className="flex flex-col md:flex-row justify-between px-6 md:px-10 lg:px-20 mt-10 gap-14 mb-10">
                 <div className="w-full md:w-1/2 flex flex-col space-y-4 ">
-                    <h1 className="text-[#001C6A] text-3xl md:text-4xl font-medium">
+                    <h1 className="text-[#001C6A] text-3xl md:text-4xl font-medium mb-2">
                         Ethics Finance Ltd
                     </h1>
-                    <h2 className="text-[#202124] text-xl md:text-2xl">
+                    <h2 className="text-[#202124] text-xl md:text-2xl mb-1">
                         Empowering Your Financial Future with Integrity and
                         Trust.
                     </h2>
                     <p className="text-[#202124] text-[17px]">
-                        we pride ourselves on delivering financial services that
+                        We pride ourselves on delivering financial services that
                         are both ethical and reliable. Our mission is to help
                         our clients achieve their financial goals through a
                         range of expertly tailored services, always with a focus
@@ -88,38 +66,10 @@ const Contact = () => {
                 </div>
             </div>
 
-            <div className="relative">
-                <div
-                    className="h-[300px] sm:h-[285px] md:h-[285px] w-full bg-no-repeat bg-cover flex"
-                    style={{
-                        backgroundImage: `url('images/layout_two.svg')`,
-                    }}
-                >
-                    <div className="container m-auto px-4 z-10">
-                        <div className="flex flex-col lg:flex-row items-center lg:items-start">
-                            {/* Left Section */}
-                            <div className="text-white lg:w-[50%] text-center lg:text-left mb-8 lg:mb-0">
-                                <h1 className="text-4xl lg:text-5xl font-medium mb-4">
-                                    We-re delivering the best customer
-                                    experience
-                                </h1>
-                            </div>
-
-                            {/* Right Section */}
-                            <div className="lg:w-[50%] flex items-center justify-center">
-                                <a
-                                    href="/contact"
-                                    className="app-secondary-button-fill h-12 w-fit !bg-white hover:!bg-black mt-12"
-                                    // className="mt-4 px-6 py-2 bg-white text-green-700 font-semibold  rounded font-semibold-lg shadow-lg hover:bg-gray-200"
-                                >
-                                    Contact us
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div className="blue-linear h-[300px] sm:h-[285px] md:h-[285px]" />
-            </div>
+            <ParallexContent
+                title="We`re delivering the best customer experience"
+                button="Contact us"
+            />
 
             <div className="w-full bg-[#001C6A] py-3 px-3 md:px-10 lg:px-20  md:flex justify-between items-center">
                 <h1 className="text-3xl md:text-[32px] text-white">
@@ -154,9 +104,9 @@ const Contact = () => {
                 </div>
 
                 {/* Right Side - Content */}
-                <div className="flex items-center w-full lg:w-1/2 lg:pe-16">
+                <div className="flex items-start mt-10 w-full lg:w-1/2 lg:pe-16">
                     <div className="w-full md:px-5 flex flex-col space-y-4">
-                        <h1 className="text-[#001C6A] text-2xl md:text-3xl font-bold">
+                        <h1 className="text-[#001C6A] text-2xl md:text-3xl font-bold mb-2">
                             Get in Touch
                         </h1>
                         <p className="text-base font-normal text-[#202124]">

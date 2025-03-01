@@ -1,9 +1,12 @@
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { FaChevronRight } from 'react-icons/fa6';
 import { useLocation } from 'react-router-dom';
 import { FaChevronLeft } from 'react-icons/fa6';
 import TestimonialsCarousel from 'src/app/components/testimonals';
+import ParallexContent from 'src/app/components/parallexContent';
+import { FiPlus } from 'react-icons/fi';
+import Heroimage from 'src/app/components/heroImage';
 type InsuranceCategory = {
     name: string;
     firstPara: string;
@@ -50,15 +53,6 @@ const Protection = () => {
             setActiveTab(tabFromURL);
         }
     }, [location]);
-
-    const textVariants = {
-        hidden: { opacity: 0, x: -2000 },
-        visible: (i: any) => ({
-            opacity: 1,
-            x: 0,
-            transition: { delay: i * 0.4, duration: 0.6, ease: 'easeOut' },
-        }),
-    };
 
     const tabs = [
         { id: 'protections', label: 'Protections' },
@@ -451,7 +445,7 @@ const Protection = () => {
     };
     return (
         <motion.div
-            className="w-full"
+            className="w-full overflow-hidden"
             initial="initial"
             animate="in"
             exit="out"
@@ -459,50 +453,15 @@ const Protection = () => {
             transition={pageTransition}
         >
             {/* Hero Section */}
-            <div
-                className="h-auto  w-full bg-no-repeat bg-cover bg-[#001C6A]"
-                style={{ backgroundImage: `url('images/secondaryimage.svg')` }}
-            >
-                <div className="px-5 py-12 lg:px-20 lg:pt-20 ">
-                    <div className="flex flex-col gap-6 md:gap-12 sm:w-full md:w-full">
-                        <div className="flex">
-                            <p className="text-base md:text-xl text-white font-medium">
-                                Home
-                            </p>
-                            <p className="text-base md:text-xl text-white font-medium mx-4">
-                                |
-                            </p>
-                            <p className="text-base md:text-xl text-white font-medium">
-                                Protections
-                            </p>
-                            <p className="text-base md:text-xl text-white font-medium mx-4">
-                                |
-                            </p>
-                            <p className="text-base md:text-xl text-white font-medium">
-                                {insuranceType?.[activeTab]?.name}
-                            </p>
-                        </div>
-                        <motion.p
-                            className="text-4xl md:text-6xl font-medium text-white"
-                            variants={textVariants}
-                            initial="hidden"
-                            animate="visible"
-                        >
-                            {insuranceType?.[activeTab]?.name}
-                        </motion.p>
-                        <a
-                            href="/contact"
-                            className="app-secondary-button-fill h-12 w-fit !text-black !bg-[#F0B72C]"
-                        >
-                            Contact Us
-                        </a>
-                    </div>
-                </div>
-            </div>
+            <Heroimage
+                typeName=""
+                propertyTypes={insuranceType}
+                activeTab={activeTab}
+            />
             <div className="px-4 md:px-10 lg:px-20 pt-10 lg:pt-10">
                 {/* Tabs Section */}
                 <div className="w-full md:w-4/5 relative ">
-                    <div className=" flex items-center justify-center">
+                    <div className="flex items-center justify-center">
                         {/* Left Navigation Button */}
                         <button
                             className="absolute left-0"
@@ -519,28 +478,40 @@ const Protection = () => {
                             />
                         </button>
 
-                        {/* Tabs*/}
-                        <div className="flex flex-wrap justify-start p-2 w-full overflow-auto bg-[#F5F5F7]">
-                            {tabs
-                                .slice(startIndex, startIndex + visibleItems)
-                                .map((tab) => (
-                                    <button
-                                        key={tab.id}
-                                        className={`text-gray-500 px-1 md:px-6 py-2 rounded font-medium text-xs md:text-base transition-all duration-200 ease-linear ${
-                                            activeTab === tab.id
-                                                ? '!text-[#001C6A] bg-white'
-                                                : ''
-                                        }`}
-                                        onClick={() => setActiveTab(tab.id)}
-                                    >
-                                        {tab.label}
-                                    </button>
-                                ))}
-                        </div>
+                        {/* Tabs */}
+                        <AnimatePresence mode="wait">
+                            <motion.div
+                                key={startIndex}
+                                initial={{ opacity: 0, x: -50 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                exit={{ opacity: 0, x: 50 }}
+                                transition={{ duration: 0.5, ease: 'easeOut' }}
+                                className="flex flex-wrap justify-start p-2 w-full overflow-auto bg-[#F5F5F7]"
+                            >
+                                {tabs
+                                    .slice(
+                                        startIndex,
+                                        startIndex + visibleItems
+                                    )
+                                    .map((tab) => (
+                                        <button
+                                            key={tab.id}
+                                            className={`text-gray-500 px-1 md:px-6 py-2 rounded font-medium text-xs md:text-base transition-all duration-200 ease-linear ${
+                                                activeTab === tab.id
+                                                    ? '!text-[#001C6A] bg-white'
+                                                    : ''
+                                            }`}
+                                            onClick={() => setActiveTab(tab.id)}
+                                        >
+                                            {tab.label}
+                                        </button>
+                                    ))}
+                            </motion.div>
+                        </AnimatePresence>
 
                         {/* Right Navigation Button */}
                         <button
-                            className="absolute right-0 md:right-10 bg-transparent "
+                            className="absolute right-0 md:right-10 bg-transparent"
                             onClick={nextSlide}
                             disabled={startIndex + visibleItems >= tabs.length}
                             style={{
@@ -557,120 +528,178 @@ const Protection = () => {
                         </button>
                     </div>
                 </div>
+            </div>
 
-                {/* Content Section */}
+            {/* Content Section */}
+            <div className="w-full px-4 md:px-10 lg:px-20">
                 <div className="py-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <div className="md:pr-12 items-center mt-2">
-                        <h2 className="text-2xl md:text-4xl font-medium text-[#020817] mb-9">
-                            {insuranceType?.[activeTab]?.name}
-                        </h2>
-                        <p className="text-[#64748b] text-[17px] mb-8">
-                            {insuranceType?.[activeTab]?.firstPara}
-                        </p>
-                        {showMore && (
-                            <p className="text-[#64748b] text-[17px] mb-6">
-                                {insuranceType?.[activeTab]?.secondPara}
-                            </p>
-                        )}
-                        {!showMore && (
-                            <button
-                                className="px-4 py-2 bg-[#001C6A]  rounded text-white font-semibold"
-                                onClick={() => setShowMore(!showMore)}
+                        <AnimatePresence mode="wait">
+                            <motion.div
+                                key={activeTab}
+                                initial={{ opacity: 0, x: -500 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                exit={{ opacity: 0, x: -500 }}
+                                transition={{ duration: 0.5, ease: 'easeOut' }}
                             >
-                                Learn More
-                            </button>
-                        )}
+                                <h2 className="text-2xl md:text-4xl font-medium text-[#020817] mb-9">
+                                    {insuranceType?.[activeTab]?.name}
+                                </h2>
+                                <motion.p
+                                    className="text-[#64748b] text-[17px] mb-8"
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.5, delay: 0.5 }}
+                                >
+                                    {insuranceType?.[activeTab]?.firstPara}
+                                </motion.p>
+                                <AnimatePresence>
+                                    {showMore && (
+                                        <motion.p
+                                            className="text-[#64748b] text-[17px] mb-6"
+                                            initial={{ opacity: 0, y: 20 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            exit={{ opacity: 0, y: -20 }}
+                                            transition={{
+                                                duration: 0.5,
+                                                delay: 0.3,
+                                            }}
+                                        >
+                                            {
+                                                insuranceType?.[activeTab]
+                                                    ?.secondPara
+                                            }
+                                        </motion.p>
+                                    )}
+                                </AnimatePresence>
+                                {!showMore && (
+                                    <motion.button
+                                        className="px-4 py-2 bg-[#001C6A] rounded text-white font-semibold"
+                                        whileHover={{ scale: 1.05 }}
+                                        onClick={() => setShowMore(!showMore)}
+                                    >
+                                        Learn More
+                                    </motion.button>
+                                )}
+                            </motion.div>
+                        </AnimatePresence>
                     </div>
                     <div className="flex justify-center items-center">
-                        <img
-                            src={insuranceType?.[activeTab]?.image}
-                            alt="House in hands"
-                            className="w-full rounded-md"
-                        />
+                        <AnimatePresence mode="wait">
+                            <motion.img
+                                key={activeTab}
+                                src={insuranceType?.[activeTab]?.image}
+                                alt="House in hands"
+                                className="w-full rounded-md"
+                                initial={{ opacity: 0, x: 500 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                exit={{ opacity: 0, x: 500 }}
+                                transition={{ duration: 0.5, ease: 'easeOut' }}
+                            />
+                        </AnimatePresence>
                     </div>
                 </div>
             </div>
 
             <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
-                <div className="p-8 bg-[#EDF0FF] lg:h-52">
-                    <img
+                <div className="p-8 bg-[#EDF0FF] lg:h-auto relative overflow-hidden">
+                    <motion.img
                         src={insuranceType?.[activeTab]?.card1Image}
                         alt="House in hands"
                         className="mb-2"
+                        initial={{ opacity: 0, y: 100 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{
+                            duration: 0.6,
+                            ease: 'easeOut',
+                            delay: 0.1,
+                        }}
                     />
-                    <p className="text-[18px] font-normal">
+                    <motion.p
+                        className="text-[18px] font-normal"
+                        initial={{ opacity: 0, y: 50 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{
+                            duration: 0.6,
+                            delay: 0.3,
+                            ease: 'easeOut',
+                        }}
+                    >
                         <span className="text-[#001C6A]">
                             {insuranceType?.[activeTab]?.card1Span}
                         </span>{' '}
                         {insuranceType?.[activeTab]?.card1Text}
-                    </p>
+                    </motion.p>
                 </div>
-
-                <div className="p-8 bg-[#EDF0FF] lg:h-52">
-                    <img
+                <div className="p-8 bg-[#EDF0FF] lg:h-auto relative overflow-hidden">
+                    <motion.img
                         src={insuranceType?.[activeTab]?.card2Image}
                         alt="House in hands"
                         className="mb-2"
+                        initial={{ opacity: 0, y: 100 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{
+                            duration: 0.6,
+                            ease: 'easeOut',
+                            delay: 0.1,
+                        }}
                     />
-                    <p className="text-[18px] font-normal">
+                    <motion.p
+                        className="text-[18px] font-normal"
+                        initial={{ opacity: 0, y: 50 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{
+                            duration: 0.6,
+                            delay: 0.3,
+                            ease: 'easeOut',
+                        }}
+                    >
                         <span className="text-[#001C6A]">
                             {insuranceType?.[activeTab]?.card2Span}
                         </span>{' '}
                         {insuranceType?.[activeTab]?.card2Text}
-                    </p>
+                    </motion.p>
                 </div>
             </div>
+
             <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 text-[#64748b] text-[16px]">
                 <p>{insuranceType?.[activeTab]?.description}</p>
             </div>
             <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
+                <motion.div
+                    initial={{ opacity: 0, x: -200 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.8, ease: 'easeOut' }}
+                    viewport={{ once: true, amount: 0.3 }}
+                >
                     <img
                         src={insuranceType?.[activeTab]?.image1}
                         alt="House in hands"
-                        className=" w-full"
+                        className="w-full"
                     />
-                </div>
-                <div>
+                </motion.div>
+
+                <motion.div
+                    initial={{ opacity: 0, x: 200 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.8, ease: 'easeOut' }}
+                    viewport={{ once: true, amount: 0.3 }}
+                >
                     <img
                         src={insuranceType?.[activeTab]?.image2}
                         alt="House in hands"
-                        className=" w-full"
+                        className="w-full"
                     />
-                </div>
+                </motion.div>
             </div>
-            <div className="relative">
-                <div
-                    className="h-[300px] sm:h-[285px] md:h-[285px] w-full bg-no-repeat bg-cover flex"
-                    style={{
-                        backgroundImage: `url('images/layout_two.svg')`,
-                    }}
-                >
-                    <div className="container m-auto px-4 z-10">
-                        <div className="flex flex-col lg:flex-row items-center lg:items-start">
-                            {/* Left Section */}
-                            <div className="text-white lg:w-[50%] text-center lg:text-left mb-8 lg:mb-0">
-                                <h1 className="text-4xl lg:text-5xl font-medium mb-4">
-                                    We`re delivering the best customer
-                                    experience
-                                </h1>
-                            </div>
-
-                            {/* Right Section */}
-                            <div className="lg:w-[50%] flex items-center justify-center">
-                                <a
-                                    href="/contact"
-                                    className="app-secondary-button-fill h-12 w-fit !bg-white hover:!bg-black mt-12"
-                                    // className="mt-4 px-6 py-2 bg-white text-green-700 font-semibold rounded-lg shadow-lg hover:bg-gray-200"
-                                >
-                                    Contact us
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div className="blue-linear h-[300px] sm:h-[285px] md:h-[285px]" />
-            </div>
+            <ParallexContent
+                title="We`re delivering the best customer experience"
+                button="Contact us"
+            />
 
             {/* FAQ Section */}
             <div className="bg-[#1C1C1C] text-white flex flex-col py-16 px-4 md:px-10 lg:px-20">
@@ -711,19 +740,7 @@ const Protection = () => {
                                     }}
                                     transition={{ duration: 0.3 }}
                                 >
-                                    <img
-                                        src={
-                                            index === activeIndex
-                                                ? 'icons/svg/close.svg'
-                                                : 'icons/svg/add.svg'
-                                        }
-                                        alt={
-                                            index === activeIndex
-                                                ? 'close'
-                                                : 'add'
-                                        }
-                                        className="w-5 h-5 sm:w-6 sm:h-6"
-                                    />
+                                    <FiPlus size={20} />
                                 </motion.button>
                             </div>
                             {index === activeIndex && (

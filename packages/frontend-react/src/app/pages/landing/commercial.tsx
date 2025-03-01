@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
 import TestimonialsCarousel from 'src/app/components/testimonals';
+import ParallexContent from 'src/app/components/parallexContent';
+import { FiPlus } from 'react-icons/fi';
+import Heroimage from 'src/app/components/heroImage';
 
 type MortgageCategory = {
     name: string;
@@ -183,15 +186,6 @@ const Commercial = () => {
         setActiveIndex(index === activeIndex ? null : index);
     };
 
-    const textVariants = {
-        hidden: { opacity: 0, x: -2000 },
-        visible: (i: any) => ({
-            opacity: 1,
-            x: 0,
-            transition: { delay: i * 0.4, duration: 0.6, ease: 'easeOut' },
-        }),
-    };
-
     const pageVariants = {
         initial: { opacity: 0 },
         in: { opacity: 1 },
@@ -206,54 +200,18 @@ const Commercial = () => {
 
     return (
         <motion.div
-            className="w-full"
+            className="w-full overflow-hidden"
             initial="initial"
             animate="in"
             exit="out"
             variants={pageVariants}
             transition={pageTransition}
         >
-            <div
-                className="h-auto w-full bg-no-repeat bg-cover bg-[#001C6A]"
-                style={{ backgroundImage: `url('images/secondaryimage.svg')` }}
-            >
-                <div className="px-5 py-12 md:px-10 lg:px-20 lg:pt-20 ">
-                    <div className="flex flex-col gap-6 md:gap-12 sm:w-full md:w-full">
-                        <div className="flex">
-                            <p className="text-base md:text-xl text-white font-medium">
-                                Home
-                            </p>
-                            <p className="text-base md:text-xl text-white font-medium mx-4">
-                                |
-                            </p>
-                            <p className="text-base md:text-xl text-white font-medium">
-                                Commercial
-                            </p>
-                            <p className="text-base md:text-xl text-white font-medium mx-4">
-                                |
-                            </p>
-                            <p className="text-base md:text-xl text-white font-medium">
-                                {commercialType?.[activeTab]?.name}
-                            </p>
-                        </div>
-                        <motion.p
-                            className="text-4xl md:text-6xl font-medium text-white"
-                            variants={textVariants}
-                            initial="hidden"
-                            animate="visible"
-                        >
-                            Commercial {commercialType?.[activeTab]?.name}
-                        </motion.p>
-
-                        <a
-                            href="/contact"
-                            className="app-secondary-button-fill h-12 w-fit !text-black !bg-[#F0B72C]"
-                        >
-                            Contact Us
-                        </a>
-                    </div>
-                </div>
-            </div>
+            <Heroimage
+                typeName="Commercial"
+                propertyTypes={commercialType}
+                activeTab={activeTab}
+            />
             {/* Tabs */}
             <div className="px-4 md:px-10 lg:px-20">
                 <div className="w-full">
@@ -277,117 +235,183 @@ const Commercial = () => {
             </div>
             <div className="w-full px-4 md:px-10 lg:px-20">
                 {/* Content Section */}
-                <div className="py-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <motion.div className="py-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    {/* Left Section */}
                     <div className="md:pr-12 items-center mt-2">
-                        <h2 className="text-2xl md:text-4xl font-medium text-[#020817] mb-9">
-                            Commercial {commercialType?.[activeTab]?.name}
-                        </h2>
-                        <p className="text-[#64748b] text-[17px] mb-8">
-                            {commercialType?.[activeTab]?.firstPara}
-                        </p>
-                        {showMore && (
-                            <p className="text-[#64748b] text-[17px] mb-6">
-                                {commercialType?.[activeTab]?.secondPara}
-                            </p>
-                        )}
-                        {!showMore && (
-                            <button
-                                className="px-4 py-2 bg-[#001C6A]  rounded text-white font-semibold"
-                                onClick={() => setShowMore(!showMore)}
+                        <AnimatePresence mode="wait">
+                            <motion.div
+                                key={activeTab}
+                                initial={{ opacity: 0, x: -500 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                exit={{ opacity: 0, x: -500 }}
+                                transition={{ duration: 0.5, ease: 'easeOut' }}
                             >
-                                Learn More
-                            </button>
-                        )}
+                                <h2 className="text-2xl md:text-4xl font-medium text-[#020817] mb-9">
+                                    Commercial{' '}
+                                    {commercialType?.[activeTab]?.name}
+                                </h2>
+
+                                <motion.p
+                                    className="text-[#64748b] text-[17px] mb-8"
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.5, delay: 0.5 }}
+                                >
+                                    {commercialType?.[activeTab]?.firstPara}
+                                </motion.p>
+
+                                <AnimatePresence>
+                                    {showMore && (
+                                        <motion.p
+                                            className="text-[#64748b] text-[17px] mb-6"
+                                            initial={{ opacity: 0, y: 20 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            exit={{ opacity: 0, y: -20 }}
+                                            transition={{
+                                                duration: 0.5,
+                                                delay: 0.3,
+                                            }}
+                                        >
+                                            {
+                                                commercialType?.[activeTab]
+                                                    ?.secondPara
+                                            }
+                                        </motion.p>
+                                    )}
+                                </AnimatePresence>
+
+                                {!showMore && (
+                                    <motion.button
+                                        className="px-4 py-2 bg-[#001C6A] rounded text-white font-semibold"
+                                        whileHover={{ scale: 1.05 }}
+                                        onClick={() => setShowMore(!showMore)}
+                                    >
+                                        Learn More
+                                    </motion.button>
+                                )}
+                            </motion.div>
+                        </AnimatePresence>
                     </div>
+
+                    {/* Right Section (Image) */}
                     <div className="flex justify-center items-center">
-                        <img
-                            src={commercialType?.[activeTab]?.image}
-                            alt="House in hands"
-                            className=" w-full rounded-md"
-                        />
+                        <AnimatePresence mode="wait">
+                            <motion.img
+                                key={activeTab}
+                                src={commercialType?.[activeTab]?.image}
+                                alt="Commercial property"
+                                className="w-full rounded-md"
+                                initial={{ opacity: 0, x: 500 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                exit={{ opacity: 0, x: 500 }}
+                                transition={{ duration: 0.5, ease: 'easeOut' }}
+                            />
+                        </AnimatePresence>
                     </div>
-                </div>
+                </motion.div>
             </div>
+            {/* Cards Section */}
             <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
-                <div className="p-8 bg-[#EDF0FF] lg:h-52  ">
-                    <img
+                {/* Card 1 */}
+                <div className="p-8 bg-[#EDF0FF] lg:h-auto relative overflow-hidden">
+                    <motion.img
                         src={commercialType?.[activeTab]?.card1Image}
-                        alt="House in hands"
+                        alt="Commercial building"
                         className="mb-2"
+                        initial={{ opacity: 0, y: 100 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{
+                            duration: 0.6,
+                            ease: 'easeOut',
+                            delay: 0.1,
+                        }}
                     />
-                    <p className="text-[18px] font-normal">
+                    <motion.p
+                        className="text-[18px] font-normal"
+                        initial={{ opacity: 0, y: 50 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{
+                            duration: 0.6,
+                            delay: 0.3,
+                            ease: 'easeOut',
+                        }}
+                    >
                         <span className="text-[#001C6A]">
                             {commercialType?.[activeTab]?.card1Span}
                         </span>{' '}
                         {commercialType?.[activeTab]?.card1Text}
-                    </p>
+                    </motion.p>
                 </div>
 
-                <div className="p-8 bg-[#EDF0FF] lg:h-52 ">
-                    <img
+                {/* Card 2 */}
+                <div className="p-8 bg-[#EDF0FF] lg:h-auto relative overflow-hidden">
+                    <motion.img
                         src={commercialType?.[activeTab]?.card2Image}
-                        alt="House in hands"
+                        alt="Commercial property interior"
                         className="mb-2"
+                        initial={{ opacity: 0, y: 100 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{
+                            duration: 0.6,
+                            ease: 'easeOut',
+                            delay: 0.1,
+                        }}
                     />
-                    <p className="text-[18px] font-normal">
+                    <motion.p
+                        className="text-[18px] font-normal"
+                        initial={{ opacity: 0, y: 50 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{
+                            duration: 0.6,
+                            delay: 0.3,
+                            ease: 'easeOut',
+                        }}
+                    >
                         <span className="text-[#001C6A]">
                             {commercialType?.[activeTab]?.card2Span}
                         </span>{' '}
                         {commercialType?.[activeTab]?.card2Text}
-                    </p>
+                    </motion.p>
                 </div>
             </div>
             <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 text-[#64748b] text-[16px]  ">
                 <p>{commercialType?.[activeTab]?.description}</p>
             </div>
             <div className="container min-w-full pb-12 px-4 md:px-10 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
+                <motion.div
+                    initial={{ opacity: 0, x: -200 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.8, ease: 'easeOut' }}
+                    viewport={{ once: true, amount: 0.3 }}
+                >
                     <img
                         src={commercialType?.[activeTab]?.image1}
                         alt="House in hands"
-                        className=" w-full"
+                        className="w-full"
                     />
-                </div>
-                <div>
+                </motion.div>
+
+                <motion.div
+                    initial={{ opacity: 0, x: 200 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.8, ease: 'easeOut' }}
+                    viewport={{ once: true, amount: 0.3 }}
+                >
                     <img
                         src={commercialType?.[activeTab]?.image2}
                         alt="House in hands"
                         className="w-full"
                     />
-                </div>
+                </motion.div>
             </div>
-            <div className="relative">
-                <div
-                    className="h-[300px] sm:h-[285px] md:h-[285px] w-full bg-no-repeat bg-cover flex"
-                    style={{
-                        backgroundImage: `url('images/layout_two.svg')`,
-                    }}
-                >
-                    <div className="container m-auto px-4 z-10">
-                        <div className="flex flex-col lg:flex-row items-center lg:items-start">
-                            {/* Left Section */}
-                            <div className="text-white lg:w-[50%] text-center lg:text-left mb-8 lg:mb-0">
-                                <h1 className="text-4xl lg:text-5xl font-medium mb-4">
-                                    We`re delivering the best customer
-                                    experience
-                                </h1>
-                            </div>
-
-                            {/* Right Section */}
-                            <div className="lg:w-[50%] flex items-center justify-center">
-                                <a
-                                    href="/contact"
-                                    className="app-secondary-button-fill h-12 w-fit !bg-white hover:!bg-black mt-12"
-                                    // className="mt-4 px-6 py-2 bg-white text-green-700 font-semibold rounded-lg shadow-lg hover:bg-gray-200"
-                                >
-                                    Contact us
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div className="blue-linear h-[300px] sm:h-[285px] md:h-[285px]" />
-            </div>
+            <ParallexContent
+                title="We`re delivering the best customer experience"
+                button="Contact us"
+            />
 
             {/* FAQ Section */}
             <div className="bg-[#1C1C1C] text-white flex flex-col py-16 px-4 md:px-10 lg:px-20">
@@ -428,19 +452,7 @@ const Commercial = () => {
                                     }}
                                     transition={{ duration: 0.3 }}
                                 >
-                                    <img
-                                        src={
-                                            index === activeIndex
-                                                ? 'icons/svg/close.svg'
-                                                : 'icons/svg/add.svg'
-                                        }
-                                        alt={
-                                            index === activeIndex
-                                                ? 'close'
-                                                : 'add'
-                                        }
-                                        className="w-5 h-5 sm:w-6 sm:h-6"
-                                    />
+                                    <FiPlus size={20} />
                                 </motion.button>
                             </div>
                             {index === activeIndex && (
