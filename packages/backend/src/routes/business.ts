@@ -5,11 +5,11 @@ import { validator } from '../handler/validator';
 import {
     contactValidation,
     transferValidation,
-} from 'src/validations/business';
+} from '../../src/validations/business';
 import {
     addContactController,
     addTransferController,
-} from 'src/controller/business';
+} from '../../src/controller/business';
 
 //
 const router = express.Router();

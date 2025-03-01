@@ -3,9 +3,9 @@ import { createError } from '../handler/error';
 
 //
 import messages from '../utils/messages';
-import { addContactRepo, addTransferRepo } from 'src/repository/business';
-import { generateId } from 'src/utils';
-import { createAddressRepo } from 'src/repository/user';
+import { addContactRepo, addTransferRepo } from '../../src/repository/business';
+import { generateId } from '../../src/utils';
+import { createAddressRepo } from '../../src/repository/user';
 
 //
 export const addContactService: IService<string> = async (data) => {
