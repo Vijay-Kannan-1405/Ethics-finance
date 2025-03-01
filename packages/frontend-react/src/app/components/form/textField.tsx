@@ -113,7 +113,7 @@ export const TextField = ({
     ) => {
         const target = event.target as unknown as { value: string };
         const otpInputs = document.querySelectorAll(
-            '[data-ref="otpInputs"]'
+            `[data-ref="${name}-otpInputs"]`
         ) as unknown as HTMLInputElement[];
         if (/^\d$/.test(target.value)) {
             setOTP((_otp) => {
@@ -165,7 +165,7 @@ export const TextField = ({
         index: number
     ) => {
         const otpInputs = document.querySelectorAll(
-            '[data-ref="otpInputs"]'
+            `[data-ref="${name}-otpInputs"]`
         ) as unknown as HTMLInputElement[];
         if (index > 0 && event.key === 'Backspace' && !otpInputs[index].value) {
             const previousInput = otpInputs[index - 1];
@@ -295,7 +295,7 @@ export const TextField = ({
                     {new Array(length).fill(null).map((_, i) => (
                         <input
                             key={i + 1}
-                            data-ref="otpInputs"
+                            data-ref={`${name}-otpInputs`}
                             name={name + i + 1}
                             data-testid={name + i + 1}
                             type={type}
