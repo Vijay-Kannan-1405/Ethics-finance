@@ -21,6 +21,7 @@ import securityRoutes from '../src/routes/security';
 import utilRoutes from '../src/routes/utils';
 import mapRoutes from '../src/routes/map';
 import managementRoutes from '../src/routes/management';
+import businessRoutes from '../src/routes/business';
 import {
     clientHandler,
     decryptPayload,
@@ -74,6 +75,7 @@ app.use('/v1/security', securityRoutes);
 app.use('/v1/utils', utilRoutes);
 app.use('/v1/map', mapRoutes);
 app.use('/v1/management', managementRoutes);
+app.use('/v1/business', businessRoutes);
 
 app.use(errorHandler);
 

@@ -77,5 +77,11 @@ export default {
         notificationCreated: 'Notification created successfully',
         notificationUpdated: 'Notification updated successfully',
         notificationUpdateFailed: 'Notification update failed',
+
+        contactCreated: 'Your message submitted successfully',
+        contactFailed: 'Contact creation failed',
+
+        transferCreated: 'Your transfer request submitted successfully',
+        transferFailed: 'Transfer creation failed',
     },
 };

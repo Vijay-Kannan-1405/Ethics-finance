@@ -146,13 +146,12 @@ CREATE TABLE
         `state` VARCHAR(100),
         `country` VARCHAR(100) NOT NULL,
         `zipCode` VARCHAR(20) NOT NULL,
-        `latitude` DECIMAL(10, 8) NOT NULL,
-        `longitude` DECIMAL(11, 8) NOT NULL,
+        `latitude` DECIMAL(10, 8) DEFAULT NULL,
+        `longitude` DECIMAL(11, 8) DEFAULT NULL,
         `isDeleted` TINYINT (1) NOT NULL DEFAULT 0,
         `createdAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         `updatedAt` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-        UNIQUE (`userId`, `addressId`),
-        FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
+        UNIQUE (`userId`, `addressId`)
     );
 
 -- Mortgages Table (references users and potentially addresses)

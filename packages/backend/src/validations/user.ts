@@ -129,8 +129,8 @@ export const addressValidation = yup.object().shape({
     state: yup.string().required('State is required'),
     country: yup.string().required('Country is required'),
     zipCode: yup.string().required('Zipcode is required'),
-    latitude: yup.string().required('Latitude is required'),
-    longitude: yup.string().required('Longitude is required'),
+    latitude: yup.string(),
+    longitude: yup.string(),
 });
 
 export const createAddressValidation =
