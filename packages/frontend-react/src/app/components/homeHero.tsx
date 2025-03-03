@@ -71,7 +71,7 @@ const HomeHero = () => {
 
     return (
         <motion.div
-            className="h-auto lg:h-[100vh] w-full bg-no-repeat bg-cover bg-[#001C6A]"
+            className="h-auto lg:h-screen w-full bg-no-repeat bg-cover bg-[#001C6A]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1 }}

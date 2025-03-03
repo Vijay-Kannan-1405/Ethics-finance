@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import BackToTop from 'src/app/components/backToTopButton';
 
 const TermsAndConditions = () => {
     const sections = [
@@ -154,6 +155,7 @@ const TermsAndConditions = () => {
                     </div>
                 </div>
             </div>
+            <BackToTop />
         </motion.div>
     );
 };

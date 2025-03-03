@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import BackToTop from 'src/app/components/backToTopButton';
 import Heroimage from 'src/app/components/heroImage';
 import ParallexContent from 'src/app/components/parallexContent';
 import TestimonialsCarousel from 'src/app/components/testimonals';
@@ -325,6 +326,7 @@ const ProductTransfer = () => {
                 </motion.div>
             </motion.div>
             <TestimonialsCarousel />
+            <BackToTop />
         </motion.div>
     );
 };

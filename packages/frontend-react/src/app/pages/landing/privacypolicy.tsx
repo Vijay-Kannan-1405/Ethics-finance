@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import BackToTop from 'src/app/components/backToTopButton';
 
 const PrivacyPolicy = () => {
     const sections = [
@@ -157,6 +158,7 @@ const PrivacyPolicy = () => {
                     </div>
                 </div>
             </div>
+            <BackToTop />
         </motion.div>
     );
 };

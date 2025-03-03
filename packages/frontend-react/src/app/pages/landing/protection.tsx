@@ -7,6 +7,7 @@ import TestimonialsCarousel from 'src/app/components/testimonals';
 import ParallexContent from 'src/app/components/parallexContent';
 import { FiPlus } from 'react-icons/fi';
 import Heroimage from 'src/app/components/heroImage';
+import BackToTop from 'src/app/components/backToTopButton';
 type InsuranceCategory = {
     name: string;
     firstPara: string;
@@ -777,6 +778,7 @@ const Protection = () => {
                 </div>
             </div>
             <TestimonialsCarousel />
+            <BackToTop />
         </motion.div>
     );
 };

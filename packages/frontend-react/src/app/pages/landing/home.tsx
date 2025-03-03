@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { TiMediaPlay, TiMediaPlayReverse } from 'react-icons/ti';
+import BackToTop from 'src/app/components/backToTopButton';
 import HomeHero from 'src/app/components/homeHero';
 import ParallexContent from 'src/app/components/parallexContent';
 import TestimonialsCarousel from 'src/app/components/testimonals';
@@ -597,6 +598,7 @@ const Home = () => {
 
             {/* Testimonials Section */}
             <TestimonialsCarousel />
+            <BackToTop />
         </motion.div>
     );
 };
