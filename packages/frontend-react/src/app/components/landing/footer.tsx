@@ -1,7 +1,7 @@
 import { FaFacebook, FaTwitter, FaYoutube, FaInstagram } from 'react-icons/fa';
-import { FiPhone } from 'react-icons/fi';
-import { IoLocationOutline } from 'react-icons/io5';
-import { MdOutlineMail } from 'react-icons/md';
+import { FaMapMarkerAlt } from 'react-icons/fa';
+import { BsTelephone } from 'react-icons/bs';
+import { HiOutlineMail } from 'react-icons/hi';
 import React from 'react';
 interface FooterLink {
     name: string;
@@ -33,19 +33,17 @@ const footerLinks: { title: string; links: FooterLink[] }[] = [
             {
                 name: '100 Avebury Boulevard, Milton Keynes, MK9 1FH, UK.',
                 href: '/contact',
-                icon: (
-                    <IoLocationOutline size={40} className="text-[#F0B72C]" />
-                ),
+                icon: <FaMapMarkerAlt size={20} className="text-[#F0B72C]" />,
             },
             {
                 name: '0190 8046 306',
                 href: 'tel:01908046306',
-                icon: <FiPhone size={25} className="text-[#F0B72C]" />,
+                icon: <BsTelephone size={20} className="text-[#F0B72C]" />,
             },
             {
                 name: 'info@ethicsfinance.co.uk',
                 href: 'mailto:info@ethicsfinance.co.uk',
-                icon: <MdOutlineMail size={25} className="text-[#F0B72C]" />,
+                icon: <HiOutlineMail size={20} className="text-[#F0B72C]" />,
             },
         ],
     },
@@ -58,7 +56,7 @@ const Footer = () => {
                 {/* Logo & Socials */}
                 <div className="flex flex-col gap-4">
                     <img
-                        src="images/ethicslogo.svg"
+                        src="images/ethicsfinancelogo.svg"
                         alt="logo"
                         className="w-36"
                     />
@@ -114,7 +112,7 @@ const Footer = () => {
                                     key={i}
                                     className="text-sm font-normal text-gray-200 flex items-center gap-2"
                                 >
-                                    {link.icon && link.icon}
+                                    {link.icon && link.icon}{' '}
                                     <a
                                         className="hover:font-semibold"
                                         href={link.href}

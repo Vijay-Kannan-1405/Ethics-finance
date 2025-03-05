@@ -36,7 +36,7 @@ const Heroimage: React.FC<HeroimageProps> = ({
     }, []);
 
     return (
-        <div className="relative w-full h-[60vh] overflow-hidden bg-[#001C6A]">
+        <div className="relative w-full h-[40vh] lg:h-[60vh] overflow-hidden bg-[#001C6A]">
             {/* Image Transition with Zoom-In Effect */}
             {images.map((img, i) => (
                 <motion.img

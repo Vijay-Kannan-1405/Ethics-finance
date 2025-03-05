@@ -1,12 +1,17 @@
 import { motion } from 'framer-motion';
 import BackToTop from 'src/app/components/backToTopButton';
-import Heroimage from 'src/app/components/heroImage';
+import { useState, useEffect } from 'react';
 import ParallexContent from 'src/app/components/parallexContent';
 import TestimonialsCarousel from 'src/app/components/testimonals';
 
 const Contact = () => {
-    const fakeType = {};
-
+    const [index, setIndex] = useState(0);
+    const images = [
+        'images/secondaryimage.svg',
+        'images/residentialhome2.webp',
+        'images/residentialhome4.webp',
+        'images/residentialhome3.webp',
+    ];
     const pageVariants = {
         initial: { opacity: 0 },
         in: { opacity: 1 },
@@ -18,6 +23,13 @@ const Contact = () => {
         ease: 'anticipate',
         duration: 1,
     };
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setIndex((prevIndex) => (prevIndex + 1) % images.length);
+        }, 5000); // Change image every 5 seconds
+
+        return () => clearInterval(interval);
+    }, []);
 
     return (
         <motion.div
@@ -29,14 +41,68 @@ const Contact = () => {
             transition={pageTransition}
         >
             {/* Hero Section */}
-            <Heroimage
-                typeName="Contact Us"
-                propertyTypes={fakeType}
-                activeTab={''}
-            />
+            <div className="relative w-full h-[40vh] lg:h-[60vh] overflow-hidden bg-[#001C6A]">
+                {/* Image Transition with Zoom-In Effect */}
+                {images.map((img, i) => (
+                    <motion.img
+                        key={i}
+                        src={img}
+                        alt="Background"
+                        className="absolute inset-0 w-full h-full object-cover object-center"
+                        initial={{ opacity: 0, scale: 1 }}
+                        animate={
+                            index === i
+                                ? { opacity: 1, scale: 1.1 }
+                                : { opacity: 0, scale: 1 }
+                        }
+                        transition={{ duration: 3, ease: 'easeOut' }}
+                    />
+                ))}
 
-            <div className="flex flex-col md:flex-row justify-between px-6 md:px-10 lg:px-20 mt-10 gap-14 mb-10">
-                <div className="w-full md:w-1/2 flex flex-col space-y-4 ">
+                <div className="absolute inset-0 blue-linear"></div>
+
+                <div className="px-5 py-12 md:px-10 lg:px-20 lg:pt-20 absolute inset-0 z-20">
+                    <div className="flex flex-col gap-6 md:gap-12 sm:w-full md:w-full">
+                        <div className="flex">
+                            <p className="text-base md:text-xl text-white font-medium">
+                                Home
+                            </p>
+                            <p className="text-base md:text-xl text-white font-medium mx-4">
+                                |
+                            </p>
+                            <p className="text-base md:text-xl text-white font-medium">
+                                Contact
+                            </p>
+                        </div>
+
+                        <motion.p
+                            className="text-4xl md:text-6xl font-medium text-white"
+                            initial={{ opacity: 0, x: -200 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.8, ease: 'easeOut' }}
+                        >
+                            Contact Us
+                        </motion.p>
+
+                        <button
+                            onClick={() => {
+                                document
+                                    .getElementById('get-in-touch')
+                                    ?.scrollIntoView({
+                                        behavior: 'smooth',
+                                        block: 'center',
+                                    });
+                            }}
+                            className="app-secondary-button-fill h-12 w-fit !text-black !bg-[#F0B72C]"
+                        >
+                            About Us
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div className="flex flex-col lg:flex-row justify-between px-6 md:px-10 lg:px-20 mt-10 gap-14 mb-10">
+                <div className="w-full lg::w-1/2 flex flex-col space-y-4 ">
                     <h1 className="text-[#001C6A] text-3xl md:text-4xl font-medium mb-2">
                         Ethics Finance Ltd
                     </h1>
@@ -62,7 +128,7 @@ const Contact = () => {
                         future.
                     </p>
                 </div>
-                <div className="w-full md:w-1/2 ">
+                <div className="w-full lg:w-1/2 ">
                     <img src="/images/contactimage.svg" alt="" />
                 </div>
             </div>
@@ -91,7 +157,10 @@ const Contact = () => {
                 </div>
             </div>
 
-            <div className="flex flex-col md:flex-row justify-center px-6 md:px-10 lg:px-20 gap-14 mt-10">
+            <div
+                id="get-in-touch"
+                className="flex flex-col lg:flex-row justify-center px-6 md:px-10 lg:px-20 gap-14 mt-10"
+            >
                 {/* Left Side - Map */}
                 <div className="w-full lg:w-[500px] h-[400px]">
                     <iframe

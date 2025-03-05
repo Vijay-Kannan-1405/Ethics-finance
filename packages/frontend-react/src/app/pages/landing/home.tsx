@@ -219,9 +219,9 @@ const Home = () => {
                 }}
                 viewport={{ once: true, amount: 0.2 }}
             >
-                <div className="flex flex-col md:flex-row gap-6">
+                <div className="flex flex-col lg:flex-row gap-6">
                     {/* Left Section */}
-                    <div className="w-full md:w-1/2">
+                    <div className="w-full lg:w-1/2">
                         <motion.div
                             className="bg-[#F0B72C1A] p-2 md:p-4 w-fit text-sm md:text-lg font-medium text-[#001C6A]"
                             initial={{ opacity: 0, x: -200 }}
@@ -281,7 +281,7 @@ const Home = () => {
                     </div>
 
                     {/* Right Section */}
-                    <div className="flex justify-end gap-2 md:gap-4 w-full lg:w-1/2 md:px-0">
+                    <div className="flex lg:justify-end gap-2 md:gap-4 w-full lg:w-1/2 md:px-0">
                         <motion.img
                             src="https://img.freepik.com/premium-photo/business-people-laptop-celebration-winning-promotion-bonus-teamwork-office-group-excited-happy-employees-team-victory-achievement-meeting-success-by-computer_590464-162151.jpg"
                             alt="Images for Home"

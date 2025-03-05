@@ -155,7 +155,11 @@ const Header = () => {
     return (
         <header className="h-[100px] w-full flex items-center justify-between px-6 md:px-10 xl:px-20 sticky top-0 bg-[#001C6A] z-50 shadow-md">
             {/* Logo */}
-            <img src="images/ethicslogo.svg" alt="logo" className="w-32" />
+            <img
+                src="images/ethicsfinancelogo.svg"
+                alt="logo"
+                className="w-32"
+            />
 
             {/* Navigation */}
             <nav className="hidden lg:flex items-center gap-10 ">

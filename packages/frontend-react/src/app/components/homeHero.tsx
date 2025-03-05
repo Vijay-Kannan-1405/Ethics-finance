@@ -13,19 +13,19 @@ const HomeHero = () => {
             heading: 'Discover Your Perfect Home',
             description:
                 'Find the ideal home that suits your needs and lifestyle. Browse through a variety of properties, from cozy apartments to spacious family homes, in prime locations.',
-            image: 'images/homeimage1.svg',
+            image: 'images/homeimage2.svg',
         },
         {
             heading: 'Smart Investments in Real Estate',
             description:
                 'Unlock the potential of real estate investments. Learn how to make informed decisions on properties that offer high returns and long-term value.',
-            image: 'images/homeimage1.svg',
+            image: 'images/homeimage3.svg',
         },
         {
             heading: 'Simplify Your Buying & Selling Experience',
             description:
                 'With expert guidance and seamless processes, buying or selling a property has never been easier. Get the best deals with transparency and efficiency.',
-            image: 'images/homeimage1.svg',
+            image: 'images/homeimage4.svg',
         },
     ];
 
@@ -71,7 +71,7 @@ const HomeHero = () => {
 
     return (
         <motion.div
-            className="h-auto lg:h-screen w-full bg-no-repeat bg-cover bg-[#001C6A]"
+            className="h-[60vh] md:h-[55vh] lg:h-screen w-full bg-no-repeat bg-cover bg-[#001C6A]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1 }}
@@ -80,7 +80,7 @@ const HomeHero = () => {
                 <AnimatePresence mode="wait">
                     <motion.div
                         key={index}
-                        className="flex flex-col gap-6 md:gap-12 w-full md:w-1/2 pt-10"
+                        className="flex flex-col gap-6 md:gap-12 w-full lg:w-1/2 pt-10"
                         variants={textVariants}
                         initial="hidden"
                         animate="visible"
@@ -101,19 +101,26 @@ const HomeHero = () => {
                     </motion.div>
                 </AnimatePresence>
 
-                <div className="hidden md:flex w-1/2 h-[100vh] justify-end relative text-start overflow-hidden">
+                <div className="hidden lg:flex w-1/2 h-[100vh] justify-end text-start relative overflow-hidden">
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={index}
-                            className="w-[400px] h-[800px] pt-10"
+                            className="relative w-full h-full flex items-end self-end"
                             variants={imageVariants}
                             initial="hidden"
                             animate="visible"
                             exit="exit"
                         >
-                            <img
+                            <motion.img
+                                src="images/homeimagesecondary.svg"
+                                alt="Background Image"
+                                className="absolute bottom-0 right-72 z-20 w-auto h-auto"
+                            />
+
+                            <motion.img
                                 src={content[index].image}
-                                alt="Finance Illustration"
+                                alt="Main Image"
+                                className="absolute bottom-0 right-0 z-10 w-auto h-auto"
                             />
                         </motion.div>
                     </AnimatePresence>

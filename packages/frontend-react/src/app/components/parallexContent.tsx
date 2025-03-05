@@ -7,20 +7,15 @@ interface Props {
 }
 const ParallexContent: React.FC<Props> = ({ title, button }) => {
     return (
-        <div className="relative">
-            {/* Background Section */}
-            <motion.div
-                className="h-[100vh] w-full bg-no-repeat bg-cover bg-center flex bg-fixed"
+        <div className="w-full">
+            <div
+                className="relative h-[100vh] md:h-[60vh] lg:h-[100vh]  w-full bg-no-repeat bg-cover bg-center flex bg-fixed"
                 style={{
                     backgroundImage: `url('images/layout_two.svg')`,
                 }}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 1.2, ease: 'easeOut' }}
-                viewport={{ once: true }}
             >
-                <div className="container m-auto px-6 z-10">
-                    <div className="flex flex-col items-center lg:flex-row lg:items-start">
+                <div className="absolute inset-0 m-10 lg:m-20">
+                    <div className="flex flex-col items-center lg:flex-row lg:items-start lg:mt-20">
                         {/* Left Section */}
                         <motion.div
                             className="text-white w-full lg:w-[60%] text-center lg:text-left mb-6 lg:mb-0 px-4"
@@ -33,10 +28,10 @@ const ParallexContent: React.FC<Props> = ({ title, button }) => {
                             }}
                             viewport={{ once: true }}
                         >
-                            <h1 className="text-3xl sm:text-4xl md:text-[48px]/[60px] font-medium mb-4 md:w-[500px]">
+                            <h1 className="text-3xl sm:text-4xl md:text-[48px]/[60px] font-medium mb-4 lg:w-[500px]">
                                 {title}
                             </h1>
-                            <div className="flex items-center justify-center md:justify-start">
+                            <div className="flex items-center justify-center lg:justify-start">
                                 <motion.a
                                     href="/contact"
                                     className="app-secondary-button-fill text-center h-12 w-fit !bg-white hover:!bg-black mt-6 sm:mt-12 px-6"
@@ -54,7 +49,6 @@ const ParallexContent: React.FC<Props> = ({ title, button }) => {
                                 </motion.a>
                             </div>
                         </motion.div>
-
                         {/* Right Section  */}
                         <motion.div
                             className="w-full lg:w-[40%] flex flex-col items-center lg:items-start mt-6 lg:mt-0"
@@ -72,15 +66,15 @@ const ParallexContent: React.FC<Props> = ({ title, button }) => {
                             <ul className="space-y-3 sm:space-y-4 lg:space-y-6 px-4">
                                 {[
                                     {
-                                        img: 'images/consult.svg',
+                                        img: 'images/parallexicon1.svg',
                                         text: 'Consult with Team',
                                     },
                                     {
-                                        img: 'images/plan.svg',
+                                        img: 'images/parallexicon2.svg',
                                         text: 'We Make a Plan',
                                     },
                                     {
-                                        img: 'images/success.svg',
+                                        img: 'images/parallexicon3.svg',
                                         text: 'Enjoy the Success',
                                     },
                                 ].map((item, index) => (
@@ -112,9 +106,7 @@ const ParallexContent: React.FC<Props> = ({ title, button }) => {
                         </motion.div>
                     </div>
                 </div>
-            </motion.div>
-            {/* color for the image */}
-            <div className="blue-linear h-[100vh]" />
+            </div>
         </div>
     );
 };
