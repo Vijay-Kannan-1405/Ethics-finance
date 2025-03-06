@@ -203,7 +203,7 @@ const Home = () => {
             variants={pageVariants}
             transition={pageTransition}
             whileInView={{ opacity: 1, y: 0, transition: { duration: 0.5 } }}
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: true, amount: 0.1 }}
             className="w-full overflow-hidden"
         >
             {/* Hero Section */}
@@ -217,7 +217,7 @@ const Home = () => {
                     y: 0,
                     transition: { type: 'spring', stiffness: 80, damping: 10 },
                 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true }}
             >
                 <div className="flex flex-col lg:flex-row gap-6">
                     {/* Left Section */}

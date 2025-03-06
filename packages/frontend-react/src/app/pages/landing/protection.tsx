@@ -29,6 +29,7 @@ const Protection = () => {
     const [activeTab, setActiveTab] = useState<any>('protections');
     const [activeIndex, setActiveIndex] = useState(null);
     const [showMore, setShowMore] = useState(false);
+    const [tabsWidth, setTabsWidth] = useState('md:w-[850px]');
     const location = useLocation();
 
     const [startIndex, setStartIndex] = useState(0);
@@ -37,12 +38,14 @@ const Protection = () => {
     const nextSlide = () => {
         if (startIndex + visibleItems < tabs.length) {
             setStartIndex(startIndex + 4);
+            setTabsWidth('md:w-[980px]');
         }
     };
 
     const prevSlide = () => {
         if (startIndex - visibleItems >= 0) {
             setStartIndex(startIndex - visibleItems);
+            setTabsWidth('md:w-[850px]');
         }
     };
 
@@ -79,7 +82,7 @@ const Protection = () => {
                 'Life insurance is a crucial component of financial planning for individuals and families in the UK, providing a safety net that ensures financial security for your loved ones in the event of your passing. By paying regular premiums, policyholders can secure a lump sum payment for their beneficiaries, helping to cover expenses such as mortgage payments, household bills, and even future educational costs for children. Life insurance provides peace of mind, knowing that those you care about most are protected from financial hardship during a difficult time.',
             secondPara:
                 'There are various types of life insurance policies available to suit different needs and circumstances. Term life insurance is one of the most popular options, offering coverage for a specific period, such as 10, 20, or 30 years. This type of policy is often chosen to cover the duration of a mortgage or until children reach adulthood. Whole-of-life insurance, on the other hand, provides coverage for the entirety of the policyholder’s life, guaranteeing a payout whenever death occurs. Additionally, some policies offer critical illness cover, which provides financial support if the policyholder is diagnosed with a serious illness.',
-            image: 'images/protection_lifeinsurace_main.svg',
+            image: 'images/protection_lifeinsurace_main.jpg',
             card1Image: 'images/residential1.svg',
             card1Span: 'Financial Security:',
             card1Text:
@@ -461,7 +464,7 @@ const Protection = () => {
             />
             <div className="px-4 md:px-10 lg:px-20 pt-10 lg:pt-10">
                 {/* Tabs Section */}
-                <div className="w-full md:w-4/5 relative ">
+                <div className={`w-full ${tabsWidth} relative`}>
                     <div className="flex items-center justify-center">
                         {/* Left Navigation Button */}
                         <button
@@ -512,7 +515,7 @@ const Protection = () => {
 
                         {/* Right Navigation Button */}
                         <button
-                            className="absolute right-0 md:right-10 bg-transparent"
+                            className="absolute right-0 md:right-5 bg-transparent"
                             onClick={nextSlide}
                             disabled={startIndex + visibleItems >= tabs.length}
                             style={{

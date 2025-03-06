@@ -125,12 +125,29 @@ const Header = () => {
         new window.google.translate.TranslateElement(
             {
                 pageLanguage: 'en',
+                includedLanguages: 'ta,en,hi',
+                defaultLanguage: 'en',
                 autoDisplay: false,
-                includedLanguages: 'en,ta,hi',
             },
             'google_translate_element'
         );
+
+        setTimeout(() => {
+            // Force English as the selected language
+            const select = document.querySelector('.goog-te-combo');
+            if (select instanceof HTMLSelectElement) {
+                select.value = 'en';
+                select.dispatchEvent(new Event('change'));
+            }
+
+            const widget = document.querySelector('.goog-te-gadget');
+            if (widget instanceof HTMLElement) {
+                widget.style.visibility = 'visible';
+            }
+        }, 500);
     };
+
+    // Load the Google Translate script
     useEffect(() => {
         const addScript = document.createElement('script');
         addScript.setAttribute(
@@ -139,13 +156,42 @@ const Header = () => {
         );
         document.body.appendChild(addScript);
         window.googleTranslateElementInit = googleTranslateElementInit;
+
+        return () => {
+            document.body.removeChild(addScript);
+        };
     }, []);
 
+    // Customize the widget appearance
     useEffect(() => {
-        const poweredByText = document.querySelector('.powered-by');
-        if (poweredByText) {
-            poweredByText.remove();
-        }
+        const interval = setInterval(() => {
+            // Hide "Select Language" text
+            const selectText = document.querySelector(
+                '.goog-te-gadget span:first-child'
+            );
+            if (
+                selectText instanceof HTMLElement &&
+                selectText.textContent?.includes('Select Language')
+            ) {
+                selectText.style.display = 'none';
+            }
+
+            // Remove "Powered by Google" text
+            const poweredByText = document.querySelector('.goog-logo-link');
+            if (poweredByText instanceof HTMLElement) {
+                poweredByText.style.display = 'none';
+            }
+
+            // Hide Google branding iframe
+            const googleIframe = document.querySelector(
+                'iframe.goog-te-banner-frame'
+            );
+            if (googleIframe instanceof HTMLElement) {
+                googleIframe.style.display = 'none';
+            }
+        }, 500);
+
+        return () => clearInterval(interval);
     }, []);
 
     const toggleDropdown = (id: string) => {
@@ -162,7 +208,7 @@ const Header = () => {
             />
 
             {/* Navigation */}
-            <nav className="hidden lg:flex items-center gap-10 ">
+            <nav className="hidden lg:flex items-center gap-8 ">
                 {modules.map((val) => (
                     <div key={val.id} className="relative group">
                         <a
@@ -200,16 +246,16 @@ const Header = () => {
                 ))}
             </nav>
 
-            <div className="flex items-center">
+            <div className="flex items-center gap-2 ">
                 {/* Buttons */}
-                <div className="hidden md:flex gap-4">
-                    <button>
-                        <div id="google_translate_element"></div>
-                    </button>
-                    <button className="app-button h-[40px] mt-[16px] !text-[#F0B72C] !border-[#F0B72C]">
+                <button>
+                    <div id="google_translate_element"></div>
+                </button>
+                <div className="hidden md:flex gap-2 items-center">
+                    <button className=" app-button h-[40px]  !text-[#F0B72C] !border-[#F0B72C]">
                         Login
                     </button>
-                    <button className="app-button-fill h-[40px] mt-[16px] !bg-[#F0B72C] !text-black">
+                    <button className="app-button-fill h-[40px]  !bg-[#F0B72C] !text-black">
                         Register
                     </button>
                 </div>

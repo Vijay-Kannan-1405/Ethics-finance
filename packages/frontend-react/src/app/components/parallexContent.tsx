@@ -14,7 +14,7 @@ const ParallexContent: React.FC<Props> = ({ title, button }) => {
                     backgroundImage: `url('images/layout_two.svg')`,
                 }}
             >
-                <div className="absolute inset-0 m-10 lg:m-20">
+                <div className="absolute inset-0 m-10 lg:m-20 z-10">
                     <div className="flex flex-col items-center lg:flex-row lg:items-start lg:mt-20">
                         {/* Left Section */}
                         <motion.div
@@ -106,6 +106,7 @@ const ParallexContent: React.FC<Props> = ({ title, button }) => {
                         </motion.div>
                     </div>
                 </div>
+                <div className="absolute inset-0 blue-linear"></div>
             </div>
         </div>
     );
