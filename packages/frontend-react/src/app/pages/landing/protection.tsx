@@ -32,6 +32,22 @@ const Protection = () => {
     const [tabsWidth, setTabsWidth] = useState('md:w-[850px]');
     const location = useLocation();
 
+    const images = [
+        'images/protectionhero1.jpg',
+        'images/protectionhero2.jpg',
+        'images/protectionhero3.jpg',
+    ];
+
+    const [index, setIndex] = useState(0);
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setIndex((prevIndex) => (prevIndex + 1) % images.length);
+        }, 5000); // Change image every 5 seconds
+
+        return () => clearInterval(interval);
+    }, []);
+
     const [startIndex, setStartIndex] = useState(0);
     const visibleItems = 4;
 
@@ -457,11 +473,64 @@ const Protection = () => {
             transition={pageTransition}
         >
             {/* Hero Section */}
-            <Heroimage
-                typeName=""
-                propertyTypes={insuranceType}
-                activeTab={activeTab}
-            />
+            <div className="relative w-full h-[40vh] lg:h-[60vh] overflow-hidden bg-[#001C6A]">
+                {/* Image Transition with Zoom-In Effect */}
+                {images.map((img, i) => (
+                    <motion.img
+                        key={i}
+                        src={img}
+                        alt="Background"
+                        className="absolute inset-0 w-full h-full object-cover"
+                        initial={{ opacity: 0, scale: 1 }}
+                        animate={
+                            index === i
+                                ? { opacity: 1, scale: 1.1 }
+                                : { opacity: 0, scale: 1 }
+                        }
+                        transition={{ duration: 3, ease: 'easeOut' }}
+                    />
+                ))}
+
+                <div className="absolute inset-0 blue-linear"></div>
+
+                <div className="px-5 py-12 md:px-10 lg:px-20 lg:pt-20 absolute inset-0 z-20">
+                    <div className="flex flex-col gap-6 md:gap-12 sm:w-full md:w-full">
+                        <div className="flex">
+                            <p className="text-base md:text-xl text-white font-medium">
+                                Home
+                            </p>
+                            <p className="text-base md:text-xl text-white font-medium mx-4">
+                                |
+                            </p>
+                            <p className="text-base md:text-xl text-white font-medium">
+                                Protections
+                            </p>
+                            <p className="text-base md:text-xl text-white font-medium mx-4">
+                                |
+                            </p>
+                            <p className="text-base md:text-xl text-white font-medium">
+                                {insuranceType?.[activeTab]?.name || ''}
+                            </p>
+                        </div>
+
+                        <motion.p
+                            className="text-4xl md:text-6xl font-medium text-white"
+                            initial={{ opacity: 0, x: -200 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.8, ease: 'easeOut' }}
+                        >
+                            {insuranceType?.[activeTab]?.name || ''}
+                        </motion.p>
+
+                        <a
+                            href="/contact"
+                            className="app-secondary-button-fill h-12 w-fit !text-black !bg-[#F0B72C]"
+                        >
+                            Contact Us
+                        </a>
+                    </div>
+                </div>
+            </div>
             <div className="px-4 md:px-10 lg:px-20 pt-10 lg:pt-10">
                 {/* Tabs Section */}
                 <div className={`w-full ${tabsWidth} relative`}>

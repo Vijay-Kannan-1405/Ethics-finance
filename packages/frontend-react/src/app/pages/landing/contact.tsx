@@ -9,7 +9,6 @@ const Contact = () => {
     const images = [
         'images/secondaryimage.svg',
         'images/residentialhome2.webp',
-        'images/residentialhome4.webp',
         'images/residentialhome3.webp',
     ];
     const pageVariants = {
@@ -102,7 +101,7 @@ const Contact = () => {
             </div>
 
             <div className="flex flex-col lg:flex-row justify-between px-6 md:px-10 lg:px-20 mt-10 gap-14 mb-10">
-                <div className="w-full lg::w-1/2 flex flex-col space-y-4 ">
+                <div className="w-full lg:w-1/2 flex flex-col space-y-4 ">
                     <h1 className="text-[#001C6A] text-3xl md:text-4xl font-medium mb-2">
                         Ethics Finance Ltd
                     </h1>
@@ -129,7 +128,11 @@ const Contact = () => {
                     </p>
                 </div>
                 <div className="w-full lg:w-1/2 ">
-                    <img src="/images/contactimage.svg" alt="" />
+                    <img
+                        src="/images/contactimage.svg"
+                        alt="ethics image"
+                        className="w-full h-full"
+                    />
                 </div>
             </div>
 

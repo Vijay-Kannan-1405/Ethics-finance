@@ -124,7 +124,7 @@ const Header = () => {
     const googleTranslateElementInit = () => {
         new window.google.translate.TranslateElement(
             {
-                pageLanguage: 'en',
+                pageLanguage: 'e',
                 includedLanguages: 'ta,en,hi',
                 defaultLanguage: 'en',
                 autoDisplay: false,

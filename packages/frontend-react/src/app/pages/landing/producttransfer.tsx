@@ -270,24 +270,34 @@ const ProductTransfer = () => {
                                 </div>
                                 <button
                                     type="submit"
-                                    className="w-full bg-[#001C6A] p-2 rounded text-white md:text-lg text-semibold"
+                                    className="w-full bg-[#001C6A] p-2 rounded text-white md:text-lg text-semibold mt-2"
                                 >
                                     Submit
                                 </button>
                             </form>
                         </div>
                     </div>
+
                     <div className="hidden w-full md:w-full lg:w-[40%] h-full space-y-10 lg:flex flex-col items-center">
                         <img
                             src="images/producttransfer1.svg"
                             alt="productimage"
+                            className="w-full h-full"
                         />
                         <img
                             src="images/producttransfer2.svg"
                             alt="productimage"
+                            className="w-full h-full"
                         />
                     </div>
                 </div>
+            </div>
+
+            <div className="bg-[#001C6A] h-[120px] md:h-[120px] flex items-center mt-10">
+                <p className="px-6 md:px-10 lg:px-20 text-2xl md:text-[32px] font-medium text-white text-center">
+                    Experience you can trust, Service quality you can easily
+                    count on
+                </p>
             </div>
             <ParallexContent
                 title="We`re delivering the best customer experience"

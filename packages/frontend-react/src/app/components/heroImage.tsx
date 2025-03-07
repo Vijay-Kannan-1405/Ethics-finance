@@ -16,7 +16,6 @@ interface HeroimageProps {
 const images = [
     'images/secondaryimage.svg',
     'images/residentialhome2.webp',
-    'images/residentialhome4.webp',
     'images/residentialhome3.webp',
 ];
 
