@@ -457,7 +457,8 @@ export const TextField = ({
                                 data-testid={`${name}-error`}
                                 className="mt-1 text-xs italic min-h-4 text-gray-400"
                             >
-                                separated by commas, semicolons, or newlines{' '}
+                                separated by commas, semicolons, or
+                                newlines{' '}
                             </span>
                             <br />
                         </>
