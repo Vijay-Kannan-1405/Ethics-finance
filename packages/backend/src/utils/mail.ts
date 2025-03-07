@@ -33,7 +33,7 @@ export const sendMail: ISendMail = async (templatePath, data, config) => {
 
 export type ISendMail = (
     template: string,
-    data: Record<string, string | number>,
+    data: any,
     config: {
         form?: string;
         to?: string | string[];

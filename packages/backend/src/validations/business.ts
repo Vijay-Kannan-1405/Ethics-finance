@@ -38,3 +38,12 @@ export const transferValidation = yup
     })
     .concat(emailValidation)
     .concat(phoneValidation);
+
+export const chatResponseValidation = yup
+    .object()
+    .shape({
+        name: yup.string().required('Name is required'),
+        chat: yup.string().required('Chat is required'),
+    })
+    .concat(emailValidation)
+    .concat(phoneValidation);

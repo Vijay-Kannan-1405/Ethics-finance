@@ -59,3 +59,23 @@ export const addTransfer = (payload: {
         });
         return res;
     });
+
+export const addChatResponse = (payload: {
+    name: string;
+    email: string;
+    phoneNumber: string;
+    chat: string;
+}) =>
+    Request(
+        {
+            method: 'POST',
+            url: `/v1/business/submit-chat`,
+        },
+        payload
+    ).then(async (res) => {
+        window.showToast({
+            type: res.error ? 'error' : 'success',
+            message: res.message,
+        });
+        return res;
+    });

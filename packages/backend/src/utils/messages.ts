@@ -83,5 +83,8 @@ export default {
 
         transferCreated: 'Your transfer request submitted successfully',
         transferFailed: 'Transfer creation failed',
+
+        chatSubmitted: 'Chat message submitted successfully',
+        chatFailed: 'Chat message submission failed',
     },
 };

@@ -1,0 +1,180 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>New Transfer Request Submitted</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f4f4f4;
+                margin: 0;
+                padding: 0;
+            }
+            .email-container {
+                max-width: 600px;
+                margin: 20px auto;
+                background-color: #ffffff;
+                padding: 20px;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            }
+            .email-header {
+                text-align: center;
+                padding-bottom: 20px;
+            }
+            .email-header h1 {
+                color: #333333;
+                margin: 0;
+            }
+            .email-body {
+                font-size: 16px;
+                line-height: 1.6;
+                color: #666666;
+            }
+            .email-body p {
+                margin: 10px 0;
+            }
+            .detail-label {
+                font-weight: bold;
+                color: #333333;
+            }
+            .section-title {
+                font-size: 18px;
+                color: #4caf50;
+                margin: 20px 0 10px;
+            }
+            .email-footer {
+                text-align: center;
+                font-size: 12px;
+                color: #999999;
+                margin-top: 20px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="email-container">
+            <div class="email-header">
+                <h1>New Transfer Request Submitted</h1>
+            </div>
+            <div class="email-body">
+                <p>Dear Admin,</p>
+                <p>
+                    A new transfer request has been submitted. Below are the
+                    details:
+                </p>
+                <p>
+                    <span class="detail-label">Transfer ID:</span> <%=
+                    transferId %>
+                </p>
+                <p><span class="detail-label">Name:</span> <%= data.name %></p>
+                <p>
+                    <span class="detail-label">Email:</span> <%= data.email %>
+                </p>
+                <p>
+                    <span class="detail-label">Phone Number:</span> <%=
+                    data.phoneNumber %>
+                </p>
+                <p>
+                    <span class="detail-label">Date of Birth:</span> <%=
+                    data.dob %>
+                </p>
+                <p>
+                    <span class="detail-label">Account Number:</span> <%=
+                    data.accountNumber %>
+                </p>
+                <p>
+                    <span class="detail-label">Balance:</span> <%= data.balance
+                    %>
+                </p>
+
+                <div class="section-title">Current Address</div>
+                <p>
+                    <span class="detail-label">Address ID:</span> <%=
+                    currentAddressId %>
+                </p>
+                <p>
+                    <span class="detail-label">Door No:</span> <%=
+                    data.currentDoorNo %>
+                </p>
+                <p>
+                    <span class="detail-label">Street:</span> <%=
+                    data.currentStreet %>
+                </p>
+                <p>
+                    <span class="detail-label">City:</span> <%= data.currentCity
+                    %>
+                </p>
+                <p>
+                    <span class="detail-label">State:</span> <%=
+                    data.currentState %>
+                </p>
+                <p>
+                    <span class="detail-label">Country:</span> <%=
+                    data.currentCountry %>
+                </p>
+                <p>
+                    <span class="detail-label">Zip Code:</span> <%=
+                    data.currentZipCode %>
+                </p>
+                <p>
+                    <span class="detail-label">Latitude:</span> <%=
+                    data.currentLatitude %>
+                </p>
+                <p>
+                    <span class="detail-label">Longitude:</span> <%=
+                    data.currentLongitude %>
+                </p>
+
+                <div class="section-title">Transfer Address</div>
+                <p>
+                    <span class="detail-label">Address ID:</span> <%=
+                    transferAddressId %>
+                </p>
+                <p>
+                    <span class="detail-label">Door No:</span> <%=
+                    data.transferDoorNo %>
+                </p>
+                <p>
+                    <span class="detail-label">Street:</span> <%=
+                    data.transferStreet %>
+                </p>
+                <p>
+                    <span class="detail-label">City:</span> <%=
+                    data.transferCity %>
+                </p>
+                <p>
+                    <span class="detail-label">State:</span> <%=
+                    data.transferState %>
+                </p>
+                <p>
+                    <span class="detail-label">Country:</span> <%=
+                    data.transferCountry %>
+                </p>
+                <p>
+                    <span class="detail-label">Zip Code:</span> <%=
+                    data.transferZipCode %>
+                </p>
+                <p>
+                    <span class="detail-label">Latitude:</span> <%=
+                    data.transferLatitude %>
+                </p>
+                <p>
+                    <span class="detail-label">Longitude:</span> <%=
+                    data.transferLongitude %>
+                </p>
+
+                <p>
+                    <span class="detail-label">Timestamp:</span> <%= timestamp
+                    %>
+                </p>
+                <p>
+                    Please review the transfer request and process it
+                    accordingly.
+                </p>
+            </div>
+            <div class="email-footer">
+                <p>© <%= year %> <%= companyName %>. All rights reserved.</p>
+            </div>
+        </div>
+    </body>
+</html>

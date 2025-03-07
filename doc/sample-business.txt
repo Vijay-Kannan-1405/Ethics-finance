@@ -1,0 +1,53 @@
+// Sample data for addContact
+const contactPayload = {
+    name: 'John Doe',
+    email: 'john.doe@example.com',
+    phoneNumber: '+1-555-123-4567',
+    subject: 'Inquiry About Services',
+    message:
+        'Hi, I’d like to know more about your offerings. Please get back to me!',
+};
+
+// Function call
+addContact(contactPayload)
+    .then((response) => {
+        console.log('Response:', response);
+    })
+    .catch((error) => {
+        console.error('Error adding contact:', error);
+    });
+
+// Sample data for addTransfer
+const transferPayload = {
+    name: 'Jane Smith',
+    email: 'jane.smith@example.com',
+    phoneNumber: '+1-555-987-6543',
+    dob: '1990-05-15', // ISO date format (YYYY-MM-DD)
+    accountNumber: '123456789012',
+    balance: 1500.75, // Numeric value in dollars/currency
+    currentDoorNo: '12A',
+    currentStreet: 'Maple Street',
+    currentCity: 'Springfield',
+    currentState: 'Illinois',
+    currentCountry: 'USA',
+    currentZipCode: '62701',
+    currentLatitude: '39.7817', // Optional: latitude as string
+    currentLongitude: '-89.6501', // Optional: longitude as string
+    transferDoorNo: '45B',
+    transferStreet: 'Oak Avenue',
+    transferCity: 'Lincoln',
+    transferState: 'Nebraska',
+    transferCountry: 'USA',
+    transferZipCode: '68508',
+    transferLatitude: '40.8136', // Optional: latitude as string
+    transferLongitude: '-96.7026', // Optional: longitude as string
+};
+
+// Function call
+addTransfer(transferPayload)
+    .then((response) => {
+        console.log('Response:', response);
+    })
+    .catch((error) => {
+        console.error('Error adding transfer:', error);
+    });

@@ -67,3 +67,29 @@ export const addTransferRepo = async ({
 
     return queryResponse;
 };
+
+export const addChatResponseRepo = async ({
+    responseId,
+    name,
+    email,
+    phoneNumber,
+    chat,
+}: {
+    responseId: string;
+    name: string;
+    email: string;
+    phoneNumber: string;
+    chat: string;
+}) => {
+    const query = `INSERT INTO chat_responses (responseId, name, email, phoneNumber, chat) VALUES (?, ?, ?, ?, ?)`;
+
+    const queryResponse = await executeQuery(query, [
+        responseId,
+        name,
+        email,
+        phoneNumber,
+        chat,
+    ]);
+
+    return queryResponse;
+};
