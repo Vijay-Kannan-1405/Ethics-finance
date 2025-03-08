@@ -24,7 +24,7 @@ export default () => {
         email: '',
         phone: '',
     });
-    const [isOpen, setIsOpen] = useState(false);
+    const [isOpen, setIsOpen] = useState(true);
     const [isBotTyping, setIsBotTyping] = useState(false);
     const messagesEndRef = useRef<HTMLDivElement>(null);
 
