@@ -415,6 +415,17 @@ export default () => {
         }
     }, [placeId]);
 
+    useEffect(() => {
+        document.documentElement.style.setProperty(
+            '--scale-factor',
+            window.devicePixelRatio.toString()
+        );
+        if (window.devicePixelRatio >= 1 && window.innerWidth > 768) {
+            const scale = 1 / window.devicePixelRatio;
+            document.body.style.zoom = `${scale}`;
+        }
+    }, []);
+
     return (
         <div className="flex flex-col gap-5 items-center justify-center h-screen w-screen">
             <div className="max-w-lg w-full flex flex-col gap-2 app-container !p-0 overflow-hidden">

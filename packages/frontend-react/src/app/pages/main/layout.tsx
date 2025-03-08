@@ -1,5 +1,5 @@
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 
 //
 import { Sidebar } from './components/sidebar';
@@ -11,6 +11,17 @@ import { routes } from 'services/constants/routes';
 export default () => {
     const navigate = useNavigate();
     const { pathname, search } = useLocation();
+
+    useEffect(() => {
+        document.documentElement.style.setProperty(
+            '--scale-factor',
+            window.devicePixelRatio.toString()
+        );
+        if (window.devicePixelRatio >= 1 && window.innerWidth > 768) {
+            const scale = 1 / window.devicePixelRatio;
+            document.body.style.zoom = `${scale}`;
+        }
+    }, []);
 
     useLayoutEffect(() => {
         window.scrollTo(0, 0);

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 //
@@ -12,6 +12,17 @@ export default () => {
     const [showInstruction, setShowInstruction] = useState(false);
 
     const handleInstruction = () => setShowInstruction((prev) => !prev);
+
+    useEffect(() => {
+        document.documentElement.style.setProperty(
+            '--scale-factor',
+            window.devicePixelRatio.toString()
+        );
+        if (window.devicePixelRatio >= 1 && window.innerWidth > 768) {
+            const scale = 1 / window.devicePixelRatio;
+            document.body.style.zoom = `${scale}`;
+        }
+    }, []);
 
     return (
         <div className="flex flex-col gap-5 mt-28 items-center w-screen">

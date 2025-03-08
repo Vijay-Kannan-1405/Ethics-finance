@@ -66,6 +66,17 @@ export default () => {
         if (!token) navigate(routes.root);
     }, [searchParams.get('token')]);
 
+    useEffect(() => {
+        document.documentElement.style.setProperty(
+            '--scale-factor',
+            window.devicePixelRatio.toString()
+        );
+        if (window.devicePixelRatio >= 1 && window.innerWidth > 768) {
+            const scale = 1 / window.devicePixelRatio;
+            document.body.style.zoom = `${scale}`;
+        }
+    }, []);
+
     //
     return (
         <div className="flex flex-col gap-5 items-center justify-center h-screen w-screen">

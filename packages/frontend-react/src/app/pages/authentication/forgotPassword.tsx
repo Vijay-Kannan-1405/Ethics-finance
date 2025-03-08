@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { emailRegex } from 'services/constants/regex';
 import { routes } from 'services/constants/routes';
@@ -31,6 +32,17 @@ export default () => {
         const res = await requestResetPassword(payload.email);
         return !res.error;
     };
+
+    useEffect(() => {
+        document.documentElement.style.setProperty(
+            '--scale-factor',
+            window.devicePixelRatio.toString()
+        );
+        if (window.devicePixelRatio >= 1 && window.innerWidth > 768) {
+            const scale = 1 / window.devicePixelRatio;
+            document.body.style.zoom = `${scale}`;
+        }
+    }, []);
 
     return (
         <div className="flex flex-col gap-5 items-center justify-center h-screen w-screen">

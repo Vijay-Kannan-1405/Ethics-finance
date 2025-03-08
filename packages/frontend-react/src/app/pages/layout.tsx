@@ -9,6 +9,8 @@ const Layout = () => {
 
     useLayoutEffect(() => {
         window.scrollTo(0, 0);
+        document.documentElement.style.setProperty('--scale-factor', '1');
+        document.body.style.zoom = '1';
     }, [pathname, search]);
 
     return (
