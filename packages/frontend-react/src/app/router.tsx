@@ -20,10 +20,10 @@ const Private = ({
     if (user?.loading) return <Loading />;
 
     if (
-        user?.role === 'user'
-        // (user?.userId &&
-        //     user?.role !== 'admin' &&
-        //     user?.idVerified !== 'verified')
+        user?.role === 'user' ||
+        (user?.userId &&
+            user?.role !== 'admin' &&
+            user?.idVerified !== 'verified')
     )
         return <Navigate to={routes.registerComplete} />;
 
@@ -40,7 +40,8 @@ const Private = ({
 };
 
 //
-const MainPage = lazy(() => import('src/app/pages/main'));
+const Layout = lazy(() => import('src/app/pages/layout'));
+// const MainPage = lazy(() => import('src/app/pages/main'));
 const SignInPage = lazy(() => import('src/app/pages/authentication/signIn'));
 const SignUpPage = lazy(() => import('src/app/pages/authentication/signUp'));
 const RegistrationCompletePage = lazy(
@@ -55,7 +56,20 @@ const ResetPasswordPage = lazy(
 const VerificationPage = lazy(
     () => import('src/app/pages/authentication/verification')
 );
-// const UserPage = lazy(() => import('src/app/pages/authentication/user'));
+const HomePage = lazy(() => import('src/app/pages/landing/home'));
+const ResdentialPage = lazy(() => import('src/app/pages/landing/residential'));
+const ProductTransferPage = lazy(
+    () => import('src/app/pages/landing/producttransfer')
+);
+const CommercialPage = lazy(() => import('src/app/pages/landing/commercial'));
+const ProtectionPage = lazy(() => import('src/app/pages/landing/protection'));
+const ContactPage = lazy(() => import('src/app/pages/landing/contact'));
+const PrivacyPolicyPage = lazy(
+    () => import('src/app/pages/landing/privacypolicy')
+);
+const TermsAndConditions = lazy(
+    () => import('src/app/pages/landing/termsandconditions')
+);
 
 //
 const MainLayout = lazy(() => import('src/app/pages/main/layout'));
@@ -77,10 +91,6 @@ const NotificationPage = lazy(() => import('src/app/pages/main/notifications'));
 //
 const Router = () =>
     useRoutes([
-        {
-            path: routes.root,
-            element: <MainPage />,
-        },
         {
             path: routes.signIn,
             element: (
@@ -176,6 +186,48 @@ const Router = () =>
                 {
                     path: routes.notification,
                     element: <NotificationPage />,
+                },
+            ],
+        },
+        {
+            path: routes.root,
+            element: <Layout />,
+            children: [
+                {
+                    path: routes.root,
+                    element: <HomePage />,
+                },
+                // {
+                //     path: routes.home,
+                //     element: <HomePage />,
+                // },
+                {
+                    path: routes.residential,
+                    element: <ResdentialPage />,
+                },
+                {
+                    path: routes.producttransfer,
+                    element: <ProductTransferPage />,
+                },
+                {
+                    path: routes.commercial,
+                    element: <CommercialPage />,
+                },
+                {
+                    path: routes.protections,
+                    element: <ProtectionPage />,
+                },
+                {
+                    path: routes.contact,
+                    element: <ContactPage />,
+                },
+                {
+                    path: routes.privacypolicy,
+                    element: <PrivacyPolicyPage />,
+                },
+                {
+                    path: routes.termsandconditions,
+                    element: <TermsAndConditions />,
                 },
             ],
         },

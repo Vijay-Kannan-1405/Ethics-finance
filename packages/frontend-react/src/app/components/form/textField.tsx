@@ -314,6 +314,7 @@ export const TextField = ({
             ) : (
                 <div
                     className={`flex text-md border hover:border-gray-500 text-md w-full rounded-[3px] relative items-center gap-1 transition-border duration-300 bg-white ${layoutClass} ${disabled ? 'bg-gray-200 dark:bg-gray-600 text-gray-400 dark:text-gray-300' : ''}`}
+                    // className={`flex text-md border hover:border-gray-500 text-md w-full rounded relative items-center gap-1 transition-border duration-300 ${layoutClass} ${disabled ? 'bg-gray-200 dark:bg-gray-600 text-gray-400 dark:text-gray-300' : ''}`}
                 >
                     {startIcon}
                     {['date', 'datetime-local'].includes(type) && (
@@ -457,8 +458,7 @@ export const TextField = ({
                                 data-testid={`${name}-error`}
                                 className="mt-1 text-xs italic min-h-4 text-gray-400"
                             >
-                                separated by commas, semicolons, or
-                                newlines{' '}
+                                separated by commas, semicolons, or newlines{' '}
                             </span>
                             <br />
                         </>

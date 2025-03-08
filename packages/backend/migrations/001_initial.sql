@@ -55,6 +55,7 @@ VALUES
         '+123456789',
         '2000-01-01',
         NULL,
+        'unActivated',
         'active',
         'admin',
         NULL,
