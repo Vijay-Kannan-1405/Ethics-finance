@@ -1,7 +1,7 @@
 import { faker } from '@faker-js/faker';
 
 const generateUKPhoneNumber = (): string => {
-    const prefix = '07'; // UK mobile numbers start with 07
+    const prefix = '7'; // UK mobile numbers start with 07
     const randomDigits = Math.floor(100000000 + Math.random() * 900000000); // Generate 9 random digits
     return prefix + randomDigits.toString(); // Combine prefix with random 9 digits
 };

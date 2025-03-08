@@ -279,13 +279,13 @@ const Header = () => {
                 </button>
                 <div className="hidden md:flex gap-2 items-center">
                     <button
-                        className=" app-button h-[40px]  !text-[#F0B72C] !border-[#F0B72C]"
+                        className=" app-button-2 h-[40px]  !text-[#F0B72C] !border-[#F0B72C]"
                         onClick={() => navigate(routes.signIn)}
                     >
                         Login
                     </button>
                     <button
-                        className="app-button-fill h-[40px]  !bg-[#F0B72C] !text-black"
+                        className="app-button-fill-2 h-[40px]  !bg-[#F0B72C] !text-black"
                         onClick={() => navigate(routes.signUp)}
                     >
                         Register
@@ -364,13 +364,13 @@ const Header = () => {
                     <div className="flex flex-col items-start gap-4 py-4 ps-5">
                         {/* <div id="google_translate_element"></div> */}
                         <button
-                            className="app-button w-3/4 !text-[#F0B72C] !border-[#F0B72C]"
+                            className="app-button-2 w-3/4 !text-[#F0B72C] !border-[#F0B72C]"
                             onClick={() => navigate(routes.signIn)}
                         >
                             Login
                         </button>
                         <button
-                            className="app-button-fill w-3/4 !bg-[#F0B72C] !text-black"
+                            className="app-button-fill-2 w-3/4 !bg-[#F0B72C] !text-black"
                             onClick={() => navigate(routes.signUp)}
                         >
                             Register

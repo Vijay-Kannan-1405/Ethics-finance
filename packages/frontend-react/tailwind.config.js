@@ -177,7 +177,7 @@ module.exports = {
                 100: '#DDE0E8',
                 200: '#DDE0E8',
                 300: '#267f4c',
-                400: '#316c58',
+                400: '#001C6A',
                 500: '#001C6A',
             },
             // primary: {
@@ -1080,10 +1080,10 @@ module.exports = {
                     '@apply px-4 py-1.5 rounded-md w-fit h-fit flex items-center border justify-center hover:bg-primary-500 hover:text-white hover:dark:bg-white hover:dark:text-black hover:shadow-[0_0_8px_3px_#00000020] dark:hover:shadow-[0_0_10px_5px_#ffffff50] transition-all duration-300':
                         {},
                 },
-                // '.app-button': {
-                //     '@apply px-8 py-2 rounded-xl w-fit flex items-center border rounded border-primary-400 justify-center hover:bg-black hover:text-white hover:dark:bg-gray-100 hover:dark:text-black hover:shadow-[0_0_10px_5px_#ffffff50] transition-all duration-300':
-                //         {},
-                // },
+                '.app-button-2': {
+                    '@apply px-8 py-2 rounded-xl w-fit flex items-center border rounded border-primary-400 justify-center hover:bg-black hover:text-white hover:dark:bg-gray-100 hover:dark:text-black hover:shadow-[0_0_10px_5px_#ffffff50] transition-all duration-300':
+                        {},
+                },
                 '.app-button-fill': {
                     '@apply px-4 py-1.5 rounded-md w-fit h-fit flex items-center border border-primary-500 justify-center bg-primary-500 text-white dark:bg-white dark:text-black hover:shadow-[0_0_8px_3px_#00000020] dark:hover:shadow-[0_0_10px_5px_#ffffff50] transition-all duration-300':
                         {},
@@ -1092,10 +1092,10 @@ module.exports = {
                     '@apply px-4 py-1.5 rounded-md w-fit h-fit flex items-center justify-center bg-gradient-to-r from-50% from-primary-300 to-primary-200 text-white dark:bg-white dark:text-black hover:shadow-[0_0_8px_3px_#00000020] dark:hover:shadow-[0_0_10px_5px_#ffffff50] transition-all duration-300':
                         {},
                 },
-                // '.app-button-fill': {
-                //     '@apply px-8 py-2 rounded-xl w-fit flex items-center border rounded justify-center hover:bg-black hover:text-white hover:dark:bg-white hover:dark:text-black hover:shadow-[0_0_10px_5px_#ffffff50] transition-all duration-300 bg-primary-400 text-white':
-                //         {},
-                // },
+                '.app-button-fill-2': {
+                    '@apply px-8 py-2 rounded-xl w-fit flex items-center border rounded justify-center hover:bg-black hover:text-white hover:dark:bg-white hover:dark:text-black hover:shadow-[0_0_10px_5px_#ffffff50] transition-all duration-300 bg-primary-400 text-white':
+                        {},
+                },
                 '.app-secondary-button-fill': {
                     '@apply px-8 py-2 rounded-xl w-fit flex items-center border rounded justify-center hover:bg-black hover:text-white hover:dark:bg-white hover:dark:text-black hover:shadow-[0_0_10px_5px_#ffffff50] transition-all duration-300 bg-primary-300 text-black':
                         {},

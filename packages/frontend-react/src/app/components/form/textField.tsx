@@ -296,8 +296,8 @@ export const TextField = ({
                         <input
                             key={i + 1}
                             data-ref={`${name}-otpInputs`}
-                            name={name + i + 1}
-                            data-testid={name + i + 1}
+                            name={name + i}
+                            data-testid={name + i}
                             type={type}
                             disabled={disabled}
                             className={`text-md rounded-[3px] outline-none bg-transparent text-center w-10 h-10 bg-gray-100 dark:bg-none ${size} ${

@@ -2,6 +2,7 @@ import { useLayoutEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Header from '../components/landing/header';
 import Footer from '../components/landing/footer';
+import ChatBot from './main/chatBot';
 
 const Layout = () => {
     const { pathname, search } = useLocation();
@@ -12,6 +13,7 @@ const Layout = () => {
 
     return (
         <div>
+            <ChatBot />
             <Header />
             <Outlet />
             <Footer />

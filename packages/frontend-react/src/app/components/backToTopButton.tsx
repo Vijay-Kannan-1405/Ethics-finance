@@ -23,7 +23,7 @@ const BackToTop = () => {
     return (
         <button
             onClick={scrollToTop}
-            className={`fixed bottom-10 right-10 p-3 bg-[#001C6A] text-white rounded-full shadow-lg shadow-black transition-opacity z-50 duration-300 ${
+            className={`fixed bottom-10 right-24 p-3 bg-[#001C6A] text-white rounded-full shadow-lg shadow-black transition-opacity z-50 duration-300 ${
                 isVisible ? 'opacity-100' : 'opacity-0'
             }`}
         >
