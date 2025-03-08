@@ -12,17 +12,17 @@ import { SocketProvider } from 'src/providers/socketContext';
 //
 function App() {
     useEffect(() => {
-        document.getElementsByTagName('title')[0]!.innerText =
-            import.meta.env.VITE_APP_NAME;
+        // document.getElementsByTagName('title')[0]!.innerText =
+        //     import.meta.env.VITE_APP_NAME;
 
-        document.documentElement.style.setProperty(
-            '--scale-factor',
-            window.devicePixelRatio.toString()
-        );
-        if (window.devicePixelRatio >= 1 && window.innerWidth > 768) {
-            const scale = 1 / window.devicePixelRatio;
-            document.body.style.zoom = `${scale}`;
-        }
+        // document.documentElement.style.setProperty(
+        //     '--scale-factor',
+        //     window.devicePixelRatio.toString()
+        // );
+        // if (window.devicePixelRatio >= 1 && window.innerWidth > 768) {
+        //     const scale = 1 / window.devicePixelRatio;
+        //     document.body.style.zoom = `${scale}`;
+        // }
 
         let count = 0;
         const timer = setInterval(() => {
