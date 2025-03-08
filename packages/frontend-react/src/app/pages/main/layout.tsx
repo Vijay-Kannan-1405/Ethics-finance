@@ -1,4 +1,5 @@
-import { Outlet, useNavigate } from 'react-router-dom';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { useLayoutEffect } from 'react';
 
 //
 import { Sidebar } from './components/sidebar';
@@ -9,6 +10,12 @@ import { routes } from 'services/constants/routes';
 //
 export default () => {
     const navigate = useNavigate();
+    const { pathname, search } = useLocation();
+
+    useLayoutEffect(() => {
+        window.scrollTo(0, 0);
+    }, [pathname, search]);
+
     return (
         <div className="flex w-screen">
             <Sidebar />

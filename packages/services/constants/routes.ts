@@ -20,4 +20,12 @@ export const routes = {
     userVerification: `${baseURL}app/user-verification`,
     createMortgage: `${baseURL}app/create-mortgage`,
     notification: `${baseURL}app/notifications`,
+    home: `${baseURL}home`,
+    residential: `${baseURL}residential`,
+    producttransfer: `${baseURL}producttransfer`,
+    commercial: `${baseURL}commercial`,
+    protections: `${baseURL}protections`,
+    contact: `${baseURL}contact`,
+    privacypolicy: `${baseURL}privacypolicy`,
+    termsandconditions: `${baseURL}termsandconditions`,
 };

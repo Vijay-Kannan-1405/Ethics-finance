@@ -69,7 +69,9 @@ export const Sidebar = () => {
                         className={`w-5 h-5 ${minimize ? '-rotate-90' : 'rotate-90'}`}
                     />
                 </button>
-                {minimize ? '' : 'MortgageAdvisor'}
+                <p onClick={() => navigate(routes.root)}>
+                    {minimize ? '' : 'MortgageAdvisor'}
+                </p>
             </div>
             {navigation.map((menu) => (
                 <div

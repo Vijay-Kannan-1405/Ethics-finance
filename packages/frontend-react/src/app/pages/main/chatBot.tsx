@@ -232,20 +232,23 @@ export default () => {
     };
 
     return (
-        <div className="fixed flex w-full h-[70dvh] min-h-full flex-col">
+        <>
             <button
-                className="fixed bottom-4 right-4 p-1 bg-primary-500 text-white rounded-full shadow-lg hover:bg-primary-600 transition-colors"
+                className="fixed bottom-10 right-10 p-3 bg-primary-500 text-white rounded-full shadow-lg shadow-black transition-opacity z-50 duration-300"
                 onClick={() => setIsOpen(true)}
             >
-                <Logo className="w-12 h-12" />
+                <SvgIcon
+                    path="/icons/svg/app/message.svg"
+                    className="w-7 h-7 text-current"
+                />
             </button>
 
             {isOpen && (
-                <div className="max-w-sm max-h-[70dvh] h-full w-full fixed right-2 bottom-20 shadow-xl rounded-lg overflow-hidden flex flex-col bg-white">
+                <div className="max-w-sm max-h-[70dvh] h-full w-full fixed right-2 bottom-28 shadow-xl rounded-lg overflow-hidden flex flex-col bg-white !z-50">
                     <div className="flex gap-3 items-center p-3 bg-gray-50 border-b rounded-t-lg">
-                        <p className="font-bold text-lg flex items-center gap-1">
+                        <p className="font-bold text-lg flex items-center gap-1 text-logo-500">
                             <Logo className="w-8 h-8" />
-                            Ethics Chatbot
+                            {import.meta.env.VITE_APP_NAME}
                         </p>
                         <button
                             className="ml-auto text-gray-600 hover:text-gray-800"
@@ -316,11 +319,11 @@ export default () => {
                                           ? 'Your phone...'
                                           : 'Type a message...'
                             }
-                            startIcon={
+                            endIcon={
                                 <button onClick={handleSend}>
                                     <SvgIcon
                                         path="/icons/svg/app/send.svg"
-                                        className="w-5 h-5 ml-3 -mr-1 cursor-pointer"
+                                        className="w-5 h-5 mr-3 -ml-1 cursor-pointer"
                                     />
                                 </button>
                             }
@@ -331,6 +334,6 @@ export default () => {
                     </div>
                 </div>
             )}
-        </div>
+        </>
     );
 };

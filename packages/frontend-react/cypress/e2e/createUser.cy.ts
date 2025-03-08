@@ -6,6 +6,9 @@ import { generateUserDetails } from '../fixtures/users';
 const viewportWidth = Cypress.env('viewportWidth') || 1280;
 const viewportHeight = Cypress.env('viewportHeight') || 720;
 
+const email = Cypress.env('email') || 'admin@gmail.com';
+const password = Cypress.env('password') || 'Dev@123456';
+
 describe('Authentication', () => {
     beforeEach(() => {
         cy.viewport(viewportWidth, viewportHeight);
@@ -22,10 +25,8 @@ describe('Authentication', () => {
         cy.intercept('POST', `/v1/user/login`).as('loginAccount');
 
         cy.visit(`${baseURL}/sign-in`);
-        cy.get('[data-testid="email"]').clear().type(Cypress.env('email'));
-        cy.get('[data-testid="password"]')
-            .clear()
-            .type(Cypress.env('password'));
+        cy.get('[data-testid="email"]').clear().type(email);
+        cy.get('[data-testid="password"]').clear().type(password);
         cy.get('[data-testid="SUBMIT"]').click();
 
         cy.wait('@loginAccount').then((interception) => {
@@ -63,8 +64,16 @@ describe('Authentication', () => {
                 OTP = interception.response?.body?.data?.split(' ');
                 expect(interception.response?.statusCode).to.equal(200);
 
-                cy.get('[data-testid="emailOTP"]').clear().type(OTP[0]);
-                cy.get('[data-testid="phoneOTP"]').clear().type(OTP[1]);
+                OTP[0].split('').forEach((digit, index) => {
+                    cy.get(`[data-testid="emailOTP${index}"]`)
+                        .clear()
+                        .type(digit);
+                });
+                OTP[1].split('').forEach((digit, index) => {
+                    cy.get(`[data-testid="phoneOTP${index}"]`)
+                        .clear()
+                        .type(digit);
+                });
                 cy.get('[data-testid="SUBMIT"]').click();
 
                 cy.get('[data-testid="findAddress"]')

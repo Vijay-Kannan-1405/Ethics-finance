@@ -15,6 +15,22 @@ input::-webkit-inner-spin-button {
     margin: 0;
 }
 
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+button,
+input,
+select,
+textarea {
+    font-family: 'Inter';
+}
+
 /* Firefox */
 input[type='number'] {
     -moz-appearance: textfield;
@@ -135,7 +151,6 @@ input[type='datetime-local']::-webkit-calendar-picker-indicator {
     }
 }
 /* */
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -147,6 +162,7 @@ input[type='datetime-local']::-webkit-calendar-picker-indicator {
         @apply transition-all duration-300;
         @apply dark:border-gray-700;
     }
+    @import url('https://geist-fonts.vercel.app/geist.css');
 }
 
 @layer utilities {
@@ -159,6 +175,20 @@ input[type='datetime-local']::-webkit-calendar-picker-indicator {
             height: calc(100vh * var(--scale-factor));
         }
     }
+
+    .sticky-fix {
+        will-change: transform;
+    }
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    font-family: 'Inter', serif;
+    scroll-behavior: initial !important;
+    touch-action: manipulation;
+    outline: none;
+    /* @apply transition-all duration-300; */
 }
 
 svg,
@@ -176,4 +206,169 @@ path {
 .no-scrollbar {
     -ms-overflow-style: none; /* IE and Edge */
     scrollbar-width: none; /* Firefox */
+}
+
+@keyframes moveIndicator {
+    0% {
+        top: 0;
+    }
+    50% {
+        top: 35%;
+    }
+    100% {
+        top: 73%;
+    }
+}
+
+.moving-bar {
+    animation: moveIndicator 9s infinite ease-in-out;
+}
+
+@keyframes textColorChange {
+    0% {
+        color: #202124;
+    }
+    100% {
+        color: #20212499;
+    } /* Orange */
+}
+
+/* Each p tag gets a delay so they change color one after another */
+.animated-text:nth-child(1) {
+    animation: textColorChange 9s infinite ease-in-out;
+}
+
+.animated-text:nth-child(2) {
+    animation: textColorChange 9s infinite ease-in-out;
+    animation-delay: 3s;
+}
+
+.animated-text:nth-child(3) {
+    animation: textColorChange 9s infinite ease-in-out;
+    animation-delay: 6s;
+}
+
+.blue-linear {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    /* height: 100vh; */
+    width: 100%;
+    background: linear-gradient(rgba(49, 88, 150, 0) 0%, #0026429e 100%);
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('/fonts/inter/Inter-Regular.ttf') format('truetype');
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('/fonts/inter/Inter-Medium.ttf') format('truetype');
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('/fonts/inter/Inter-Bold.ttf') format('truetype');
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('/fonts/inter/Inter-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('/fonts/inter/Inter-Thin.ttf') format('truetype');
+    font-weight: 300;
+}
+
+@font-face {
+    font-family: 'Geist';
+    src: url('https://geist-fonts.vercel.app/fonts/Geist-Regular.woff2')
+        format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+.VIpgJd-ZVi9od-ORHb-OEVmcd {
+    display: none;
+}
+#google_translate_element {
+    width: auto;
+    float: right;
+    text-align: right;
+    display: block;
+}
+.goog-te-banner-frame.skiptranslate {
+    display: none !important;
+}
+body {
+    top: 0px !important;
+}
+#goog-gt-tt {
+    display: none !important;
+    top: 0px !important;
+}
+.goog-tooltip skiptranslate {
+    display: none !important;
+    top: 0px !important;
+}
+.activity-root {
+    display: hide !important;
+}
+.status-message {
+    display: hide !important;
+}
+.started-activity-container {
+    display: hide !important;
+}
+
+/* Hides the "Powered by Google" branding */
+.skiptranslate span a,
+.skiptranslate span a img {
+    display: none !important;
+}
+
+/* Optionally, adjust styling if needed */
+.skiptranslate {
+    /* Your custom styles here */
+}
+.goog-logo-link {
+    display: none !important;
+}
+
+.goog-te-gadget {
+    color: transparent !important;
+}
+
+.goog-te-gadget .goog-te-combo {
+    color: #ffffff !important;
+    /* /* border: 1px solid #267F4C; */
+    border-radius: 4px;
+    padding: 10px;
+    margin: 16px 4px 0 !important;
+    min-width: 120px !important;
+    cursor: pointer;
+    background-color: #00182a !important ;
+    text-align: center;
+    font-weight: bold;
+}
+
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: transparent;
+    background-image: url("data:image/svg+xml;utf8,<svg fill='black' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>");
+    background-repeat: no-repeat;
+    background-position-x: 95%;
+    background-position-y: 9px;
+    border-radius: 2px;
+    margin-right: 2rem;
+    padding: 1rem;
+    padding-right: 2rem;
 }
