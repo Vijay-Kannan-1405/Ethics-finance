@@ -44,9 +44,9 @@ const limiter = rateLimit({
 if (process.env.MODE !== 'development') {
     app.use(limiter);
 }
-if (process.env.MODE === 'development') {
-    app.use(cors({ origin: process.env.CORS_ORIGIN, credentials: true }));
-}
+// if (process.env.MODE === 'development') {
+app.use(cors({ origin: '*', credentials: true }));
+// }
 app.use(bodyParser.json({ limit: '5MB' }));
 app.use(bodyParser.urlencoded({ limit: '5MB', extended: true }));
 app.use(cookieParser());
