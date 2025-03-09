@@ -2,31 +2,28 @@ name: Production deployment CD
 
 on:
     push:
-        branches: [production]
+        branches: [master]
         paths:
             [
                 'packages/backend/**',
                 'packages/frontend-react/**',
-                'packages/frontend-vue/**',
                 'packages/services/**',
             ]
 
 concurrency:
-    group: ${{ github.ref }}
+    group: cd-${{ github.ref }}
     cancel-in-progress: true
 
 jobs:
     build-backend:
         runs-on: ubuntu-latest
-        if: ${{ github.event.head_commit.modified && contains(github.event.head_commit.modified, 'packages/backend/') }}
-
         steps:
             - name: Checkout Repository
               uses: actions/checkout@v4
 
             - uses: actions/setup-node@v4
               with:
-                  node-version: '20.14.0'
+                  node-version: '22.14.0'
 
             - name: Cache npm dependencies
               uses: actions/cache@v4
@@ -37,14 +34,13 @@ jobs:
                       ${{ runner.os }}-node-
 
             - name: Install Dependencies
-              working-directory: packages/backend
               run: npm ci
 
             - name: Build backend
               working-directory: packages/backend
               run: |
-                  echo "${{ secrets.PRODUCTION_BACKEND_ENV }}" > .env
                   npm run build
+                  echo "${{ secrets.PRODUCTION_BACKEND_ENV }}" > out/.env
 
             - name: Upload to Server
               uses: appleboy/scp-action@v0.1.7
@@ -53,22 +49,33 @@ jobs:
                   username: ${{ secrets.PROD_SSH_USERNAME }}
                   key: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
                   port: ${{ secrets.PROD_SSH_PORT }}
-                  source: 'packages/backend/dist/'
-                  target: ${{ secrets.PROD_REMOTE_DIRECTORY_PATH }}
+                  source: 'packages/backend/out/'
+                  target: ${{ secrets.PROD_REMOTE_BACKEND_DIRECTORY_PATH }}
                   rm: true
                   strip_components: 3
 
+            - name: Setup Server
+              uses: appleboy/ssh-action@master
+              with:
+                  host: ${{ secrets.PROD_SSH_HOST }}
+                  username: ${{ secrets.PROD_SSH_USERNAME }}
+                  key: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
+                  port: ${{ secrets.PROD_SSH_PORT }}
+                  script: |
+                      cd ${{ secrets.PROD_REMOTE_BACKEND_DIRECTORY_PATH }}
+                      npm i
+                      npm run migrate
+                      pm2 reload ${{ secrets.PROD_BACKEND_APP_NAME }}
+
     build-react-frontend:
         runs-on: ubuntu-latest
-        if: ${{ github.event.head_commit.modified && contains(github.event.head_commit.modified, 'packages/frontend/') }}
-
         steps:
             - name: Checkout Repository
               uses: actions/checkout@v4
 
             - uses: actions/setup-node@v4
               with:
-                  node-version: '20.14.0'
+                  node-version: '22.14.0'
 
             - name: Cache npm dependencies
               uses: actions/cache@v4
@@ -79,7 +86,6 @@ jobs:
                       ${{ runner.os }}-node-
 
             - name: Install Dependencies
-              working-directory: packages/frontend-react
               run: npm ci
 
             - name: Build Frontend
@@ -96,48 +102,6 @@ jobs:
                   key: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
                   port: ${{ secrets.PROD_SSH_PORT }}
                   source: 'packages/frontend-react/dist/'
-                  target: ${{ secrets.PROD_REMOTE_DIRECTORY_PATH }}
-                  rm: true
-                  strip_components: 3
-
-    build-vue-frontend:
-        runs-on: ubuntu-latest
-        if: ${{ github.event.head_commit.modified && contains(github.event.head_commit.modified, 'packages/frontend/') }}
-
-        steps:
-            - name: Checkout Repository
-              uses: actions/checkout@v4
-
-            - uses: actions/setup-node@v4
-              with:
-                  node-version: '20.14.0'
-
-            - name: Cache npm dependencies
-              uses: actions/cache@v4
-              with:
-                  path: ~/.npm
-                  key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
-                  restore-keys: |
-                      ${{ runner.os }}-node-
-
-            - name: Install Dependencies
-              working-directory: packages/frontend-vue
-              run: npm ci
-
-            - name: Build Frontend
-              working-directory: packages/frontend-vue
-              run: |
-                  echo "${{ secrets.PRODUCTION_FRONTEND_ENV }}" > .env
-                  npm run build
-
-            - name: Upload to Server
-              uses: appleboy/scp-action@v0.1.7
-              with:
-                  host: ${{ secrets.PROD_SSH_HOST }}
-                  username: ${{ secrets.PROD_SSH_USERNAME }}
-                  key: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
-                  port: ${{ secrets.PROD_SSH_PORT }}
-                  source: 'packages/frontend-vue/dist/'
-                  target: ${{ secrets.PROD_REMOTE_DIRECTORY_PATH }}
+                  target: ${{ secrets.PROD_REMOTE_REACT_WEB_DIRECTORY_PATH }}
                   rm: true
                   strip_components: 3
