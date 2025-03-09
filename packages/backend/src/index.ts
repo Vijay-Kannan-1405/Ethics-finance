@@ -2,7 +2,6 @@ import express from 'express';
 import { rateLimit } from 'express-rate-limit';
 import cors from 'cors';
 import dotenv from 'dotenv';
-// import helmet from 'helmet';
 import bodyParser from 'body-parser';
 import cookieParser from 'cookie-parser';
 import swaggerUI from 'swagger-ui-express';
@@ -12,7 +11,7 @@ import { CronJob } from 'cron';
 
 dotenv.config();
 
-// Files imports here
+//
 import { errorHandler } from '../src/handler/error';
 import { logAccess } from '../src/handler/logger';
 import { swaggerSpec } from '../src/swagger';
@@ -45,18 +44,14 @@ const limiter = rateLimit({
 if (process.env.MODE !== 'development') {
     app.use(limiter);
 }
-// if (process.env.MODE === 'development') {
-app.use(cors({ origin: 'http://localhost:3000', credentials: true }));
-// }
+if (process.env.MODE === 'development') {
+    app.use(cors({ origin: process.env.CORS_ORIGIN, credentials: true }));
+}
 app.use(bodyParser.json({ limit: '5MB' }));
 app.use(bodyParser.urlencoded({ limit: '5MB', extended: true }));
 app.use(cookieParser());
 app.use(express.json());
 app.disable('x-powered-by');
-// app.use(helmet());
-// app.use(helmet.xssFilter());
-// app.use(helmet.noSniff());
-// app.use(helmet.hidePoweredBy());
 app.use(clientHandler);
 
 app.use('/files', express.static('../assets/files'));
