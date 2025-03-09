@@ -372,13 +372,6 @@ export const urlBase64ToUint8Array = (base64String: string) => {
 
 export const getDeviceToken = async () => {
     try {
-        // Clear existing registrations
-        // const registrations = await navigator.serviceWorker.getRegistrations();
-        // for (const reg of registrations) {
-        //     await reg.unregister();
-        //     console.log('Unregistered old service worker');
-        // }
-
         const registration = await navigator.serviceWorker.register(
             '/sw-notification.js'
         );
