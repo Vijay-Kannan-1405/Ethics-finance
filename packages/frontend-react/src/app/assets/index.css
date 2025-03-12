@@ -161,7 +161,6 @@ input[type='datetime-local']::-webkit-calendar-picker-indicator {
     ::after {
         @apply dark:border-gray-700;
     }
-    @import url('https://geist-fonts.vercel.app/geist.css');
 }
 
 @layer utilities {
@@ -288,8 +287,7 @@ path {
 
 @font-face {
     font-family: 'Geist';
-    src: url('https://geist-fonts.vercel.app/fonts/Geist-Regular.woff2')
-        format('woff2');
+    src: url('/fonts/Geist-Regular.woff2') format('woff2');
     font-weight: normal;
     font-style: normal;
 }

@@ -50,7 +50,7 @@ const Residential = () => {
                 'Finding the perfect home is a significant milestone, and securing the right mortgage is a crucial part of that journey. UK residential mortgages are designed to help individuals and families finance the purchase of their homes, offering a range of options to suit different financial situations and goals. Whether you’re a first-time buyer, moving to a new home, or looking to remortgage, there are various mortgage products available, each with its own terms and conditions.',
             secondPara:
                 'Mortgage lenders in the UK provide several types of residential mortgages, including fixed-rate, variable-rate, and interest-only mortgages. Fixed-rate mortgages offer the security of consistent monthly payments, while variable-rate mortgages can fluctuate with the Bank of England’s base rate. Interest-only mortgages allow borrowers to pay only the interest on the loan for a set period, with the principal due at the end of the term. Understanding these options and working with a knowledgeable mortgage advisor can help you choose the best mortgage for your needs.',
-            image: 'https://www.residentialmtg.com/storage/user-images/1596/46a015ad-3def-4125-821e-d10fc2d355be.png',
+            image: '/images/46a015ad-3def-4125-821e-d10fc2d355be.png',
             card1Image: '/images/residential1.svg',
             card1Span: 'Flexible Options:',
             card1Text:
