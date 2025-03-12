@@ -159,7 +159,6 @@ input[type='datetime-local']::-webkit-calendar-picker-indicator {
     *,
     ::before,
     ::after {
-        @apply transition-all duration-300;
         @apply dark:border-gray-700;
     }
     @import url('https://geist-fonts.vercel.app/geist.css');
