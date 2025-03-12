@@ -51,18 +51,18 @@ const Residential = () => {
             secondPara:
                 'Mortgage lenders in the UK provide several types of residential mortgages, including fixed-rate, variable-rate, and interest-only mortgages. Fixed-rate mortgages offer the security of consistent monthly payments, while variable-rate mortgages can fluctuate with the Bank of England’s base rate. Interest-only mortgages allow borrowers to pay only the interest on the loan for a set period, with the principal due at the end of the term. Understanding these options and working with a knowledgeable mortgage advisor can help you choose the best mortgage for your needs.',
             image: 'https://www.residentialmtg.com/storage/user-images/1596/46a015ad-3def-4125-821e-d10fc2d355be.png',
-            card1Image: 'images/residential1.svg',
+            card1Image: '/images/residential1.svg',
             card1Span: 'Flexible Options:',
             card1Text:
                 'Wide range of mortgage products to suit different financial needs and circumstances.',
-            card2Image: 'images/residential2.svg',
+            card2Image: '/images/residential2.svg',
             card2Span: 'Expert Guidance:',
             card2Text:
                 'Professional mortgage advisors to help navigate the application process and find the best deal.',
             description:
                 'Navigating the mortgage application process can be complex, but with the right guidance, it can be straightforward and manageable. Mortgage brokers and lenders will assess your financial situation, including income, expenses, credit history, and deposit amount, to determine your borrowing capacity. They will also guide you through the documentation required and provide advice on improving your eligibility. With professional support, you can secure a mortgage that fits your budget and long-term financial plans.',
-            image1: 'images/residential_1.svg',
-            image2: 'images/residential_2.svg',
+            image1: '/images/residential_1.svg',
+            image2: '/images/residential_2.svg',
             faqs: [
                 {
                     question:
@@ -96,19 +96,19 @@ const Residential = () => {
                 'Re-mortgaging your property can be a strategic financial move that allows you to take advantage of better interest rates, release equity, or adjust your mortgage terms to better fit your current financial situation. In the UK, re-mortgaging involves switching your existing mortgage to a new deal with either the same lender or a different one, without moving home. This process can help you save money on monthly repayments, reduce the overall cost of your mortgage, or access funds for significant expenses like home improvements.',
             secondPara:
                 'When considering a re-mortgage, it’s important to evaluate the potential savings against any associated costs. These costs can include early repayment charges on your current mortgage, arrangement fees for the new mortgage, and legal fees. Despite these costs, re-mortgaging can often be financially beneficial, particularly if you can secure a lower interest rate. Working with a mortgage advisor can help you navigate the complexities of re-mortgaging and identify the best deals available to you.',
-            image: 'images/re_mortgages_main.svg',
-            card1Image: 'images/residential3.svg',
+            image: '/images/re_mortgages_main.svg',
+            card1Image: '/images/residential3.svg',
             card1Span: 'Potential Cost Savings:',
             card1Text:
                 'Opportunity to secure a lower interest rate and reduce monthly mortgage payments.',
-            card2Image: 'images/residential4.svg',
+            card2Image: '/images/residential4.svg',
             card2Span: 'Equity Release:',
             card2Text:
                 'Access the equity in your home for major expenses or investments.',
             description:
                 'The process of re-mortgaging typically involves assessing your current financial situation, comparing available mortgage products, and applying for the new mortgage. Lenders will review your income, expenses, credit history, and the current value of your property to determine your eligibility. With careful planning and expert guidance, re-mortgaging can be a straightforward process that provides substantial financial benefits, helping you to manage your mortgage more effectively and achieve your financial goals.',
-            image1: 'images/residential_3.svg',
-            image2: 'images/residential_2.svg',
+            image1: '/images/residential_3.svg',
+            image2: '/images/residential_2.svg',
             faqs: [
                 {
                     question: 'What is re-mortgaging?',
@@ -139,19 +139,19 @@ const Residential = () => {
                 'Becoming a homeowner for the first time is an exciting milestone, but it can also be a daunting experience filled with many questions and decisions. The UK residential property market offers various mortgage options tailored specifically for first-time buyers, designed to make the process more accessible and less overwhelming. With the right guidance and resources, first-time buyers can navigate the complexities of securing a mortgage and find a home that fits their needs and budget.',
             secondPara:
                 'First-time buyer mortgages often come with special incentives such as lower deposit requirements, competitive interest rates, and government schemes like Help to Buy and Shared Ownership. These schemes aim to support individuals and families in stepping onto the property ladder. Help to Buy, for instance, offers equity loans to boost your deposit, while Shared Ownership allows you to buy a share of a property and pay rent on the remaining portion. Understanding these options and how they can benefit you is crucial in making an informed decision.',
-            image: 'images/first_time_buyers_main.svg',
-            card1Image: 'images/residential5.svg',
+            image: '/images/first_time_buyers_main.svg',
+            card1Image: '/images/residential5.svg',
             card1Span: 'Special Incentives:',
             card1Text:
                 'Access to lower deposits, competitive rates, and government schemes designed to support first-time buyers.',
-            card2Image: 'images/residential6.svg',
+            card2Image: '/images/residential6.svg',
             card2Span: 'Expert Guidance:',
             card2Text:
                 ' Professional advice to help navigate the mortgage process and find the best options.',
             description:
                 'The journey to homeownership begins with assessing your financial situation, including your income, expenses, and savings. It’s essential to determine how much you can afford to borrow and repay each month. Mortgage advisors can provide invaluable assistance by offering tailored advice, helping you understand the available mortgage products, and guiding you through the application process. With careful planning and professional support, first-time buyers can achieve their dream of owning a home and make a sound investment in their future.',
-            image1: 'images/residential_3.svg',
-            image2: 'images/residential_2.svg',
+            image1: '/images/residential_3.svg',
+            image2: '/images/residential_2.svg',
             faqs: [
                 {
                     question:
@@ -182,19 +182,19 @@ const Residential = () => {
                 'Investing in a buy-to-let property can be a lucrative way to generate rental income and potentially achieve capital growth over time. In the UK, buy-to-let mortgages are specifically designed for individuals who want to purchase properties to rent out. These mortgages differ from standard residential mortgages in terms of criteria and structure, often requiring a larger deposit and higher interest rates. For potential landlords, understanding the nuances of buy-to-let mortgages is crucial to making informed investment decisions and managing the financial aspects of property ownership effectively.',
             secondPara:
                 'Buy-to-let mortgages typically require a deposit of at least 25% of the property’s value, although this can vary depending on the lender and your financial circumstances. Lenders will assess the potential rental income of the property to ensure it can cover the mortgage repayments, often requiring that the rental income be 125% to 145% of the mortgage payments. This focus on rental income rather than personal income means that even those with varying income levels can qualify, provided the property itself is a sound investment. Professional advice from mortgage brokers can help identify the best deals and navigate the application process.',
-            image: 'images/buy_to_let_main.svg',
-            card1Image: 'images/residential7.svg',
+            image: '/images/buy_to_let_main.svg',
+            card1Image: '/images/residential7.svg',
             card1Span: 'Investment Opportunities:',
             card1Text:
                 'Potential for regular rental income and capital growth through property investment.',
-            card2Image: 'images/residential8.svg',
+            card2Image: '/images/residential8.svg',
             card2Span: 'Specialized Mortgage Products:',
             card2Text:
                 'Access to mortgages tailored specifically for buy-to-let investors, with criteria based on rental income.',
             description:
                 'Managing a buy-to-let property involves not just securing the right mortgage but also understanding the responsibilities and costs associated with being a landlord. This includes maintenance, property management, insurance, and compliance with legal requirements such as landlord licensing and safety regulations. A well-chosen buy-to-let mortgage can help optimize your investment returns by minimizing costs and maximizing rental yield. With careful planning and the right support, buy-to-let investors can build a profitable property portfolio that provides steady income and long-term financial growth.',
-            image1: 'images/residential_3.svg',
-            image2: 'images/residential_2.svg',
+            image1: '/images/residential_3.svg',
+            image2: '/images/residential_2.svg',
             faqs: [
                 {
                     question:

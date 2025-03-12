@@ -52,19 +52,19 @@ const Commercial = () => {
                 'UK commercial mortgages are designed for businesses looking to purchase or refinance commercial property. These properties can range from office buildings, retail units, warehouses, and industrial spaces to more specialized properties like hotels and care homes. Unlike residential mortgages, commercial mortgages are tailored to the unique needs of businesses, offering flexible terms and conditions to support growth and operational needs. Whether you are expanding your business premises, investing in new property, or refinancing existing loans, a commercial mortgage can provide the necessary funding to achieve your business goals.',
             secondPara:
                 'The application process for a commercial mortgage involves a thorough assessment of the business’s financial health, including profit and loss statements, balance sheets, and cash flow forecasts. Lenders will also consider the value and potential income of the commercial property, as well as the business’s ability to repay the loan. Typically, commercial mortgages require a larger deposit compared to residential mortgages, often ranging from 20% to 40% of the property’s value. Interest rates may also be higher, reflecting the increased risk associated with commercial lending. Engaging with a knowledgeable mortgage advisor can help businesses navigate the complexities of securing a commercial mortgage and find the best terms available.',
-            image: 'images/commercial_mortage_main.svg',
-            card1Image: 'images/residential7.svg',
+            image: '/images/commercial_mortage_main.svg',
+            card1Image: '/images/residential7.svg',
             card1Span: 'Flexible Financing:',
             card1Text:
                 'Tailored mortgage products to support various business needs, from property purchases to refinancing and expansions.',
-            card2Image: 'images/residential8.svg',
+            card2Image: '/images/residential8.svg',
             card2Span: 'Investment Growth:',
             card2Text:
                 'Opportunities to invest in and expand commercial property holdings, supporting business growth and asset accumulation.',
             description:
                 'In addition to purchasing new property, commercial mortgages can also be used for refinancing existing loans, releasing equity from owned properties, or funding large-scale renovations and expansions. This flexibility makes commercial mortgages a valuable financial tool for businesses at various stages of development. By leveraging the right mortgage product, businesses can optimize their property investments, manage cash flow more effectively, and create a solid foundation for long-term growth and success.',
-            image1: 'images/commercial_1.svg',
-            image2: 'images/commercial_2.svg',
+            image1: '/images/commercial_1.svg',
+            image2: '/images/commercial_2.svg',
             faqs: [
                 {
                     question: 'What is a commercial mortgage?',
@@ -97,19 +97,19 @@ const Commercial = () => {
                 'Re-mortgaging a commercial property in the UK can offer a strategic advantage for businesses seeking to optimize their financial situation. Whether the goal is to secure a better interest rate, consolidate debts, release equity, or fund business expansion, a commercial re-mortgage can provide the necessary financial flexibility. Unlike residential re-mortgages, commercial re-mortgages are tailored to the unique needs of businesses, taking into account factors such as the type of property, business performance, and future growth potential.',
             secondPara:
                 'One of the primary reasons businesses consider re-mortgaging their commercial properties is to take advantage of lower interest rates. If market conditions have improved since the original mortgage was taken out, re-mortgaging can significantly reduce monthly repayments, freeing up capital for other operational needs or investments. Additionally, businesses may re-mortgage to switch from a variable to a fixed rate, providing greater financial stability and predictability in their budgeting.',
-            image: 'images/commercial_re_mortage_main.svg',
-            card1Image: 'images/residential6.svg',
+            image: '/images/commercial_re_mortage_main.svg',
+            card1Image: '/images/residential6.svg',
             card1Span: 'Financial Flexibility:',
             card1Text:
                 'Opportunity to secure better interest rates, release equity, and consolidate debts.',
-            card2Image: 'images/residential5.svg',
+            card2Image: '/images/residential5.svg',
             card2Span: 'Strategic Investment:',
             card2Text:
                 'Access to funds for business expansion, property purchases, or facility enhancements.',
             description:
                 'Another key benefit of commercial re-mortgages is the ability to release equity tied up in the property. This can be particularly beneficial for businesses looking to invest in new projects, purchase additional property, or enhance their existing facilities. The funds released through re-mortgaging can also be used to consolidate existing debts, simplifying financial management and potentially reducing overall interest payments. By carefully considering the terms and conditions of re-mortgage offers, businesses can leverage their property assets to support long-term growth and financial health.',
-            image1: 'images/commercial_1.svg',
-            image2: 'images/commercial_2.svg',
+            image1: '/images/commercial_1.svg',
+            image2: '/images/commercial_2.svg',
             faqs: [
                 {
                     question: 'What is a commercial re-mortgage?',
@@ -141,19 +141,19 @@ const Commercial = () => {
                 'Commercial business loans in the UK provide essential funding for businesses of all sizes, supporting everything from day-to-day operations to large-scale expansions. These loans can be used for a variety of purposes, including purchasing equipment, financing inventory, investing in new property, or even refinancing existing debt. By securing a commercial business loan, companies can ensure they have the necessary capital to grow, innovate, and remain competitive in their industries.',
             secondPara:
                 'One of the key advantages of commercial business loans is their flexibility. Lenders offer a range of loan products tailored to different business needs, including term loans, working capital loans, and lines of credit. Term loans provide a lump sum that is repaid over a fixed period, making them ideal for significant one-time investments such as property purchases or major equipment upgrades. Working capital loans, on the other hand, are designed to cover short-term operational expenses, helping businesses manage cash flow and maintain liquidity during seasonal fluctuations or unexpected expenses.',
-            image: 'images/commercial_bussinesloan_main.svg',
-            card1Image: 'images/residential4.svg',
+            image: '/images/commercial_bussinesloan_main.svg',
+            card1Image: '/images/residential4.svg',
             card1Span: 'Financial Flexibility:',
             card1Text:
                 'Access to a range of loan products tailored to various business needs, from short-term operational expenses to long-term investments.',
-            card2Image: 'images/residential3.svg',
+            card2Image: '/images/residential3.svg',
             card2Span: 'Growth and Innovation:',
             card2Text:
                 ' Enable businesses to invest in new projects, expand operations, and stay competitive in the market.',
             description:
                 'Securing a commercial business loan typically involves a detailed application process where lenders assess the financial health of the business, including credit history, cash flow, and overall business plan. The terms and interest rates of these loans can vary widely based on factors such as the size of the loan, the duration of the repayment period, and the creditworthiness of the borrower. Businesses may benefit from consulting with financial advisors or loan specialists to navigate the loan options available and choose the best financing solution for their specific needs.',
-            image1: 'images/commercial_1.svg',
-            image2: 'images/commercial_2.svg',
+            image1: '/images/commercial_1.svg',
+            image2: '/images/commercial_2.svg',
             faqs: [
                 {
                     question: 'What can commercial business loans be used for?',

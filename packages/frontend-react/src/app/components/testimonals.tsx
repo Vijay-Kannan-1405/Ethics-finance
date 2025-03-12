@@ -8,25 +8,25 @@ const TestimonialsCarousel = () => {
             name: 'Christine Rose',
             role: 'Customer',
             text: "Ethics Finance made buying our first home a smooth and stress-free experience. Their team guided us through everystep, ensuring we got the best rates. We couldn't be happier with their service!",
-            imgSrc: 'images/testimonial1.jpg',
+            imgSrc: '/images/testimonial1.jpg',
         },
         {
             name: 'Selliah K',
             role: 'Customer',
             text: 'Refinancing our mortgage with Ethics Finance was incredibly easy. Their knowledgeable staff found us a lower interest rate, saving us hundreds each month. I highly recommend their services to anyone looking to refinance.',
-            imgSrc: 'images/testimonial2.jpg',
+            imgSrc: '/images/testimonial2.jpg',
         },
         {
             name: 'Pandian S',
             role: 'Customer',
             text: 'Ethics Finance provided exceptional service throughout our home-buying process. They were always available to answer questions and made sure we understood every detail. Their professionalism and dedication made all the difference.',
-            imgSrc: 'images/testimonial3.png',
+            imgSrc: '/images/testimonial3.png',
         },
         {
             name: 'Mike Hardson',
             role: 'Customer',
             text: 'Ethics Finance helped us secure a loan with favorable terms despite our complicated financial situation. Their expertise and patience turned our homeownership dream into a reality. Thank you for your outstanding support!',
-            imgSrc: 'images/testimonial4.png',
+            imgSrc: '/images/testimonial4.png',
         },
     ];
 

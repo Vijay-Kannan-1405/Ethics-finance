@@ -56,7 +56,7 @@ const Footer = () => {
                 {/* Logo & Socials */}
                 <div className="flex flex-col gap-4">
                     <img
-                        src="images/ethicsfinancelogo.svg"
+                        src="/images/ethicsfinancelogo.svg"
                         alt="logo"
                         className="w-36"
                     />

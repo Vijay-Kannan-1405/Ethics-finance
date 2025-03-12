@@ -33,9 +33,9 @@ const Protection = () => {
     const location = useLocation();
 
     const images = [
-        'images/protectionhero1.jpg',
-        'images/protectionhero2.jpg',
-        'images/protectionhero3.jpg',
+        '/images/protectionhero1.jpg',
+        '/images/protectionhero2.jpg',
+        '/images/protectionhero3.jpg',
     ];
 
     const [index, setIndex] = useState(0);
@@ -98,19 +98,19 @@ const Protection = () => {
                 'Life insurance is a crucial component of financial planning for individuals and families in the UK, providing a safety net that ensures financial security for your loved ones in the event of your passing. By paying regular premiums, policyholders can secure a lump sum payment for their beneficiaries, helping to cover expenses such as mortgage payments, household bills, and even future educational costs for children. Life insurance provides peace of mind, knowing that those you care about most are protected from financial hardship during a difficult time.',
             secondPara:
                 'There are various types of life insurance policies available to suit different needs and circumstances. Term life insurance is one of the most popular options, offering coverage for a specific period, such as 10, 20, or 30 years. This type of policy is often chosen to cover the duration of a mortgage or until children reach adulthood. Whole-of-life insurance, on the other hand, provides coverage for the entirety of the policyholder’s life, guaranteeing a payout whenever death occurs. Additionally, some policies offer critical illness cover, which provides financial support if the policyholder is diagnosed with a serious illness.',
-            image: 'images/protection_lifeinsurace_main.jpg',
-            card1Image: 'images/residential1.svg',
+            image: '/images/protection_lifeinsurace_main.jpg',
+            card1Image: '/images/residential1.svg',
             card1Span: 'Financial Security:',
             card1Text:
                 'Provides a financial safety net for your loved ones, covering expenses such as mortgages, bills, and education costs.',
-            card2Image: 'images/residential2.svg',
+            card2Image: '/images/residential2.svg',
             card2Span: 'Peace of Mind:',
             card2Text:
                 'Ensures that your family is protected from financial hardship in the event of your death.',
             description:
                 'When selecting a life insurance policy, it’s essential to consider factors such as the amount of coverage needed, the length of the policy, and any additional benefits that may be required. Comparing quotes from different insurers can help you find the best policy to fit your budget and needs. It’s also advisable to review your policy periodically to ensure it remains adequate as your circumstances change, such as after significant life events like marriage, the birth of a child, or purchasing a home.',
-            image1: 'images/protection1.svg',
-            image2: 'images/protection2.svg',
+            image1: '/images/protection1.svg',
+            image2: '/images/protection2.svg',
             faqs: [
                 {
                     question: 'What is life insurance?',
@@ -142,19 +142,19 @@ const Protection = () => {
                 'Critical illness cover is an essential insurance policy for individuals seeking financial protection against serious health conditions in the UK. This type of insurance provides a lump sum payment if you are diagnosed with a specified critical illness, such as cancer, heart attack, stroke, or multiple sclerosis. The payout can be used to cover medical expenses, household bills, mortgage payments, or any other financial obligations, allowing you to focus on recovery without the added stress of financial worries. This coverage is designed to provide peace of mind, knowing that you and your family will have financial support during challenging times.',
             secondPara:
                 'Critical illness cover differs from standard life insurance in that it focuses specifically on providing benefits while you are alive, after being diagnosed with a severe health condition. Policies typically cover a range of illnesses, but it is crucial to understand the specific conditions included and any exclusions. Some policies also offer additional benefits, such as partial payouts for less severe conditions or coverage for children at no extra .cost. These features make critical illness cover a versatile and valuable addition to your financial protection plan',
-            image: 'images/protection_criticalillness_main.svg',
-            card1Image: 'images/residential3.svg',
+            image: '/images/protection_criticalillness_main.svg',
+            card1Image: '/images/residential3.svg',
             card1Span: 'Financial Protection:',
             card1Text:
                 'Provides a lump sum payment upon diagnosis of a specified critical illness, helping to cover medical costs, living expenses, and other financial commitments.',
-            card2Image: 'images/residential4.svg',
+            card2Image: '/images/residential4.svg',
             card2Span: 'Peace of Mind:',
             card2Text:
                 ' Ensures financial stability and support for you and your family during challenging health crises.',
             description:
                 'When choosing a critical illness policy, consider factors such as the range of conditions covered, the policy’s terms and conditions, and the amount of coverage you need. It is advisable to compare different policies and seek professional advice to ensure you select the best option for your circumstances. Regularly reviewing your policy is also important to ensure it continues to meet your needs, especially after significant life changes such as marriage, having children, or changes in your health status.',
-            image1: 'images/protection1.svg',
-            image2: 'images/protection2.svg',
+            image1: '/images/protection1.svg',
+            image2: '/images/protection2.svg',
             faqs: [
                 {
                     question: 'What is critical illness cover?',
@@ -188,19 +188,19 @@ const Protection = () => {
                 'Residential building insurance is an essential safeguard for homeowners, providing financial protection against damage to the structure of your home. This type of insurance covers the cost of repairing or rebuilding your property if it is damaged by unforeseen events such as fire, floods, storms, or vandalism. Having adequate building insurance ensures that you are not left to bear the financial burden of extensive repairs or a complete rebuild, which can be incredibly costly and stressful.',
             secondPara:
                 'A standard building insurance policy typically covers the main structure of your home, including the roof, walls, floors, and permanent fixtures such as kitchens and bathrooms. It also extends to outbuildings like garages, sheds, and fences. Additionally, some policies may include coverage for alternative accommodation if your home becomes uninhabitable due to an insured event. This means that while repairs are being carried out, you and your family have a place to stay, further reducing the disruption and inconvenience caused by such events.',
-            image: 'images/protection_buildinginsurance_main.svg',
-            card1Image: 'images/residential5.svg',
+            image: '/images/protection_buildinginsurance_main.svg',
+            card1Image: '/images/residential5.svg',
             card1Span: 'Financial Protection:',
             card1Text:
                 ' Covers the cost of repairing or rebuilding your home in case of damage from events like fire, floods, and storms.',
-            card2Image: 'images/residential6.svg',
+            card2Image: '/images/residential6.svg',
             card2Span: 'Peace of Mind:',
             card2Text:
                 ' Ensures you have coverage for alternative accommodation if your home becomes uninhabitable due to an insured event.',
             description:
                 'Securing a commercial business loan typically involves a detailed application process where lenders assess the financial health of the business, including credit history, cash flow, and overall business plan. The terms and interest rates of these loans can vary widely based on factors such as the size of the loan, the duration of the repayment period, and the creditworthiness of the borrower. Businesses may benefit from consulting with financial advisors or loan specialists to navigate the loan options available and choose the best financing solution for their specific needs.',
-            image1: 'images/protection3.svg',
-            image2: 'images/protection4.svg',
+            image1: '/images/protection3.svg',
+            image2: '/images/protection4.svg',
             faqs: [
                 {
                     question: 'What does residential building insurance cover?',
@@ -232,19 +232,19 @@ const Protection = () => {
                 'Contents insurance is a vital safeguard for homeowners and renters in the UK, designed to protect personal belongings within a property against risks such as theft, fire, flooding, and other unforeseen events. This type of insurance covers items like furniture, electronics, clothing, and even kitchen appliances, providing peace of mind that your possessions are protected financially. Whether you own or rent your home, ensuring you have adequate contents insurance is essential for recovering the cost of replacing or repairing items in the event of damage or loss.',
             secondPara:
                 'Policies can vary significantly, so it’s important to understand what your contents insurance covers. Most policies will protect against common perils, but additional coverage might be necessary for high-value items like jewelry, art, or collectibles. Some insurers offer optional extras, such as accidental damage cover, which can be beneficial for families with children or pets. It’s also wise to check if the policy includes new-for-old replacement, which ensures that you receive the full replacement cost for damaged or stolen items, rather than their depreciated value.',
-            image: 'images/protection_contentsinsurance_main.svg',
-            card1Image: 'images/residential7.svg',
+            image: '/images/protection_contentsinsurance_main.svg',
+            card1Image: '/images/residential7.svg',
             card1Span: 'Financial Protection:',
             card1Text:
                 'Access to a range of loan products tailored to various business needs, from short-term operational expenses to long-term investments.',
-            card2Image: 'images/residential8.svg',
+            card2Image: '/images/residential8.svg',
             card2Span: 'Peace of Mind:',
             card2Text:
                 'Provides reassurance that your possessions are protected, reducing stress and uncertainty in the event of an incident.',
             description:
                 'When selecting a contents insurance policy, consider the total value of your belongings to determine the amount of coverage you need. Conducting a thorough home inventory can help in estimating this accurately. Comparing quotes from different insurers is essential to find a policy that fits your budget and provides the best coverage for your needs. Regularly reviewing your policy is also important, especially after significant purchases or lifestyle changes, to ensure that your coverage remains adequate and up-to-date.',
-            image1: 'images/protection3.svg',
-            image2: 'images/protection4.svg',
+            image1: '/images/protection3.svg',
+            image2: '/images/protection4.svg',
             faqs: [
                 {
                     question: 'What is contents insurance?',
@@ -275,19 +275,19 @@ const Protection = () => {
                 'Income and accident protection insurance in the UK provides crucial financial support in case of unexpected events that result in loss of income or incur medical expenses. These policies are designed to safeguard individuals and families by providing a replacement income or lump sum payout if the policyholder becomes unable to work due to illness, injury, or disability. This insurance ensures that essential expenses such as mortgage payments, bills, and living costs can still be met during periods of financial uncertainty.',
             secondPara:
                 'There are various types of income and accident protection policies available to cater to different needs. Income protection insurance, for example, replaces a portion of the policyholder’s income if they are unable to work due to illness or injury. This coverage typically continues until the individual can return to work or reaches retirement age. Accident protection insurance, on the other hand, provides a lump sum payment if the policyholder suffers a specified injury or accident, helping to cover medical expenses or other financial obligations that arise as a result of the accident.',
-            image: 'images/incomeandaccidentmain.svg',
-            card1Image: 'images/residential3.svg',
+            image: '/images/incomeandaccidentmain.svg',
+            card1Image: '/images/residential3.svg',
             card1Span: 'Financial Security:',
             card1Text:
                 'Provides a financial safety net for your loved ones, covering expenses such as mortgages, bills, and education costs.',
-            card2Image: 'images/residential4.svg',
+            card2Image: '/images/residential4.svg',
             card2Span: 'Peace of Mind:',
             card2Text:
                 'Ensures that your family is protected from financial hardship in the event of your death.',
             description:
                 'When selecting a life insurance policy, it’s essential to consider factors such as the amount of coverage needed, the length of the policy, and any additional benefits that may be required. Comparing quotes from different insurers can help you find the best policy to fit your budget and needs. It’s also advisable to review your policy periodically to ensure it remains adequate as your circumstances change, such as after significant life events like marriage, the birth of a child, or purchasing a home.',
-            image1: 'images/protection1.svg',
-            image2: 'images/protection2.svg',
+            image1: '/images/protection1.svg',
+            image2: '/images/protection2.svg',
             faqs: [
                 {
                     question: 'What is income protection insurance?',
@@ -320,19 +320,19 @@ const Protection = () => {
                 'Landlord insurance in the UK is essential for property owners renting out residential or commercial properties. Unlike standard home insurance, landlord insurance provides specific coverage to protect landlords from financial losses associated with renting out their properties. This type of insurance typically includes buildings insurance to cover the structure of the property against risks such as fire, flooding, or vandalism. It may also include contents insurance for furnishings and fixtures provided by the landlord, and liability insurance to protect against claims from tenants or third parties injured on the property.',
             secondPara:
                 'There are different levels of landlord insurance policies available, ranging from basic to comprehensive coverage. Basic policies usually cover essential risks such as fire and theft, while more comprehensive policies may include additional protections like rent guarantee insurance, which compensates landlords if tenants fail to pay rent. Landlord insurance is crucial for safeguarding rental income and investments, providing peace of mind that potential financial losses due to unforeseen circumstances are covered.',
-            image: 'images/landlorninsurancemain.svg',
-            card1Image: 'images/residential5.svg',
+            image: '/images/landlorninsurancemain.svg',
+            card1Image: '/images/residential5.svg',
             card1Span: 'Property Protection:',
             card1Text:
                 'Covers damage to the building caused by fire, storms, vandalism, or tenants, ensuring your investment remains secure.',
-            card2Image: 'images/residential6.svg',
+            card2Image: '/images/residential6.svg',
             card2Span: 'Loss of Rent Coverage:',
             card2Text:
                 'Provides compensation if the property becomes uninhabitable due to covered events, helping you maintain financial stability.',
             description:
                 'When selecting a landlord insurance policy, consider factors such as building coverage, contents coverage, liability protection, and rent guarantee options. Comparing different policies and understanding exclusions is essential to ensure comprehensive protection. Regularly reviewing and updating your policy can help keep up with changes in property value, rental income, and legal requirements.',
-            image1: 'images/protection1.svg',
-            image2: 'images/protection2.svg',
+            image1: '/images/protection1.svg',
+            image2: '/images/protection2.svg',
             faqs: [
                 {
                     question: 'What does landlord insurance cover?',
@@ -364,19 +364,19 @@ const Protection = () => {
                 'Commercial insurance in the UK is essential for protecting businesses from various risks and liabilities that could impact their operations and financial stability. These insurance policies are tailored to meet the specific needs of businesses across different industries, offering coverage for property damage, liability claims, business interruption, and more. Whether you run a small local business or a large corporation, having the right commercial insurance can provide peace of mind and ensure that your business can continue to thrive even in challenging circumstances.',
             secondPara:
                 'There are several types of commercial insurance policies available to UK businesses. Property insurance, for example, protects your business premises, equipment, and inventory against risks such as fire, theft, and natural disasters. Liability insurance covers legal costs and compensation payments if your business is sued for negligence, injury, or property damage caused to third parties. Business interruption insurance helps cover lost income and ongoing expenses if your business operations are interrupted due to covered events like fires or floods.',
-            image: 'images/commercialinsurancemain.svg',
-            card1Image: 'images/residential1.svg',
+            image: '/images/commercialinsurancemain.svg',
+            card1Image: '/images/residential1.svg',
             card1Span: 'Financial Protection:',
             card1Text:
                 ' Covers the cost of repairing or rebuilding your home in case of damage from events like fire, floods, and storms.',
-            card2Image: 'images/residential2.svg',
+            card2Image: '/images/residential2.svg',
             card2Span: 'Peace of Mind:',
             card2Text:
                 ' Ensures you have coverage for alternative accommodation if your home becomes uninhabitable due to an insured event.',
             description:
                 'Securing a commercial business loan typically involves a detailed application process where lenders assess the financial health of the business, including credit history, cash flow, and overall business plan. The terms and interest rates of these loans can vary widely based on factors such as the size of the loan, the duration of the repayment period, and the creditworthiness of the borrower. Businesses may benefit from consulting with financial advisors or loan specialists to navigate the loan options available and choose the best financing solution for their specific needs.',
-            image1: 'images/protection3.svg',
-            image2: 'images/protection4.svg',
+            image1: '/images/protection3.svg',
+            image2: '/images/protection4.svg',
             faqs: [
                 {
                     question: 'What does commercial insurance cover?',
@@ -408,19 +408,19 @@ const Protection = () => {
                 'Private medical insurance (PMI) in the UK offers individuals and families the peace of mind that comes with access to private healthcare services. With PMI, policyholders can benefit from reduced waiting times for consultations, diagnostic tests, and treatments, compared to the National Health Service (NHS). This means faster access to medical specialists and advanced treatment options, which can significantly improve health outcomes and patient satisfaction. Additionally, PMI often includes access to private hospitals and clinics, offering a higher standard of comfort and personalized care.',
             secondPara:
                 'One of the key advantages of private medical insurance is the ability to choose when and where you receive treatment. This flexibility allows policyholders to schedule appointments and procedures at times that are most convenient for them, avoiding the often lengthy NHS waiting lists. Furthermore, PMI policies can cover a wide range of services, including inpatient and outpatient care, mental health support, physiotherapy, and elective surgeries. Some policies also offer additional benefits such as dental care, optical services, and alternative therapies, providing comprehensive healthcare coverage tailored to individual needs.',
-            image: 'images/privatemedicalinsurancemain.svg',
-            card1Image: 'images/residential7.svg',
+            image: '/images/privatemedicalinsurancemain.svg',
+            card1Image: '/images/residential7.svg',
             card1Span: 'Financial Protection:',
             card1Text:
                 'Access to a range of loan products tailored to various business needs, from short-term operational expenses to long-term investments.',
-            card2Image: 'images/residential8.svg',
+            card2Image: '/images/residential8.svg',
             card2Span: 'Peace of Mind:',
             card2Text:
                 'Provides reassurance that your possessions are protected, reducing stress and uncertainty in the event of an incident.',
             description:
                 'When selecting a contents insurance policy, consider the total value of your belongings to determine the amount of coverage you need. Conducting a thorough home inventory can help in estimating this accurately. Comparing quotes from different insurers is essential to find a policy that fits your budget and provides the best coverage for your needs. Regularly reviewing your policy is also important, especially after significant purchases or lifestyle changes, to ensure that your coverage remains adequate and up-to-date.',
-            image1: 'images/protection3.svg',
-            image2: 'images/protection4.svg',
+            image1: '/images/protection3.svg',
+            image2: '/images/protection4.svg',
             faqs: [
                 {
                     question: 'What is private medical insurance?',

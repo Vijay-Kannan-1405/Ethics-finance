@@ -66,15 +66,15 @@ const ParallexContent: React.FC<Props> = ({ title, button }) => {
                             <ul className="space-y-3 sm:space-y-4 lg:space-y-6 px-4">
                                 {[
                                     {
-                                        img: 'images/parallexicon1.svg',
+                                        img: '/images/parallexicon1.svg',
                                         text: 'Consult with Team',
                                     },
                                     {
-                                        img: 'images/parallexicon2.svg',
+                                        img: '/images/parallexicon2.svg',
                                         text: 'We Make a Plan',
                                     },
                                     {
-                                        img: 'images/parallexicon3.svg',
+                                        img: '/images/parallexicon3.svg',
                                         text: 'Enjoy the Success',
                                     },
                                 ].map((item, index) => (

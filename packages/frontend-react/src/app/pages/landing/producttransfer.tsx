@@ -280,12 +280,12 @@ const ProductTransfer = () => {
 
                     <div className="hidden w-full md:w-full lg:w-[40%] h-full space-y-10 lg:flex flex-col items-center">
                         <img
-                            src="images/producttransfer1.svg"
+                            src="/images/producttransfer1.svg"
                             alt="productimage"
                             className="w-full h-full"
                         />
                         <img
-                            src="images/producttransfer2.svg"
+                            src="/images/producttransfer2.svg"
                             alt="productimage"
                             className="w-full h-full"
                         />

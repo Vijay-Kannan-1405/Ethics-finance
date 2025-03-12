@@ -7,9 +7,9 @@ import TestimonialsCarousel from 'src/app/components/testimonals';
 const Contact = () => {
     const [index, setIndex] = useState(0);
     const images = [
-        'images/secondaryimage.svg',
-        'images/residentialhome2.webp',
-        'images/residentialhome3.webp',
+        '/images/secondaryimage.svg',
+        '/images/residentialhome2.webp',
+        '/images/residentialhome3.webp',
     ];
     const pageVariants = {
         initial: { opacity: 0 },

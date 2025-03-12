@@ -87,7 +87,7 @@ const TermsAndConditions = () => {
         >
             <div
                 className="h-auto lg:h-[60vh] w-full bg-no-repeat bg-cover bg-[#001C6A]"
-                style={{ backgroundImage: `url('images/secondaryimage.svg')` }}
+                style={{ backgroundImage: `url('/images/secondaryimage.svg')` }}
             >
                 <div className="px-5 py-12 lg:px-20 lg:pt-20">
                     <div className="flex flex-col gap-6 md:gap-12 sm:w-full md:w-full">

@@ -7,25 +7,25 @@ const HomeHero = () => {
             heading: 'Master Your Finances with Smart Strategies',
             description:
                 'Take control of your financial future with smart money management strategies. From budgeting to investing, learning how to optimize your finances can help you achieve long-term stability and wealth.',
-            image: 'images/homeheromain1.svg',
+            image: '/images/homeheromain1.svg',
         },
         {
             heading: 'Discover Your Perfect Home',
             description:
                 'Find the ideal home that suits your needs and lifestyle. Browse through a variety of properties, from cozy apartments to spacious family homes, in prime locations.',
-            image: 'images/homeheromain2.svg',
+            image: '/images/homeheromain2.svg',
         },
         {
             heading: 'Smart Investments in Real Estate',
             description:
                 'Unlock the potential of real estate investments. Learn how to make informed decisions on properties that offer high returns and long-term value.',
-            image: 'images/homeheromain3.svg',
+            image: '/images/homeheromain3.svg',
         },
         {
             heading: 'Simplify Your Buying & Selling Experience',
             description:
                 'With expert guidance and seamless processes, buying or selling a property has never been easier. Get the best deals with transparency and efficiency.',
-            image: 'images/homeheromain4.svg',
+            image: '/images/homeheromain4.svg',
         },
     ];
 

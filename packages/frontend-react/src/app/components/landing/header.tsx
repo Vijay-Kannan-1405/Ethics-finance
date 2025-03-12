@@ -28,27 +28,27 @@ const Header = () => {
                 {
                     name: 'Mortgages',
                     path: `/residential?tab=mortgages`,
-                    image: 'images/residential_dropdown1.svg',
+                    image: '/images/residential_dropdown1.svg',
                 },
                 {
                     name: 'Re-Mortgages',
                     path: `/residential?tab=reMortgages`,
-                    image: 'images/residential_dropdown2.svg',
+                    image: '/images/residential_dropdown2.svg',
                 },
                 {
                     name: 'First Time Buyers',
                     path: `/residential?tab=firstTimeBuyers`,
-                    image: 'images/residential_dropdown3.svg',
+                    image: '/images/residential_dropdown3.svg',
                 },
                 {
                     name: 'Buy-to-let Mortgages',
                     path: `/residential?tab=buyToLetMortgages`,
-                    image: 'images/residential_dropdown4.svg',
+                    image: '/images/residential_dropdown4.svg',
                 },
                 {
                     name: 'Product Transfer',
                     path: `/producttransfer`,
-                    image: 'images/residential_dropdown5.svg',
+                    image: '/images/residential_dropdown5.svg',
                 },
             ],
         },
@@ -60,17 +60,17 @@ const Header = () => {
                 {
                     name: 'Mortgages',
                     path: `/commercial?tab=mortgages`,
-                    image: 'images/residential_dropdown1.svg',
+                    image: '/images/residential_dropdown1.svg',
                 },
                 {
                     name: 'Re-Mortgages',
                     path: `/commercial?tab=reMortgages`,
-                    image: 'images/residential_dropdown2.svg',
+                    image: '/images/residential_dropdown2.svg',
                 },
                 {
                     name: 'Business Loan',
                     path: `/commercial?tab=businessLoans`,
-                    image: 'images/residential_dropdown3.svg',
+                    image: '/images/residential_dropdown3.svg',
                 },
             ],
         },
@@ -82,42 +82,42 @@ const Header = () => {
                 {
                     name: 'Life Insurance',
                     path: `/protections?tab=protections`,
-                    image: 'images/residential_dropdown1.svg',
+                    image: '/images/residential_dropdown1.svg',
                 },
                 {
                     name: 'Critical Illness Cover',
                     path: `/protections?tab=criticalilllnescover`,
-                    image: 'images/residential_dropdown2.svg',
+                    image: '/images/residential_dropdown2.svg',
                 },
                 {
                     name: 'Residential Building Insurance',
                     path: `/protections?tab=residentialbuildinginsurance`,
-                    image: 'images/residential_dropdown3.svg',
+                    image: '/images/residential_dropdown3.svg',
                 },
                 {
                     name: 'Contents Insurance',
                     path: `/protections?tab=contentsinsurance`,
-                    image: 'images/residential_dropdown4.svg',
+                    image: '/images/residential_dropdown4.svg',
                 },
                 {
                     name: 'Income & Accident Protection',
                     path: `/protections?tab=incomeandaccidentprotection`,
-                    image: 'images/residential_dropdown1.svg',
+                    image: '/images/residential_dropdown1.svg',
                 },
                 {
                     name: 'LandLord Insurance',
                     path: `/protections?tab=landlordinsurance`,
-                    image: 'images/residential_dropdown2.svg',
+                    image: '/images/residential_dropdown2.svg',
                 },
                 {
                     name: 'Commercial Insurance',
                     path: `/protections?tab=commercialinsurance`,
-                    image: 'images/residential_dropdown4.svg',
+                    image: '/images/residential_dropdown4.svg',
                 },
                 {
                     name: 'Private Medical Insurance',
                     path: `/protections?tab=privatemedicalinsurance`,
-                    image: 'images/residential_dropdown3.svg',
+                    image: '/images/residential_dropdown3.svg',
                 },
             ],
         },
@@ -226,7 +226,7 @@ const Header = () => {
         <header className="h-[100px] w-full flex items-center justify-between px-6 md:px-10 xl:px-20 sticky top-0 bg-[#001C6A] z-50 shadow-md">
             {/* Logo */}
             <img
-                src="images/ethicsfinancelogo.svg"
+                src="/images/ethicsfinancelogo.svg"
                 alt="logo"
                 className="w-32"
             />
