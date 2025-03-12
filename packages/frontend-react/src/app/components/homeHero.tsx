@@ -76,6 +76,9 @@ const HomeHero = () => {
             animate={{ opacity: 1 }}
             transition={{ duration: 1 }}
         >
+            {content.map((c) => (
+                <img src={c.image} hidden />
+            ))}
             <div className="px-5 md:px-10 lg:px-20 z-10 flex justify-between items-center ">
                 <AnimatePresence mode="wait">
                     <motion.div

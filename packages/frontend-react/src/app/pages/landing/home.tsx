@@ -283,7 +283,7 @@ const Home = () => {
                     {/* Right Section */}
                     <div className="flex lg:justify-end gap-2 md:gap-4 w-full lg:w-1/2 md:px-0">
                         <motion.img
-                            src="https://img.freepik.com/premium-photo/business-people-laptop-celebration-winning-promotion-bonus-teamwork-office-group-excited-happy-employees-team-victory-achievement-meeting-success-by-computer_590464-162151.jpg"
+                            src="/images/business-people-laptop-celebration-winning-promotion-bonus-teamwork-office-group-excited-happy-employees-team-victory-achievement-meeting-success-by-computer_590464-162151.jpg"
                             alt="Images for Home"
                             className="rounded-xl"
                             whileHover={{ scale: 1.02 }}
